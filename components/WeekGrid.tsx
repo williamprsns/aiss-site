@@ -54,41 +54,50 @@ const shortLabel: Record<string, string> = {
 
 export default function WeekGrid() {
   const stage = useRef<HTMLDivElement>(null);
-  // How many chores have been handed over, 0 to CHORES.length. Plays once when it comes into view.
+  // How many chores have been handed over, 0 to CHORES.length.
+  // Plays every time it scrolls into view; while it stays in view it holds
+  // the finished week for 5 seconds, then starts again.
   const [progress, setProgress] = useState(0);
-  const [played, setPlayed] = useState(false);
 
   useEffect(() => {
     const el = stage.current;
-    if (!el || played) return;
+    if (!el) return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
       setProgress(CHORES.length);
-      setPlayed(true);
       return;
     }
+    let timer: number | undefined;
+    const stop = () => {
+      if (timer !== undefined) window.clearTimeout(timer);
+      timer = undefined;
+    };
+    const run = () => {
+      stop();
+      setProgress(0);
+      let n = 0;
+      const step = () => {
+        n += 1;
+        setProgress(n);
+        timer = window.setTimeout(n < CHORES.length ? step : run, n < CHORES.length ? 850 : 5000);
+      };
+      timer = window.setTimeout(step, 700);
+    };
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        setPlayed(true);
-        let n = 0;
-        const step = () => {
-          n += 1;
-          setProgress(n);
-          if (n < CHORES.length) timer = window.setTimeout(step, 850);
-        };
-        let timer = window.setTimeout(step, 700);
+        if (e.isIntersecting) run();
+        else {
+          stop();
+          setProgress(0);
+        }
       },
       { threshold: 0.45 },
     );
     io.observe(el);
-    return () => io.disconnect();
-  }, [played]);
-
-  const replay = () => {
-    setProgress(0);
-    setPlayed(false);
-  };
+    return () => {
+      stop();
+      io.disconnect();
+    };
+  }, []);
 
   const doneCount = Math.floor(progress + 1e-6);
   const doneIds = new Set(CHORES.slice(0, doneCount).map((c) => c.id));
@@ -99,6 +108,10 @@ export default function WeekGrid() {
   const [shown, setShown] = useState(0);
   useEffect(() => {
     if (shown === hoursBack) return;
+    if (hoursBack === 0) {
+      setShown(0);
+      return;
+    }
     const t = window.setTimeout(() => setShown((v) => v + (hoursBack > v ? 1 : -1)), hoursBack === 0 ? 0 : 140);
     return () => window.clearTimeout(t);
   }, [shown, hoursBack]);
@@ -131,9 +144,6 @@ export default function WeekGrid() {
             <p className={`week-coda${doneCount === CHORES.length ? " is-shown" : ""}`}>
               Nearly half a working week, back. Every week.
             </p>
-            <button type="button" className="ghost" onClick={replay} disabled={!played || progress < CHORES.length}>
-              Play it again
-            </button>
           </div>
 
           <figure className="calendar" aria-label={`A working week with ${choreLeft} hours of repetitive work left in it`}>
