@@ -1,0 +1,159 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+type Chore = { id: string; label: string; hours: number };
+type Block = { chore: string; day: number; start: number; end: number };
+
+// A composite week, built from jobs clients have actually brought us.
+const CHORES: Chore[] = [
+  { id: "invoices", label: "Chasing unpaid invoices", hours: 3 },
+  { id: "orders", label: "Copying orders from email into a spreadsheet", hours: 4 },
+  { id: "report", label: "Writing the weekly sales report", hours: 2 },
+  { id: "questions", label: "Answering the same customer questions", hours: 5 },
+  { id: "meetings", label: "Booking and rescheduling meetings", hours: 2 },
+  { id: "logins", label: "Sorting out forgotten passwords and logins", hours: 1 },
+];
+
+const BLOCKS: Block[] = [
+  { chore: "questions", day: 0, start: 9, end: 11 },
+  { chore: "orders", day: 0, start: 11, end: 13 },
+  { chore: "invoices", day: 1, start: 9, end: 12 },
+  { chore: "orders", day: 1, start: 14, end: 16 },
+  { chore: "questions", day: 2, start: 10, end: 12 },
+  { chore: "meetings", day: 2, start: 14, end: 15 },
+  { chore: "report", day: 3, start: 9, end: 11 },
+  { chore: "questions", day: 3, start: 15, end: 16 },
+  { chore: "logins", day: 3, start: 16, end: 17 },
+  { chore: "meetings", day: 4, start: 11, end: 12 },
+];
+
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+const DAY_START = 9;
+const DAY_END = 17;
+const HOURS = DAY_END - DAY_START;
+const TOTAL = CHORES.reduce((s, c) => s + c.hours, 0);
+
+const shortLabel: Record<string, string> = {
+  invoices: "Chasing invoices",
+  orders: "Copying orders",
+  report: "Sales report",
+  questions: "Same questions",
+  meetings: "Rescheduling",
+  logins: "Password resets",
+};
+
+export default function WeekGrid() {
+  const stage = useRef<HTMLDivElement>(null);
+  // How many chores have been handed over (0 to CHORES.length), with a fraction for the one in progress.
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const rect = el.getBoundingClientRect();
+      const span = rect.height - window.innerHeight;
+      const t = span > 0 ? Math.min(1, Math.max(0, -rect.top / span)) : 1;
+      // Leave a little still time at each end of the scroll.
+      const eased = Math.min(1, Math.max(0, (t - 0.08) / 0.8));
+      setProgress(eased * CHORES.length);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const doneCount = Math.floor(progress + 1e-6);
+  const doneIds = new Set(CHORES.slice(0, doneCount).map((c) => c.id));
+  const hoursBack = CHORES.slice(0, doneCount).reduce((s, c) => s + c.hours, 0);
+  const choreLeft = TOTAL - hoursBack;
+
+  return (
+    <section className="week" aria-labelledby="week-title">
+      <div ref={stage} className="week-stage">
+        <div className="week-sticky">
+          <div className="week-copy">
+            <h2 id="week-title" className="section-title">
+              A week we keep being shown
+            </h2>
+            <p className="section-lede">
+              Every business we meet has one. The work is never difficult; it is
+              just there, every week, quietly eating the afternoons. Scroll, and
+              watch it go.
+            </p>
+
+            <ol className="chore-list">
+              {CHORES.map((c) => {
+                const done = doneIds.has(c.id);
+                return (
+                  <li key={c.id} className={done ? "is-done" : undefined}>
+                    <span className="chore-name">{c.label}</span>
+                    <span className="chore-hours">{c.hours}h</span>
+                  </li>
+                );
+              })}
+            </ol>
+
+            <p className="week-tally" aria-live="polite">
+              <span className="tally-back">{hoursBack}</span>
+              <span className="tally-of"> of {TOTAL} hours back this week</span>
+            </p>
+          </div>
+
+          <figure className="calendar" aria-label={`A working week with ${choreLeft} hours of repetitive work left in it`}>
+            <div className="cal-head" aria-hidden="true">
+              <span />
+              {DAYS.map((d) => (
+                <span key={d}>{d}</span>
+              ))}
+            </div>
+            <div className="cal-body" aria-hidden="true" style={{ ["--hours" as string]: HOURS }}>
+              <div className="cal-times">
+                {Array.from({ length: HOURS }, (_, i) => (
+                  <span key={i}>{DAY_START + i}:00</span>
+                ))}
+              </div>
+              {DAYS.map((d, day) => (
+                <div key={d} className="cal-day">
+                  {BLOCKS.filter((b) => b.day === day).map((b) => {
+                    const done = doneIds.has(b.chore);
+                    return (
+                      <div
+                        key={`${b.chore}-${b.start}`}
+                        className={`cal-block${done ? " is-done" : ""}`}
+                        style={{
+                          top: `${((b.start - DAY_START) / HOURS) * 100}%`,
+                          height: `${((b.end - b.start) / HOURS) * 100}%`,
+                        }}
+                      >
+                        <span className="cal-free">Free</span>
+                        <span className="cal-chore">
+                          <span>{shortLabel[b.chore]}</span>
+                          <span className="cal-chore-h">{b.end - b.start}h</span>
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+            <figcaption>
+              A composite week, put together from jobs clients have brought us.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  );
+}

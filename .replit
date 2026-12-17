@@ -1,0 +1,8 @@
+run = "npm run build && npx serve out -l 3000"
+[deployment]
+build = ["npm", "run", "build"]
+run = ["npx", "serve", "out", "-l", "3000"]
+deploymentTarget = "cloudrun"
+[[ports]]
+localPort = 3000
+externalPort = 80

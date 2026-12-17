@@ -1,0 +1,9 @@
+{
+  "currency": "GBP",
+  "asOf": "2026-12-17T00:00:00Z",
+  "savedSoFarGbp": 53872.5,
+  "savedPerYearGbp": 53872.5,
+  "hoursPerYear": 1149,
+  "confirmedPerYearGbp": 1075,
+  "source": "AISS Team client_savings table, summed 2026-12-17 (26 lines: 2 confirmed, 24 projected)"
+}
