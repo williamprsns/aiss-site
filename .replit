@@ -1,8 +1,13 @@
+# Staging only: Replit pulls this repo from GitHub and serves the static export.
+# Do not let Replit Agent convert or restructure this project.
+modules = ["nodejs-22"]
 run = "npm run build && npx serve out -l 3000"
+
 [deployment]
-build = ["npm", "run", "build"]
-run = ["npx", "serve", "out", "-l", "3000"]
-deploymentTarget = "cloudrun"
+deploymentTarget = "static"
+build = ["sh", "-c", "npm ci && npm run build"]
+publicDir = "out"
+
 [[ports]]
 localPort = 3000
 externalPort = 80

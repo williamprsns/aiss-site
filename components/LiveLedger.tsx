@@ -79,8 +79,7 @@ export default function LiveLedger() {
           ))}
         </p>
         <p className="ledger-note">
-          It runs at the yearly rate, so another penny lands every {pennySeconds} seconds.
-          Since you opened this page:{" "}
+          Another penny every {pennySeconds} seconds. Since you arrived:{" "}
           <span className="since">{(sinceArrival * 100).toFixed(1)}p</span>.
         </p>
       </div>
@@ -91,7 +90,7 @@ export default function LiveLedger() {
           <dd>£{whole.format(figures.savedPerYearGbp)}</dd>
         </div>
         <div>
-          <dt>Staff hours given back per year</dt>
+          <dt>Staff hours back per year</dt>
           <dd>{whole.format(figures.hoursPerYear)}</dd>
         </div>
       </dl>

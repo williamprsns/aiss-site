@@ -1,0 +1,181 @@
+/* AISS brand primitives: the diamond, the typewriter I-beam and the soft offset shadow
+   from the wordmark. Shared by aiss.studio and sandbox.aiss.studio. */
+:root {
+  --ink: #13233a;
+  --slate: #4a5a70;
+  --steel: #c3ceda;
+  --mist: #eef1f4;
+  --chore: #dce2e9;
+  --moss: #1f6b4f;
+  --leaf: #5fbf95;
+  --fern: #e6f0eb;
+  --navy-2: #1b2f4a;
+  --paper: #ffffff;
+  /* The wordmark's shadow: a steel copy, nudged down and right. */
+  --mark: 0.018em 0.018em 0 var(--steel);
+  --mark-dark: 0.018em 0.018em 0 #2c4363;
+  --lift: 0 1px 0 var(--steel), 0 18px 40px -22px rgba(19, 35, 58, 0.45);
+}
+
+::selection {
+  background: var(--moss);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+input,
+textarea {
+  caret-color: var(--moss);
+}
+
+/* The diamond from the A's crossbar. */
+.dia {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.62em;
+  background: var(--moss);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  vertical-align: -0.02em;
+  flex: none;
+}
+.dia-lg {
+  width: 0.8em;
+  height: 1em;
+}
+.dia-spin {
+  animation: dia-spin 900ms cubic-bezier(0.6, 0, 0.4, 1) infinite;
+  background: currentColor;
+}
+@keyframes dia-spin {
+  to {
+    transform: rotateY(180deg);
+  }
+}
+
+/* The typewriter I from the wordmark, used as the caret. */
+.ibeam {
+  display: inline-block;
+  width: 0.42em;
+  height: 1em;
+  margin-left: 0.04em;
+  vertical-align: -0.12em;
+  background:
+    linear-gradient(currentColor, currentColor) 50% 0 / 0.08em 100% no-repeat,
+    linear-gradient(currentColor, currentColor) 50% 0 / 100% 0.08em no-repeat,
+    linear-gradient(currentColor, currentColor) 50% 100% / 100% 0.08em no-repeat;
+  color: var(--leaf);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.mark {
+  text-shadow: var(--mark);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  background: var(--ink);
+  color: #fff;
+  border: 0;
+  text-decoration: none;
+  padding: 0.85rem 1.3rem;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  box-shadow: 2px 2px 0 var(--steel);
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+.button:hover:not(:disabled) {
+  background: var(--moss);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--steel);
+}
+.button:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 var(--steel);
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.button-green {
+  background: var(--moss);
+  box-shadow: 2px 2px 0 #0d3b2b;
+}
+.ghost {
+  background: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.ghost:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.chip {
+  border: 1px solid var(--steel);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.chip:disabled {
+  background: var(--fern);
+  border-color: transparent;
+  color: var(--moss);
+}
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--moss);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* A divider that carries the diamond. */
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--steel);
+}
+.rule::before,
+.rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}

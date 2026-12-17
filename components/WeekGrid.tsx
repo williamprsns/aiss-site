@@ -54,39 +54,54 @@ const shortLabel: Record<string, string> = {
 
 export default function WeekGrid() {
   const stage = useRef<HTMLDivElement>(null);
-  // How many chores have been handed over (0 to CHORES.length), with a fraction for the one in progress.
+  // How many chores have been handed over, 0 to CHORES.length. Plays once when it comes into view.
   const [progress, setProgress] = useState(0);
+  const [played, setPlayed] = useState(false);
 
   useEffect(() => {
     const el = stage.current;
-    if (!el) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const rect = el.getBoundingClientRect();
-      const span = rect.height - window.innerHeight;
-      const t = span > 0 ? Math.min(1, Math.max(0, -rect.top / span)) : 1;
-      // Leave a little still time at each end of the scroll.
-      const eased = Math.min(1, Math.max(0, (t - 0.08) / 0.8));
-      setProgress(eased * CHORES.length);
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
+    if (!el || played) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setProgress(CHORES.length);
+      setPlayed(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        setPlayed(true);
+        let n = 0;
+        const step = () => {
+          n += 1;
+          setProgress(n);
+          if (n < CHORES.length) timer = window.setTimeout(step, 850);
+        };
+        let timer = window.setTimeout(step, 700);
+      },
+      { threshold: 0.45 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [played]);
+
+  const replay = () => {
+    setProgress(0);
+    setPlayed(false);
+  };
 
   const doneCount = Math.floor(progress + 1e-6);
   const doneIds = new Set(CHORES.slice(0, doneCount).map((c) => c.id));
   const hoursBack = CHORES.slice(0, doneCount).reduce((s, c) => s + c.hours, 0);
   const choreLeft = TOTAL - hoursBack;
+
+  // The tally counts up an hour at a time rather than jumping.
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (shown === hoursBack) return;
+    const t = window.setTimeout(() => setShown((v) => v + (hoursBack > v ? 1 : -1)), hoursBack === 0 ? 0 : 140);
+    return () => window.clearTimeout(t);
+  }, [shown, hoursBack]);
 
   return (
     <section className="week" aria-labelledby="week-title">
@@ -96,11 +111,6 @@ export default function WeekGrid() {
             <h2 id="week-title" className="section-title">
               A week we keep being shown
             </h2>
-            <p className="section-lede">
-              Every business we meet has one. The work is never difficult; it is
-              just there, every week, quietly eating the afternoons. Scroll, and
-              watch it go.
-            </p>
 
             <ol className="chore-list">
               {CHORES.map((c) => {
@@ -115,12 +125,15 @@ export default function WeekGrid() {
             </ol>
 
             <p className="week-tally" aria-live="polite">
-              <span className="tally-back">{hoursBack}</span>
+              <span className="tally-back">{shown}</span>
               <span className="tally-of"> of {TOTAL} hours back this week</span>
             </p>
             <p className={`week-coda${doneCount === CHORES.length ? " is-shown" : ""}`}>
-              Seventeen hours is nearly half a working week. Every week.
+              Nearly half a working week, back. Every week.
             </p>
+            <button type="button" className="ghost" onClick={replay} disabled={!played || progress < CHORES.length}>
+              Play it again
+            </button>
           </div>
 
           <figure className="calendar" aria-label={`A working week with ${choreLeft} hours of repetitive work left in it`}>
