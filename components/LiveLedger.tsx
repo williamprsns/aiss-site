@@ -51,9 +51,11 @@ function Wheel({ ch }: { ch: string }) {
 export default function LiveLedger() {
   // Render the as-of figure on the server so the static page is right before JS runs.
   const [now, setNow] = useState<number>(asOf);
+  const [arrived, setArrived] = useState<number | null>(null);
 
   useEffect(() => {
     setNow(Date.now());
+    setArrived(Date.now());
     const id = window.setInterval(() => setNow(Date.now()), 250);
     return () => window.clearInterval(id);
   }, []);
@@ -61,6 +63,7 @@ export default function LiveLedger() {
   const value = savedNow(now);
   const text = money.format(value);
   const pennySeconds = Math.round(0.01 / perSecond);
+  const sinceArrival = arrived ? Math.max(0, ((now - arrived) / 1000) * perSecond) : 0;
 
   return (
     <section className="ledger" aria-labelledby="ledger-title">
@@ -76,7 +79,9 @@ export default function LiveLedger() {
           ))}
         </p>
         <p className="ledger-note">
-          Running now, at the yearly rate: another penny every {pennySeconds} seconds.
+          It runs at the yearly rate, so another penny lands every {pennySeconds} seconds.
+          Since you opened this page:{" "}
+          <span className="since">{(sinceArrival * 100).toFixed(1)}p</span>.
         </p>
       </div>
 

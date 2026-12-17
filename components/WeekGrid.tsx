@@ -34,6 +34,15 @@ const DAY_END = 17;
 const HOURS = DAY_END - DAY_START;
 const TOTAL = CHORES.reduce((s, c) => s + c.hours, 0);
 
+const tinyLabel: Record<string, string> = {
+  invoices: "Invoices",
+  orders: "Orders",
+  report: "Report",
+  questions: "Questions",
+  meetings: "Diary",
+  logins: "Logins",
+};
+
 const shortLabel: Record<string, string> = {
   invoices: "Chasing invoices",
   orders: "Copying orders",
@@ -109,6 +118,9 @@ export default function WeekGrid() {
               <span className="tally-back">{hoursBack}</span>
               <span className="tally-of"> of {TOTAL} hours back this week</span>
             </p>
+            <p className={`week-coda${doneCount === CHORES.length ? " is-shown" : ""}`}>
+              Seventeen hours is nearly half a working week. Every week.
+            </p>
           </div>
 
           <figure className="calendar" aria-label={`A working week with ${choreLeft} hours of repetitive work left in it`}>
@@ -128,6 +140,7 @@ export default function WeekGrid() {
                 <div key={d} className="cal-day">
                   {BLOCKS.filter((b) => b.day === day).map((b) => {
                     const done = doneIds.has(b.chore);
+                    const order = BLOCKS.filter((x) => x.chore === b.chore).indexOf(b);
                     return (
                       <div
                         key={`${b.chore}-${b.start}`}
@@ -135,11 +148,16 @@ export default function WeekGrid() {
                         style={{
                           top: `${((b.start - DAY_START) / HOURS) * 100}%`,
                           height: `${((b.end - b.start) / HOURS) * 100}%`,
+                          ["--delay" as string]: `${order * 140}ms`,
                         }}
                       >
-                        <span className="cal-free">Free</span>
+                        <span className="cal-free">
+                          <span>Yours again</span>
+                          <span className="cal-chore-h">{b.end - b.start}h</span>
+                        </span>
                         <span className="cal-chore">
-                          <span>{shortLabel[b.chore]}</span>
+                          <span className="lbl-short">{shortLabel[b.chore]}</span>
+                          <span className="lbl-tiny">{tinyLabel[b.chore]}</span>
                           <span className="cal-chore-h">{b.end - b.start}h</span>
                         </span>
                       </div>

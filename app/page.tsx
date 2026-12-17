@@ -78,6 +78,7 @@ export default function Home() {
 
       <main id="main">
         <section className="hero wrap">
+          <div className="hero-top">
           <h1 className="hero-title">
             You ask.
             <br />
@@ -88,6 +89,7 @@ export default function Home() {
             businesses anywhere in the world. We find the work your team repeats
             every week, and we make it stop needing them.
           </p>
+          </div>
           <LiveLedger />
           <p className="fineprint">
             Every pound is counted per client: hours saved at the staff member&rsquo;s

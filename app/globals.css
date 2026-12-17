@@ -105,7 +105,7 @@ body {
 
 /* Hero */
 .hero {
-  padding-top: clamp(3.5rem, 9vw, 7rem);
+  padding-top: clamp(3rem, 7vw, 5.5rem);
   padding-bottom: 4rem;
 }
 .hero-title {
@@ -115,16 +115,27 @@ body {
   font-weight: 600;
   margin: 0;
 }
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 1.75rem 3rem;
+  align-items: end;
+}
+@media (max-width: 900px) {
+  .hero-top {
+    grid-template-columns: 1fr;
+  }
+}
 .hero-lede {
   max-width: 34rem;
-  margin-top: 1.75rem;
+  margin: 0 0 0.6rem;
   font-size: 1.2rem;
   color: var(--slate);
 }
 
 /* Ledger */
 .ledger {
-  margin-top: clamp(3rem, 7vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 2rem 4rem;
@@ -388,6 +399,25 @@ body {
   line-height: 1.2;
   overflow: hidden;
 }
+.since {
+  color: var(--moss);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.lbl-tiny {
+  display: none;
+}
+.week-coda {
+  margin: 0.75rem 0 0;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+.week-coda.is-shown {
+  opacity: 1;
+  transform: none;
+}
 .cal-chore {
   background: var(--chore);
   color: var(--ink);
@@ -395,7 +425,7 @@ body {
   flex-direction: column;
   justify-content: space-between;
   clip-path: inset(0 0 0 0 round 6px);
-  transition: clip-path 900ms cubic-bezier(0.65, 0, 0.35, 1), opacity 900ms ease;
+  transition: clip-path 900ms cubic-bezier(0.65, 0, 0.35, 1) var(--delay, 0ms);
 }
 .cal-chore-h {
   color: var(--slate);
@@ -403,10 +433,18 @@ body {
 }
 .cal-free {
   background: var(--fern);
+  box-shadow: inset 0 0 0 1px rgba(31, 107, 79, 0.25);
   color: var(--moss);
   font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   opacity: 0;
-  transition: opacity 600ms ease 300ms;
+  transition: opacity 500ms ease calc(var(--delay, 0ms) + 350ms);
+}
+.cal-free .cal-chore-h {
+  color: var(--moss);
+  font-weight: 500;
 }
 .cal-block.is-done .cal-chore {
   clip-path: inset(100% 0 0 0 round 6px);
@@ -439,8 +477,14 @@ body {
   .tally-back {
     font-size: 2.5rem;
   }
+  .week-coda {
+    display: none;
+  }
   .cal-body {
-    height: 52vh;
+    height: 50vh;
+  }
+  .calendar {
+    padding: 0.9rem 0.75rem 0.75rem;
   }
   .cal-head,
   .cal-body {
@@ -451,6 +495,19 @@ body {
   .cal-block .cal-free {
     font-size: 0.62rem;
     padding: 0.3rem;
+  }
+  .lbl-short {
+    display: none;
+  }
+  .lbl-tiny {
+    display: inline;
+  }
+  .cal-free > span:first-child {
+    font-size: 0;
+  }
+  .cal-free > span:first-child::before {
+    content: "Yours";
+    font-size: 0.62rem;
   }
 }
 
@@ -583,7 +640,7 @@ body {
   gap: 2rem;
 }
 .portrait {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   border-radius: 10px;
   background: var(--mist);
   display: grid;
