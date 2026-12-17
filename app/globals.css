@@ -647,7 +647,7 @@ body {
   place-items: center;
   font-size: 2rem;
   font-weight: 600;
-  color: var(--steel);
+  color: var(--slate);
   letter-spacing: 0.02em;
 }
 .person-name {
