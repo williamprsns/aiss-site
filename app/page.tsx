@@ -6,7 +6,7 @@ import { FooterMark, HeaderMark } from "@/components/Wordmark";
 
 // The sandbox and AISS Team run on their Replit and studio addresses until aiss.studio is connected.
 const SANDBOX = "https://aiss-sandbox.replit.app";
-const TEAM_DEMO = (page: string) => `https://studio.williamparsons.me/demo?to=${encodeURIComponent(page)}`;
+const TEAM_DEMO = (page: string) => `https://team.aiss.studio/demo?to=${encodeURIComponent(page)}`;
 
 // Each tile opens the real AISS Team on made-up data, straight on that page.
 const TILES = [
