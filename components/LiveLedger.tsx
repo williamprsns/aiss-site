@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import figures from "@/data/figures.json";
+import Wheel from "@/components/Wheel";
 
 const SECONDS_PER_YEAR = 365.25 * 24 * 60 * 60;
 const perSecond = figures.savedPerYearGbp / SECONDS_PER_YEAR;
@@ -17,36 +18,6 @@ const money = new Intl.NumberFormat("en-GB", {
   maximumFractionDigits: 2,
 });
 const whole = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 });
-
-/** One digit slot. When its value changes it rolls up, like a meter wheel. */
-function Wheel({ ch }: { ch: string }) {
-  const prev = useRef(ch);
-  const [roll, setRoll] = useState<{ from: string; key: number } | null>(null);
-
-  useEffect(() => {
-    if (prev.current !== ch) {
-      setRoll({ from: prev.current, key: Date.now() });
-      prev.current = ch;
-    }
-  }, [ch]);
-
-  if (!/\d/.test(ch)) return <span className="wheel-sep">{ch}</span>;
-
-  return (
-    <span className="wheel" aria-hidden="true">
-      {roll ? (
-        <span key={roll.key} className="wheel-track rolling">
-          <span>{roll.from}</span>
-          <span>{ch}</span>
-        </span>
-      ) : (
-        <span className="wheel-track">
-          <span>{ch}</span>
-        </span>
-      )}
-    </span>
-  );
-}
 
 export default function LiveLedger() {
   // Render the as-of figure on the server so the static page is right before JS runs.

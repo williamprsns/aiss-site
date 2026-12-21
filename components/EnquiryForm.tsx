@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { askFromGoals, useStory } from "@/lib/story";
+import { GOALS, askFromGoals, setStory, useStory } from "@/lib/story";
 
 const ENDPOINT =
   process.env.NEXT_PUBLIC_ENQUIRY_URL ??
@@ -19,6 +19,14 @@ export default function EnquiryForm() {
   const { goals } = useStory();
   const [ask, setAsk] = useState("");
   const typed = useRef(false);
+  const askRef = useRef<HTMLTextAreaElement>(null);
+  // The blank grows downwards as the sentence gets longer, like handwriting on a line.
+  useEffect(() => {
+    const el = askRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  }, [ask]);
   useEffect(() => {
     if (!typed.current) setAsk(askFromGoals(goals));
   }, [goals]);
@@ -65,6 +73,23 @@ export default function EnquiryForm() {
 
   return (
     <form className="enquiry" onSubmit={onSubmit} noValidate={false}>
+      <div className="goal-chips" role="group" aria-label="What you'd spend the time on">
+        <span className="goal-chips-label">Spend the time on</span>
+        {GOALS.map((g) => {
+          const on = goals.includes(g.id);
+          return (
+            <button
+              key={g.id}
+              type="button"
+              aria-pressed={on}
+              className={`goal-chip${on ? " on" : ""}`}
+              onClick={() => setStory({ goals: on ? goals.filter((x) => x !== g.id) : [...goals, g.id] })}
+            >
+              <i className="dia" /> {g.label}
+            </button>
+          );
+        })}
+      </div>
       <p className="enquiry-sentence">
         <span>I&rsquo;m</span>
         <label className="blank">
@@ -79,19 +104,20 @@ export default function EnquiryForm() {
         <span>and I&rsquo;d like you to</span>
         <label className="blank blank-wide">
           <span className="sr-only">What you&rsquo;d like done</span>
-          <input
+          <textarea
             name="ask"
             required
+            rows={1}
             placeholder="take invoice chasing off our hands"
             maxLength={280}
             value={ask}
-            style={ask ? { width: `${Math.max(12, ask.length * 0.52 + 1)}em` } : undefined}
+            ref={askRef}
             onChange={(e) => {
               typed.current = true;
               setAsk(e.target.value);
             }}
           />
-          <span aria-hidden="true">.</span>
+          
         </label>
         <span>Reply to</span>
         <label className="blank">

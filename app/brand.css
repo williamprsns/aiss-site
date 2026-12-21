@@ -11,9 +11,6 @@
   --fern: #e6f0eb;
   --navy-2: #1b2f4a;
   --paper: #ffffff;
-  /* Only for the cost of repeat work: the damage. */
-  --rust: #c2412d;
-  --dot: #b9c3ce;
   /* The wordmark's shadow: a steel copy, nudged down and right. */
   --mark: 0.018em 0.018em 0 var(--steel);
   --mark-dark: 0.018em 0.018em 0 #2c4363;

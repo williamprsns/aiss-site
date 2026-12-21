@@ -1,11 +1,7 @@
 import HeroReel from "@/components/HeroReel";
 import LiveLedger from "@/components/LiveLedger";
 import EnquiryForm from "@/components/EnquiryForm";
-import ScrollProgress from "@/components/ScrollProgress";
-import YearInHours from "@/components/YearInHours";
-import Damage from "@/components/Damage";
-import InThatTime from "@/components/InThatTime";
-import GoalChooser from "@/components/GoalChooser";
+import CostOfRepeat from "@/components/CostOfRepeat";
 
 const SANDBOX = "https://sandbox.aiss.studio";
 
@@ -48,7 +44,7 @@ export default function Home() {
             <img src="/brand/wordmark-white.svg" alt="AISS" width={104} height={54} />
           </a>
           <nav aria-label="Main">
-            <a href="#year">Your year</a>
+            <a href="#cost">What it costs</a>
             <a href="#sandboxes">Sandbox</a>
             <a href="#work">Work</a>
             <a href="#contact" className="nav-cta">
@@ -56,7 +52,6 @@ export default function Home() {
             </a>
           </nav>
         </div>
-        <ScrollProgress />
       </header>
 
       <main id="main">
@@ -72,7 +67,7 @@ export default function Home() {
               </h1>
               <p className="hero-lede">AI and automation, built around how your business already works.</p>
               <div className="hero-cta">
-                <a href="#year" className="button button-green">
+                <a href="#cost" className="button button-green">
                   See what it&rsquo;s costing you
                 </a>
                 <a href={`${SANDBOX}/`} className="ghost ghost-light">
@@ -82,23 +77,12 @@ export default function Home() {
             </div>
             <HeroReel />
           </div>
-        </section>
-
-        <YearInHours />
-        <Damage />
-        <InThatTime />
-
-        <section id="turn" className="story story-turn" aria-labelledby="turn-title">
-          <div className="wrap story-narrow center">
-            <span className="turn-icon" aria-hidden="true">
-              <i className="dia" />
-            </span>
-            <h2 id="turn-title" className="story-title turn-title">
-              It doesn&rsquo;t have to be this way.
-            </h2>
+          <div className="wrap">
             <LiveLedger />
           </div>
         </section>
+
+        <CostOfRepeat />
 
         <section id="work" className="section wrap">
           <h2 className="section-title mark">Built, and still running.</h2>
@@ -172,8 +156,6 @@ export default function Home() {
             ))}
           </ul>
         </section>
-
-        <GoalChooser />
 
         <section id="contact" className="contact">
           <div className="wrap">
