@@ -40,7 +40,7 @@ export default function LiveLedger() {
     <section className="ledger" aria-labelledby="ledger-title">
       <div className="ledger-main">
         <h2 id="ledger-title" className="ledger-label">
-          Saved for our clients so far
+          Saved and projected for our clients so far
         </h2>
         <p className="ledger-figure" aria-live="off">
           <span className="sr-only">£{money.format(value)}</span>
@@ -51,7 +51,9 @@ export default function LiveLedger() {
         </p>
         <p className="ledger-note">
           Another penny every {pennySeconds} seconds. Since you arrived:{" "}
-          <span className="since">{(sinceArrival * 100).toFixed(1)}p</span>.
+          <span className="since">{(sinceArrival * 100).toFixed(1)}p</span>. £
+          {whole.format(figures.confirmedPerYearGbp)} a year of it is confirmed by clients; the rest is our estimate
+          until they sign it off.
         </p>
       </div>
 

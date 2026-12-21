@@ -149,6 +149,7 @@ export default function EnquiryForm() {
           </p>
         )}
       </div>
+      <p className="enquiry-privacy">We only use what you send here to reply to you.</p>
     </form>
   );
 }

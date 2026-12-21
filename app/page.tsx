@@ -4,13 +4,23 @@ import EnquiryForm from "@/components/EnquiryForm";
 import CostOfRepeat from "@/components/CostOfRepeat";
 import { FooterMark, HeaderMark } from "@/components/Wordmark";
 
-const SANDBOX = "https://sandbox.aiss.studio";
+// The sandbox and AISS Team run on their Replit and studio addresses until aiss.studio is connected.
+const SANDBOX = "https://aiss-sandbox.replit.app";
+const TEAM_DEMO = (page: string) => `https://studio.williamparsons.me/demo?to=${encodeURIComponent(page)}`;
 
+// Each tile opens the real AISS Team on made-up data, straight on that page.
 const TILES = [
-  { slug: "vault", name: "Vault", line: "Passwords and keys, with who can see what.", tone: "vault" },
-  { slug: "invoices", name: "Invoice chaser", line: "Overdue invoices, chased by itself.", tone: "paper" },
-  { slug: "inbox", name: "Inbox to actions", line: "Replied, filed, turned into tasks.", tone: "night" },
-  { slug: "ops", name: "Ops desk", line: "Orders, stock and crews, live.", tone: "mint" },
+  { art: "vault", name: "Logins vault", line: "Passwords and keys, with who can see what.", tone: "vault", href: TEAM_DEMO("/vault") },
+  { art: "invoices", name: "Finances", line: "Invoices, paid and owed, ready for Xero.", tone: "paper", href: TEAM_DEMO("/finances") },
+  { art: "inbox", name: "Every inbox, one place", line: "Gmail and Outlook together, filed to the right client.", tone: "night", href: TEAM_DEMO("/emails") },
+  { art: "ops", name: "Sales pipeline", line: "Every deal from first call to retainer.", tone: "mint", href: TEAM_DEMO("/pipeline") },
+];
+
+// One core, bent to fit. The first is a real client (anonymous); the others show how it would bend.
+const SHAPES = [
+  { who: "An events company", tag: "Built for a client", core: ["Inbox", "Calendar", "Pipeline"], added: ["Crew rotas", "Kit tracking", "3D tent designer"] },
+  { who: "A dental practice", tag: "How it would bend", core: ["Inbox", "Calendar", "Vault"], added: ["Booking assistant", "Recall reminders", "Treatment plans"] },
+  { who: "A farm", tag: "How it would bend", core: ["Finances", "Calendar", "Documents"], added: ["Field records", "Livestock movements", "Grant deadlines"] },
 ];
 
 const BUILT = [
@@ -114,9 +124,9 @@ export default function Home() {
           </div>
           <ul className="tiles">
             {TILES.map((t) => (
-              <li key={t.slug} className={`tile tile-${t.tone}`}>
-                <a href={`${SANDBOX}/${t.slug}/`}>
-                  <span className={`tile-art art-${t.slug}`} aria-hidden="true" />
+              <li key={t.name} className={`tile tile-${t.tone}`}>
+                <a href={t.href}>
+                  <span className={`tile-art art-${t.art}`} aria-hidden="true" />
                   <span className="tile-name">{t.name}</span>
                   <span className="tile-line">{t.line}</span>
                   <span className="tile-go">
@@ -126,6 +136,46 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section id="yours" className="section wrap" aria-labelledby="yours-title">
+          <h2 id="yours-title" className="section-title mark">
+            Already built. Then made yours.
+          </h2>
+          <p className="yours-lede">
+            Everything in the sandbox runs today. You can use it as it is, but no two businesses work the same way, so we
+            keep the core and change the rest around how you work.
+          </p>
+          <ul className="shapes">
+            {SHAPES.map((x, i) => (
+              <li key={x.who} style={{ ["--i" as string]: i }}>
+                <p className="shape-tag">{x.tag}</p>
+                <h3>{x.who}</h3>
+                <p className="shape-label">The core</p>
+                <ul className="shape-chips">
+                  {x.core.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+                <p className="shape-label">Built around it</p>
+                <ul className="shape-chips shape-new">
+                  {x.added.map((c) => (
+                    <li key={c}>
+                      <i className="dia" /> {c}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+          <p className="yours-cta">
+            <a href={SANDBOX} className="button">
+              Try the core
+            </a>
+            <a href="#contact" className="ghost">
+              Tell us what you&rsquo;d change
+            </a>
+          </p>
         </section>
 
         <section id="how" className="how">
