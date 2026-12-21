@@ -2,6 +2,7 @@ import HeroReel from "@/components/HeroReel";
 import LiveLedger from "@/components/LiveLedger";
 import EnquiryForm from "@/components/EnquiryForm";
 import CostOfRepeat from "@/components/CostOfRepeat";
+import { FooterMark, HeaderMark } from "@/components/Wordmark";
 
 const SANDBOX = "https://sandbox.aiss.studio";
 
@@ -39,10 +40,7 @@ export default function Home() {
 
       <header className="site-header">
         <div className="wrap header-row">
-          <a href="/" aria-label="AISS home" className="brand">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/wordmark-white.svg" alt="AISS" width={104} height={54} />
-          </a>
+          <HeaderMark />
           <nav aria-label="Main">
             <a href="#cost">What it costs</a>
             <a href="#sandboxes">Sandbox</a>
@@ -176,8 +174,7 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="wrap footer-row">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/wordmark.svg" alt="AISS" width={64} height={33} />
+          <FooterMark />
           <p>AISS. You ask, it&rsquo;s done.</p>
           <p className="credit">
             Photos: Andrew Lvov, Mike Hindle and Jud Mackrill on{" "}

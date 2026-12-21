@@ -1457,3 +1457,59 @@ body {
     gap: 1.5rem;
   }
 }
+
+/* The wordmark folds into its A as you read down, and types itself back out */
+.wm {
+  --h: 34px;
+  display: inline-block;
+  height: var(--h);
+  width: calc(var(--h) * 1.925);
+  overflow: hidden;
+  vertical-align: middle;
+  transition: width 360ms cubic-bezier(0.6, 0, 0.3, 1);
+}
+.wm svg {
+  display: block;
+  height: 100%;
+  width: calc(var(--h) * 1.925);
+  overflow: visible;
+}
+.wm.folded {
+  width: calc(var(--h) * 0.72);
+  transition-delay: 200ms;
+}
+.wm-l {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: opacity 180ms ease, transform 300ms cubic-bezier(0.2, 0.9, 0.2, 1.25);
+  transition-delay: calc(120ms + var(--n) * 90ms);
+}
+.wm.folded .wm-l {
+  opacity: 0;
+  transform: translateY(26%) scaleY(0.6);
+  transition-timing-function: ease, cubic-bezier(0.6, 0, 0.8, 0.4);
+  /* Backspaced from the end: the last S goes first. */
+  transition-delay: calc((2 - var(--n)) * 60ms);
+}
+.wm-d {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 700ms cubic-bezier(0.3, 1.5, 0.5, 1) 80ms;
+}
+.wm.folded .wm-d {
+  transform: rotate(180deg) scale(1.18);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.header-row {
+  transition: height 300ms cubic-bezier(0.6, 0, 0.3, 1);
+}
+.head-folded .header-row {
+  height: 58px;
+}
+.wm-foot {
+  --h: 26px;
+}
