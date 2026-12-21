@@ -1,7 +1,11 @@
 import HeroReel from "@/components/HeroReel";
 import LiveLedger from "@/components/LiveLedger";
-import WeekGrid from "@/components/WeekGrid";
 import EnquiryForm from "@/components/EnquiryForm";
+import ScrollProgress from "@/components/ScrollProgress";
+import YearInHours from "@/components/YearInHours";
+import Damage from "@/components/Damage";
+import InThatTime from "@/components/InThatTime";
+import GoalChooser from "@/components/GoalChooser";
 
 const SANDBOX = "https://sandbox.aiss.studio";
 
@@ -44,7 +48,7 @@ export default function Home() {
             <img src="/brand/wordmark-white.svg" alt="AISS" width={104} height={54} />
           </a>
           <nav aria-label="Main">
-            <a href="#week">Your week</a>
+            <a href="#year">Your year</a>
             <a href="#sandboxes">Sandbox</a>
             <a href="#work">Work</a>
             <a href="#contact" className="nav-cta">
@@ -52,6 +56,7 @@ export default function Home() {
             </a>
           </nav>
         </div>
+        <ScrollProgress />
       </header>
 
       <main id="main">
@@ -67,8 +72,8 @@ export default function Home() {
               </h1>
               <p className="hero-lede">AI and automation, built around how your business already works.</p>
               <div className="hero-cta">
-                <a href="#contact" className="button button-green">
-                  Tell us the job
+                <a href="#year" className="button button-green">
+                  See what it&rsquo;s costing you
                 </a>
                 <a href={`${SANDBOX}/`} className="ghost ghost-light">
                   Try a live demo
@@ -77,14 +82,37 @@ export default function Home() {
             </div>
             <HeroReel />
           </div>
-          <div className="wrap">
+        </section>
+
+        <YearInHours />
+        <Damage />
+        <InThatTime />
+
+        <section id="turn" className="story story-turn" aria-labelledby="turn-title">
+          <div className="wrap story-narrow center">
+            <span className="turn-icon" aria-hidden="true">
+              <i className="dia" />
+            </span>
+            <h2 id="turn-title" className="story-title turn-title">
+              It doesn&rsquo;t have to be this way.
+            </h2>
             <LiveLedger />
           </div>
         </section>
 
-        <div id="week">
-          <WeekGrid />
-        </div>
+        <section id="work" className="section wrap">
+          <h2 className="section-title mark">Built, and still running.</h2>
+          <ul className="built">
+            {BUILT.map((b) => (
+              <li key={b.what}>
+                <span className="built-num">{b.figure}</span>
+                <span className="built-unit">{b.unit}</span>
+                <span className="built-what">{b.what}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="fineprint">Clients stay anonymous. Figures are our estimates until each client signs them off.</p>
+        </section>
 
         <section id="sandboxes" className="section wrap">
           <div className="section-head">
@@ -107,20 +135,6 @@ export default function Home() {
               </li>
             ))}
           </ul>
-        </section>
-
-        <section id="work" className="section wrap">
-          <h2 className="section-title mark">Built, and still running.</h2>
-          <ul className="built">
-            {BUILT.map((b) => (
-              <li key={b.what}>
-                <span className="built-num">{b.figure}</span>
-                <span className="built-unit">{b.unit}</span>
-                <span className="built-what">{b.what}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="fineprint">Clients stay anonymous. Figures are our estimates until each client signs them off.</p>
         </section>
 
         <section id="how" className="how">
@@ -158,6 +172,8 @@ export default function Home() {
             ))}
           </ul>
         </section>
+
+        <GoalChooser />
 
         <section id="contact" className="contact">
           <div className="wrap">

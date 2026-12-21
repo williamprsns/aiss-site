@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { askFromGoals, useStory } from "@/lib/story";
 
 const ENDPOINT =
   process.env.NEXT_PUBLIC_ENQUIRY_URL ??
@@ -13,6 +14,14 @@ export default function EnquiryForm() {
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState("");
   const opened = useRef(Date.now());
+  // What they picked in "What would you spend them on?" starts the sentence for them,
+  // until they type their own.
+  const { goals } = useStory();
+  const [ask, setAsk] = useState("");
+  const typed = useRef(false);
+  useEffect(() => {
+    if (!typed.current) setAsk(askFromGoals(goals));
+  }, [goals]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -32,6 +41,8 @@ export default function EnquiryForm() {
       }
       setState("sent");
       form.reset();
+      setAsk("");
+      typed.current = false;
     } catch (err) {
       setState("error");
       setError(
@@ -68,7 +79,18 @@ export default function EnquiryForm() {
         <span>and I&rsquo;d like you to</span>
         <label className="blank blank-wide">
           <span className="sr-only">What you&rsquo;d like done</span>
-          <input name="ask" required placeholder="take invoice chasing off our hands" maxLength={280} />
+          <input
+            name="ask"
+            required
+            placeholder="take invoice chasing off our hands"
+            maxLength={280}
+            value={ask}
+            style={ask ? { width: `${Math.max(12, ask.length * 0.52 + 1)}em` } : undefined}
+            onChange={(e) => {
+              typed.current = true;
+              setAsk(e.target.value);
+            }}
+          />
           <span aria-hidden="true">.</span>
         </label>
         <span>Reply to</span>
