@@ -217,6 +217,7 @@ export default function CostOfRepeat() {
 
   return (
     <section id="cost" className="cost" aria-labelledby="cost-title">
+      <div className="cost-photo" aria-hidden="true" />
       <div className="wrap">
         <h2 id="cost-title" className="section-title mark">
           What the same jobs, again and again, cost you

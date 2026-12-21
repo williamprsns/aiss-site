@@ -56,6 +56,7 @@ export default function Home() {
 
       <main id="main">
         <section className="hero">
+          <div className="hero-photo" aria-hidden="true" />
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <h1 className="hero-title">
@@ -99,11 +100,19 @@ export default function Home() {
         </section>
 
         <section id="sandboxes" className="section wrap">
-          <div className="section-head">
-            <h2 className="section-title mark">Try it before you ask.</h2>
-            <a href={`${SANDBOX}/`} className="ghost">
-              All sandboxes
-            </a>
+          <div className="section-head sandbox-head">
+            <div>
+              <h2 className="section-title mark">Try it before you ask.</h2>
+              <a href={`${SANDBOX}/`} className="ghost">
+                All sandboxes
+              </a>
+            </div>
+            <figure className="trying" aria-hidden="true">
+              <span className="trying-photo" />
+              <span className="trying-tag">
+                <i className="dia" /> Live demos, ready to try
+              </span>
+            </figure>
           </div>
           <ul className="tiles">
             {TILES.map((t) => (
@@ -170,6 +179,12 @@ export default function Home() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/wordmark.svg" alt="AISS" width={64} height={33} />
           <p>AISS. You ask, it&rsquo;s done.</p>
+          <p className="credit">
+            Photos: Andrew Lvov, Mike Hindle and Jud Mackrill on{" "}
+            <a href="https://unsplash.com" rel="noopener">
+              Unsplash
+            </a>
+          </p>
           <a href={`${SANDBOX}/`}>Sandbox</a>
         </div>
       </footer>
