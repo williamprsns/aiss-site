@@ -79,7 +79,7 @@ body {
   .desk { padding-bottom: 8rem; }
   .desk .reel { margin-right: 0; }
   .cup { width: 112px; right: 0.75rem; }
-  .hero-grid { margin-bottom: 3.5rem; }
+  .hero-grid { margin-bottom: 5.5rem; }
   .hero::before { background: url("/hero/glass-phone.webp") 0 74px / 1041px auto no-repeat; }
   .hero::after { background: linear-gradient(var(--night) 74px, rgba(11, 21, 36, 0.42) 160px, rgba(11, 21, 36, 0.34) 320px, rgba(11, 21, 36, 0.1) 480px, rgba(11, 21, 36, 0.1) 844px, var(--night) 954px); }
 }
