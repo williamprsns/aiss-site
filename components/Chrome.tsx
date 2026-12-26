@@ -1,3 +1,4 @@
+import SayIt from "@/components/SayIt";
 import { FooterMark, HeaderMark } from "@/components/Wordmark";
 import { COMPANY, LINKS, SANDBOX } from "@/lib/links";
 
@@ -33,6 +34,7 @@ export function Footer() {
       <div className="wrap footer-row">
         <FooterMark />
         <p>AISS. You ask, it&rsquo;s done.</p>
+        <SayIt />
         <nav aria-label="Footer">
           <a href={LINKS.work}>Work</a>
           <a href={SANDBOX}>Sandbox</a>

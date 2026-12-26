@@ -1,7 +1,7 @@
 /** The coffee order nobody notices until the third look. */
 export function Cup() {
   return (
-    <svg className="cup" viewBox="0 0 200 290" role="img" aria-label="A paper coffee cup. Pencilled on the side: ace, nimble, no sugar.">
+    <svg className="cup" viewBox="0 0 200 290" role="img" aria-label="A paper coffee cup. Pencilled on the side: nimble, no sugar, done before it's cold.">
       <defs>
         <linearGradient id="cup-side" x1="0" x2="1">
           <stop offset="0" stopColor="#b9b1a3" />
@@ -26,9 +26,10 @@ export function Cup() {
       <path d="M16 62 Q100 50 184 62 L184 74 Q183 80 176 82 Q100 92 24 82 Q17 80 16 74Z" fill="url(#cup-lid)" />
       <path d="M18 64 Q100 53 182 64" fill="none" stroke="#5b7597" strokeWidth="1.5" opacity=".7" />
       <g transform="rotate(-5 100 170)" className="cup-hand">
-        <text x="58" y="138">ace,</text>
-        <text x="58" y="166">nimble,</text>
-        <text x="58" y="194">no sugar</text>
+        <text x="54" y="126">nimble,</text>
+        <text x="54" y="150">no sugar,</text>
+        <text x="54" y="174">done before</text>
+        <text x="54" y="198">it&rsquo;s cold</text>
       </g>
       <path d="M100 222 L111 235 L100 248 L89 235Z" fill="#5fbf95" />
     </svg>

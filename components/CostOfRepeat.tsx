@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Aside from "@/components/Aside";
 import Wheel from "@/components/Wheel";
 import { HOURS_PER_WEEK, HOURS_PER_YEAR, LIMITS, WEEKS_PER_YEAR, setStory, totals, useStory } from "@/lib/story";
 import { useSeen, useTween } from "@/lib/useTween";
@@ -13,6 +14,9 @@ const SCAN_MS = 1800;
 const whole = (n: number) => new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 }).format(n);
 const oneDp = (n: number) =>
   new Intl.NumberFormat("en-GB", { maximumFractionDigits: n < 10 ? 1 : 0 }).format(n);
+
+/** Shrinks a figure that has outgrown its card. */
+const fit = (text: string, room: number) => (text.length > 9 ? { fontSize: `${(2.3 * room) / text.length}rem` } : undefined);
 
 /** A number blank in the sentence. Free to type in; settles inside its limits on blur. */
 function Blank({ name, label, value, prefix }: { name: keyof typeof LIMITS; label: string; value: number; prefix?: string }) {
@@ -32,7 +36,7 @@ function Blank({ name, label, value, prefix }: { name: keyof typeof LIMITS; labe
         onChange={(e) => {
           setDraft(e.target.value);
           const n = Number(e.target.value);
-          if (e.target.value !== "" && Number.isFinite(n) && n >= min && n <= max) setStory({ [name]: Math.round(n) });
+          if (e.target.value !== "" && Number.isFinite(n) && n >= min) setStory({ [name]: Math.min(max, Math.round(n)) });
         }}
         onBlur={() => setDraft(null)}
         style={{ width: `${Math.max(1.3, text.length * 0.62 + 0.55)}em` }}
@@ -43,6 +47,8 @@ function Blank({ name, label, value, prefix }: { name: keyof typeof LIMITS; labe
 
 /** Which part of the week the repeat hours swallow, counted back from Friday at five. */
 function weekLost(h: number) {
+  if (h > HOURS_PER_WEEK) return "the whole week, and then some,";
+  if (h >= HOURS_PER_WEEK - 0.5) return "the whole week";
   const d = h / DAY_HOURS;
   if (d < 0.45) return "Friday afternoon";
   if (d < 0.95) return "most of Friday";
@@ -132,9 +138,9 @@ function Statement({ run }: { run: boolean }) {
   }, [run]);
 
   const rows = [
-    { what: `${s.team} ${s.team === 1 ? "person" : "people"} × ${s.hoursEach} h a week`, amt: `${whole(s.team * s.hoursEach)} h` },
+    { what: `${whole(s.team)} ${s.team === 1 ? "person" : "people"} × ${s.hoursEach} h a week`, amt: `${whole(s.team * s.hoursEach)} h` },
     { what: `× ${WEEKS_PER_YEAR} working weeks`, amt: `${whole(hours)} h` },
-    { what: `at £${s.rate} an hour`, amt: "" },
+    { what: `at £${whole(s.rate)} an hour`, amt: "" },
   ];
 
   return (
@@ -166,7 +172,7 @@ function Statement({ run }: { run: boolean }) {
           </ul>
           <div className={`paper-total${lines >= LINES ? " on" : ""}`}>
             <span>Every year</span>
-            <strong>
+            <strong style={fit(`£${whole(cost)}`, 7.5)}>
               <Rolling text={`£${whole(cost)}`} />
             </strong>
           </div>
@@ -203,7 +209,9 @@ function Instead({ run }: { run: boolean }) {
       <ul className="built">
         {items.map((it, i) => (
           <li key={i} style={{ ["--i" as string]: i }}>
-            <span className="built-num">{it.n}</span>
+            <span className="built-num" style={fit(it.n, 8)}>
+              {it.n}
+            </span>
             <span className="built-unit">{it.unit}</span>
             <span className="built-what">{it.what}</span>
           </li>
@@ -236,9 +244,17 @@ export default function CostOfRepeat() {
           <span>.</span>
         </p>
 
+        <Aside about="team" story={s} />
+
         <div ref={ref} className="cost-grid">
-          <WeekScan hoursEach={s.hoursEach} run={seen} />
-          <Statement run={seen} />
+          <div>
+            <WeekScan hoursEach={s.hoursEach} run={seen} />
+            <Aside about="hoursEach" story={s} />
+          </div>
+          <div>
+            <Statement run={seen} />
+            <Aside about="rate" story={s} />
+          </div>
         </div>
 
         <div ref={ref2}>

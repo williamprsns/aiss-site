@@ -63,7 +63,7 @@ export default function HomeBody() {
         <span className="label">02, what we&rsquo;ve built</span>
         <h2 className="section-title">Built, and still running</h2>
         <WorkTiles />
-        <p className="fineprint">Clients stay anonymous. Hours are our estimate until the client signs them off.</p>
+        <p className="fineprint">Clients stay anonymous. Savings are our estimates until each client signs them off.</p>
       </section>
 
       <Dusk />

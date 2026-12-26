@@ -11,6 +11,9 @@ export const WEEKS_PER_YEAR = 46; // 52 less holidays and bank holidays
 export const HOURS_PER_WEEK = 37.5;
 export const HOURS_PER_YEAR = WEEKS_PER_YEAR * HOURS_PER_WEEK; // 1,725
 
+// National Living Wage, 21 and over, from April 2026 (gov.uk). Update each April.
+export const UK_MINIMUM_WAGE = 12.71;
+
 export type Goal = "win" | "customers" | "home" | "build";
 
 export const GOALS: { id: Goal; label: string; phrase: string }[] = [
@@ -23,9 +26,9 @@ export const GOALS: { id: Goal; label: string; phrase: string }[] = [
 export type Story = { team: number; hoursEach: number; rate: number; goals: Goal[] };
 
 export const LIMITS = {
-  team: { min: 1, max: 500 },
-  hoursEach: { min: 1, max: 30 },
-  rate: { min: 10, max: 250 },
+  team: { min: 1, max: 100000 },
+  hoursEach: { min: 1, max: 999 },
+  rate: { min: 1, max: 9999 },
 };
 
 let state: Story = { team: 10, hoursEach: 6, rate: 28, goals: [] };

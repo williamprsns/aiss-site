@@ -21,8 +21,8 @@ export default function WorkBody() {
           </a>
         </p>
         <p className="fineprint">
-          AISS Team is what we run our own company on. The demo uses made-up data. Clients stay anonymous, and hours are
-          our estimate until the client signs them off.
+          AISS Team is what we run our own company on. The demo uses made-up data. Clients stay anonymous, and savings are
+          our estimates until each client signs them off.
         </p>
       </section>
 
