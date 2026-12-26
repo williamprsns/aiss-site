@@ -55,7 +55,10 @@ body {
 @keyframes land { from { transform: scale(1.045); } }
 
 /* Hero */
-.hero { position: relative; padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2.5rem, 5vw, 4rem); overflow: hidden; background: radial-gradient(60rem 40rem at 78% 22%, #1a2f4d, transparent 70%); }
+.hero { position: relative; padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2.5rem, 5vw, 4rem); overflow: hidden; isolation: isolate; }
+/* The night outside. The photo is sized so its lit window sits in the gap under the cup, 610px down. */
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("/hero/glass.webp") right 0 top calc(610px - max(50.5vw, 624px)) / max(166vw, 2050px) auto no-repeat; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--night) 6%, rgba(11, 21, 36, 0.86) 34%, rgba(11, 21, 36, 0.12) 66%), linear-gradient(var(--night), transparent 34%, transparent 78%, var(--night)); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
 .hero-title { margin: 0; font-size: clamp(3rem, 7vw, 5.6rem); line-height: 0.96; letter-spacing: -0.045em; font-weight: 500; }
 .hero-done { white-space: nowrap; }
@@ -76,6 +79,13 @@ body {
   .desk { padding-bottom: 8rem; }
   .desk .reel { margin-right: 0; }
   .cup { width: 112px; right: 0.75rem; }
+  .hero::before { background-position: right 0 top 277px; }
+  .hero::after { background: linear-gradient(var(--night) 400px, rgba(11, 21, 36, 0.12) 680px, rgba(11, 21, 36, 0.12) 860px, var(--night) 980px); }
+}
+/* On a phone the lit window sits beside the cup, between the card and the figures. */
+@media (max-width: 600px) {
+  .hero::before { background-position: -1040px 300px; background-size: 1500px auto; }
+  .hero::after { background: linear-gradient(var(--night) 420px, rgba(11, 21, 36, 0.1) 640px, rgba(11, 21, 36, 0.1) 760px, var(--night) 860px); }
 }
 
 /* Running total */
