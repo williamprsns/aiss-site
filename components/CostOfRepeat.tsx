@@ -134,7 +134,7 @@ function Statement({ run }: { run: boolean }) {
   const rows = [
     { what: `${s.team} ${s.team === 1 ? "person" : "people"} × ${s.hoursEach} h a week`, amt: `${whole(s.team * s.hoursEach)} h` },
     { what: `× ${WEEKS_PER_YEAR} working weeks`, amt: `${whole(hours)} h` },
-    { what: `× £${s.rate} an hour`, amt: `£${whole(cost)}` },
+    { what: `at £${s.rate} an hour`, amt: "" },
   ];
 
   return (
@@ -148,15 +148,19 @@ function Statement({ run }: { run: boolean }) {
             </span>
             <span>Statement</span>
           </header>
-          <p className="paper-title">The bill nobody sends you</p>
+          <p className="paper-title">The same jobs, again and again</p>
           <ul className="paper-lines">
             {rows.map((r, i) => (
               <li key={i} className={lines > i ? "on" : undefined}>
                 <span>{r.what}</span>
-                <span className="lead" aria-hidden="true" />
-                <span className="amt">
-                  <Rolling text={r.amt} />
-                </span>
+                {r.amt && (
+                  <>
+                    <span className="lead" aria-hidden="true" />
+                    <span className="amt">
+                      <Rolling text={r.amt} />
+                    </span>
+                  </>
+                )}
               </li>
             ))}
           </ul>
@@ -217,10 +221,10 @@ export default function CostOfRepeat() {
 
   return (
     <section id="cost" className="cost" aria-labelledby="cost-title">
-      <div className="cost-photo" aria-hidden="true" />
       <div className="wrap">
-        <h2 id="cost-title" className="section-title mark">
-          What the same jobs, again and again, cost you
+        <span className="label">01, what it costs</span>
+        <h2 id="cost-title" className="section-title">
+          The bill nobody sends you
         </h2>
         <p className="calc">
           <span>My team is</span>

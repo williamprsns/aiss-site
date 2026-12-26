@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { WM } from "@/lib/wordmark";
+import { LINKS } from "@/lib/links";
 
 type Tone = "light" | "dark";
 
@@ -10,6 +11,7 @@ type Tone = "light" | "dark";
  * the I-beam and the two Ss type themselves back out. The diamond flips every time.
  */
 export function Wordmark({ folded, tone, className }: { folded: boolean; tone: Tone; className?: string }) {
+  const id = useId();
   const ink = tone === "light" ? "#FFFFFF" : "#13233A";
   const shadow = tone === "light" ? "#2C4363" : "#C3CEDA";
   const diamond = tone === "light" ? "#5FBF95" : "#1F6B4F";
@@ -31,6 +33,18 @@ export function Wordmark({ folded, tone, className }: { folded: boolean; tone: T
             <path d={WM[k]} fill={ink} />
           </g>
         ))}
+        {/* The A as it is on the phone icon, shown once folded. */}
+        <g className="wm-icon">
+          <mask id={`${id}m`}>
+            <rect x="-10" y="-10" width="120" height="123" fill="#fff" />
+            <path d="M42 46 L56 61.5 L42 77 L28 61.5Z" fill="#000" />
+          </mask>
+          <g mask={`url(#${id}m)`} fillRule="evenodd">
+            <path d={WM.icon} fill={shadow} transform="translate(1.6 1.6)" />
+            <path d={WM.icon} fill={ink} />
+          </g>
+          <path d="M42 49.5 L52.5 61.5 L42 73.5 L31.5 61.5Z" fill={diamond} />
+        </g>
         <g className="wm-d">
           <path d={WM.diamond} fill={diamond} />
         </g>
@@ -78,7 +92,7 @@ export function HeaderMark() {
 
   return (
     <a
-      href="/"
+      href={LINKS.home}
       aria-label="AISS home"
       className="brand"
       onMouseEnter={() => setHover(true)}

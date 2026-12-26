@@ -5,3 +5,7 @@ out
 .env.local
 *.tsbuildinfo
 next-env.d.ts
+
+# Client screenshots stay out of this public repo until each client agrees.
+public/work/
+preview/dist/

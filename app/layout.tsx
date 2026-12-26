@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/schibsted-grotesk";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "@fontsource/caveat/latin-600.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -31,7 +34,7 @@ const ORG = {
   knowsAbout: ["AI automation", "Bespoke software", "Email automation", "Password management", "SEO"],
 };
 
-export const viewport: Viewport = { themeColor: "#13233A" };
+export const viewport: Viewport = { themeColor: "#0B1524" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
