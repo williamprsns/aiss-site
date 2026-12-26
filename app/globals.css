@@ -58,7 +58,8 @@ body {
 .hero { position: relative; padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2.5rem, 5vw, 4rem); overflow: hidden; isolation: isolate; }
 /* The night outside. The photo is sized so its lit window sits in the gap under the cup, 610px down. */
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("/hero/glass.webp") right 0 top calc(610px - max(50.5vw, 624px)) / max(166vw, 2050px) auto no-repeat; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--night) 6%, rgba(11, 21, 36, 0.86) 34%, rgba(11, 21, 36, 0.12) 66%), linear-gradient(var(--night), transparent 34%, transparent 78%, var(--night)); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--night) 6%, rgba(11, 21, 36, 0.86) 34%, rgba(11, 21, 36, 0.12) 66%), linear-gradient(var(--night), transparent 34%, transparent 70%, var(--night)), radial-gradient(22rem 9rem at calc(50% + 32rem) 88%, rgba(11, 21, 36, 0.75), transparent); }
+@media (min-width: 1600px) { .hero::before { background-size: 182vw auto; background-position: right 0 top calc(610px - 55.4vw); } }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
 .hero-title { margin: 0; font-size: clamp(3rem, 7vw, 5.6rem); line-height: 0.96; letter-spacing: -0.045em; font-weight: 500; }
 .hero-done { white-space: nowrap; }
@@ -79,8 +80,8 @@ body {
   .desk { padding-bottom: 8rem; }
   .desk .reel { margin-right: 0; }
   .cup { width: 112px; right: 0.75rem; }
-  .hero::before { background-position: right 0 top 277px; }
-  .hero::after { background: linear-gradient(var(--night) 400px, rgba(11, 21, 36, 0.12) 680px, rgba(11, 21, 36, 0.12) 860px, var(--night) 980px); }
+  .hero::before { background-position: right 0 top 178px; }
+  .hero::after { background: linear-gradient(var(--night) 400px, rgba(11, 21, 36, 0.12) 680px, rgba(11, 21, 36, 0.12) 840px, var(--night) 940px); }
 }
 /* On a phone the lit window sits beside the cup, between the card and the figures. */
 @media (max-width: 600px) {
