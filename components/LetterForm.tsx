@@ -27,6 +27,13 @@ export default function LetterForm() {
   const copy = useRef<HTMLElement | null>(null);
   const reply = useRef<HTMLDivElement>(null);
 
+  // The sandbox's workshop can start the letter for them: /contact/#ask=words. After the #, so the words never reach a server.
+  useEffect(() => {
+    const said = new URLSearchParams(location.hash.slice(1)).get("ask");
+    const box = letter.current?.elements.namedItem("ask");
+    if (said && box instanceof HTMLTextAreaElement && !box.value) box.value = said.slice(0, 280);
+  }, []);
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;

@@ -23,7 +23,7 @@ ImageDraw.Draw(breath).ellipse((AT[0] - 110, AT[1] - 50, AT[0] + 240, AT[1] + 17
 breath = np.asarray(breath.filter(ImageFilter.GaussianBlur(55))).astype(float)[..., None] / 255
 rng = np.random.default_rng(4)
 mist = np.asarray(Image.fromarray((rng.random((H, W)) * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(1.6))).astype(float)[..., None]
-fogged = glass * (1 - 0.5 * breath) + (np.array([96, 122, 158]) + (mist - 127) * 1.1) * 0.5 * breath
+fogged = glass * (1 - 0.66 * breath) + (np.array([134, 160, 194]) + (mist - 127) * 1.3) * 0.66 * breath
 
 ink = Image.new("L", (W, H))
 draw = ImageDraw.Draw(ink)
@@ -40,7 +40,7 @@ for x, y, n in ((AT[0] + 16, AT[1] + 62, 40),):  # where the water ran
 ink = ink.rotate(-TILT, center=AT, resample=Image.BICUBIC)
 wiped = np.asarray(ink.filter(ImageFilter.GaussianBlur(1.3))).astype(float)[..., None] / 255
 rim = np.clip(np.asarray(ink.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.2))).astype(float)[..., None] / 255 - wiped, 0, 1)
-lit = fogged * (1 - wiped) + clear * 0.72 * wiped + rim * 40
+lit = fogged * (1 - wiped) + clear * 0.42 * wiped + rim * 70
 
 # Grade: cooler, darker, and lifted to the page's own navy so there is no edge between them.
 grey = lit.mean(2, keepdims=True)
@@ -52,7 +52,11 @@ lamp = np.clip((np.asarray(photo.filter(ImageFilter.GaussianBlur(2))).astype(flo
 lamp[: 640], lamp[840:], lamp[:, :1880], lamp[:, 2060:] = 0, 0, 0, 0  # the one light left on
 graded = graded * (1 - lamp) + np.array([255, 226, 168]) * lamp
 done = np.clip(graded, 0, 255).astype("uint8")
+# The words sit at a fixed spot under the card, so wide screens need more glass on the right: the plain strip, mirrored on and on.
+plain = done[:, 2090:]
+done = np.hstack([done, plain[:, ::-1], plain, plain[:, ::-1]])
 Image.fromarray(done).save(f"{out}/glass.webp", quality=72, method=6)
-# A phone is tall and thin, so the wet glass above the skyline carries on upwards, mirrored, behind the headline.
+# On a phone the wet glass above the skyline carries on upwards, mirrored, behind the headline.
 SKY, LEFT = 480, 1664
 Image.fromarray(np.vstack([done[:SKY][::-1], done[:1030]])[:, LEFT:]).save(f"{out}/glass-phone.webp", quality=74, method=6)
+print(done.shape)
