@@ -18,7 +18,6 @@ const money = new Intl.NumberFormat("en-GB", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
-const whole = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 });
 
 export default function LiveLedger() {
   // Render the as-of figure on the server so the static page is right before JS runs.
@@ -69,9 +68,7 @@ export default function LiveLedger() {
         </p>
         <p className="ledger-note">
           Another penny every {pennySeconds} seconds. Since you arrived:{" "}
-          <span className="since">{(sinceArrival * 100).toFixed(1)}p</span>. £
-          {whole.format(figures.confirmedPerYearGbp)} a year of it is confirmed by clients; the rest is our estimate
-          until they sign it off.
+          <span className="since">{(sinceArrival * 100).toFixed(1)}p</span>.
         </p>
       </div>
 

@@ -85,8 +85,8 @@ body {
 }
 /* On a phone the lit window sits beside the cup, between the card and the figures. */
 @media (max-width: 600px) {
-  .hero::before { background-position: -1040px 300px; background-size: 1500px auto; }
-  .hero::after { background: linear-gradient(var(--night) 420px, rgba(11, 21, 36, 0.1) 640px, rgba(11, 21, 36, 0.1) 760px, var(--night) 860px); }
+  .hero::before { background: url("/hero/glass-phone.webp") 0 0 / max(460px, 100vw) auto no-repeat; }
+  .hero::after { background: linear-gradient(var(--night), rgba(11, 21, 36, 0.42) 80px, rgba(11, 21, 36, 0.34) 260px, rgba(11, 21, 36, 0.1) 420px, rgba(11, 21, 36, 0.1) 770px, var(--night) 880px); }
 }
 
 /* Running total */
