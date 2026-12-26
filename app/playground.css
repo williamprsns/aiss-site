@@ -151,6 +151,9 @@
 .pg-screen .pg-bill button { justify-self: end; color: var(--moss); font-weight: 600; background: var(--fern); padding: 0.4em 0.7em; border-radius: 0.55em; white-space: nowrap; }
 .pg-bill em { justify-self: end; margin-right: 0.8em; font: 500 1em/1 var(--mono); color: var(--moss); border: 0.13em solid currentColor; border-radius: 0.35em; padding: 0.3em 0.55em; transform: rotate(-7deg); animation: pg-stamp 340ms cubic-bezier(0.3, 1.5, 0.5, 1); }
 @keyframes pg-stamp { from { transform: rotate(14deg) scale(2.4); opacity: 0; } }
+.pg-screen .pg-bill .pg-undo { display: grid; justify-items: center; gap: 0.35em; background: none; padding: 0.1em 0.2em; }
+.pg-bill .pg-undo em { margin: 0; }
+.pg-undo small { font-size: 0.72em; font-weight: 500; color: #5b6675; text-decoration: underline; text-underline-offset: 0.2em; }
 .pg-pho .pg-bill { grid-template-columns: minmax(0, 1fr) 6.2em; gap: 0 0.5em; }
 .pg-pho .pg-bill > b { grid-area: 1 / 1; }
 .pg-pho .pg-bill > span { grid-area: 2 / 1; }

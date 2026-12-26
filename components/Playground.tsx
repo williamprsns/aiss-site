@@ -358,9 +358,15 @@ function Bills({ side, data, act, say }: ViewProps) {
           : `${pounds(amount)} to ${client}. We'll do the chasing.`,
     );
   };
-  const pay = (id: string) => {
-    act((d) => ({ ...d, bills: d.bills.map((b) => (b.id === id ? { ...b, paid: true } : b)) }));
-    say(data.bills.every((b) => b.paid || b.id === id) ? "Nobody owes you anything. Savour it." : "Paid. No awkward phone call needed.");
+  const mark = (id: string, now: boolean) => {
+    act((d) => ({ ...d, bills: d.bills.map((b) => (b.id === id ? { ...b, paid: now } : b)) }));
+    say(
+      !now
+        ? "Unpaid again. We won't mention it."
+        : data.bills.every((b) => b.paid || b.id === id)
+          ? "Nobody owes you anything. Savour it."
+          : "Paid. No awkward phone call needed.",
+    );
   };
   return (
     <>
@@ -387,9 +393,12 @@ function Bills({ side, data, act, say }: ViewProps) {
             <b>{b.client}</b>
             <span>{pounds(b.amount)}</span>
             {b.paid ? (
-              <em>Paid</em>
+              <button type="button" className="pg-undo" aria-label={`Mark ${b.client} as not paid`} onClick={() => mark(b.id, false)}>
+                <em>Paid</em>
+                <small>undo</small>
+              </button>
             ) : (
-              <button type="button" aria-label={`Mark ${b.client} as paid`} onClick={() => pay(b.id)}>
+              <button type="button" aria-label={`Mark ${b.client} as paid`} onClick={() => mark(b.id, true)}>
                 Mark paid
               </button>
             )}
