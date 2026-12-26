@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Typed from "@/components/Typed";
+import Postbox from "@/components/Postbox";
 import { PREVIEW } from "@/lib/links";
 
 const ENDPOINT =
@@ -19,6 +20,8 @@ export default function LetterForm() {
   const [error, setError] = useState("");
   const [name, setName] = useState("");
   const [size, setSize] = useState({ w: 0, h: 0 });
+  const [aim, setAim] = useState<{ x: number; y: number } | null>(null);
+  const slot = useRef<SVGRectElement>(null);
   const opened = useRef(Date.now());
   const letter = useRef<HTMLFormElement>(null);
   const copy = useRef<HTMLElement | null>(null);
@@ -68,6 +71,14 @@ export default function LetterForm() {
     });
     copy.current = twin;
     setSize({ w: form.offsetWidth, h: form.offsetHeight });
+    // Where the postbox's slot is, measured from the middle of the envelope. No postbox on a phone: it flies off instead.
+    const box = slot.current?.getBoundingClientRect();
+    const from2 = form.getBoundingClientRect();
+    setAim(
+      box?.width
+        ? { x: box.left + box.width / 2 - (from2.left + from2.width / 2), y: box.top - (from2.top + (from2.height / 3) * 2.33) }
+        : null,
+    );
     setState("posting");
   }
 
@@ -81,8 +92,9 @@ export default function LetterForm() {
     if (state === "sent") reply.current?.focus({ preventScroll: true });
   }, [state]);
 
+  let body: React.ReactNode;
   if (state === "sent") {
-    return (
+    body = (
       <div className="post reply" ref={reply} tabIndex={-1} role="status" style={{ outline: "none", minHeight: size.h || undefined }}>
         <p className="reply-text">
           <Typed text={`It's done${name ? `, ${name}` : ""}. We'll be in touch by morning.`} run={1} ms={34} />
@@ -102,7 +114,7 @@ export default function LetterForm() {
     );
   }
 
-  if (state === "posting") {
+  else if (state === "posting") {
     const third = size.h / 3;
     const envH = third * 1.16;
     const vars = {
@@ -110,11 +122,14 @@ export default function LetterForm() {
       ["--env-h" as string]: `${envH}px`,
       ["--env-top" as string]: `${third * 1.75}px`,
       ["--drop" as string]: `${third * 0.84}px`,
+      ["--tx" as string]: `${aim?.x ?? 0}px`,
+      ["--ty" as string]: `${aim?.y ?? 0}px`,
+      ["--pivot" as string]: `${third * 2.33}px`,
     };
-    return (
+    body = (
       <div className="post" style={vars} aria-hidden="true">
         <div className="scene">
-          <div className="parcel">
+          <div className={`parcel${aim ? " posted" : ""}`}>
             <div className="envelope" style={{ zIndex: 1 }}>
               <div className="env-back" />
             </div>
@@ -157,7 +172,7 @@ export default function LetterForm() {
     );
   }
 
-  return (
+  else body = (
     <div className="post">
       <form className="letter" ref={letter} onSubmit={onSubmit}>
         <div className="line">
@@ -200,6 +215,13 @@ export default function LetterForm() {
           </p>
         )}
       </form>
+    </div>
+  );
+
+  return (
+    <div className="desk-ask">
+      {body}
+      <Postbox slot={slot} gulp={state === "posting"} full={state === "sent"} />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 const BUILDS = [
-  "Websites, from 24 hours",
+  "Websites, in as little as a day",
   "Mobile apps, from 7 days",
   "CRMs",
   "Ops dashboards",

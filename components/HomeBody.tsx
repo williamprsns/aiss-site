@@ -4,7 +4,8 @@ import LetterForm from "@/components/LetterForm";
 import LiveLedger from "@/components/LiveLedger";
 import { Cup, Dusk } from "@/components/Scenes";
 import Ticker from "@/components/Ticker";
-import WorkTiles from "@/components/WorkTiles";
+import Projects from "@/components/Projects";
+import Trades from "@/components/Trades";
 import { LINKS, SANDBOX, TEAM_DEMO } from "@/lib/links";
 
 // Each opens the real AISS Team on made-up data, straight on that page.
@@ -62,7 +63,7 @@ export default function HomeBody() {
       <section className="section wrap">
         <span className="label">02, what we&rsquo;ve built</span>
         <h2 className="section-title">Built, and still running</h2>
-        <WorkTiles />
+        <Projects />
         <p className="fineprint">Clients stay anonymous. Savings are our estimates until each client signs them off.</p>
       </section>
 
@@ -91,7 +92,14 @@ export default function HomeBody() {
       </section>
 
       <section className="section wrap">
-        <span className="label">04, how it works</span>
+        <span className="label">04, made yours</span>
+        <h2 className="section-title">Then made yours</h2>
+        <p className="section-lede">Inbox, calendar, pipeline, finances: we keep the core and bend the rest around you.</p>
+        <Trades />
+      </section>
+
+      <section className="section wrap">
+        <span className="label">05, how it works</span>
         <h2 className="section-title">Audit, build, then just message us</h2>
         <ol className="steps">
           {STAGES.map((s) => (
@@ -107,7 +115,7 @@ export default function HomeBody() {
 
       <section className="contact">
         <div className="wrap">
-          <span className="label">05, your turn</span>
+          <span className="label">06, your turn</span>
           <h2 className="section-title">You ask</h2>
           <LetterForm />
         </div>
