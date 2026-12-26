@@ -228,3 +228,4 @@
 .pg-screen .pg-deal button { white-space: nowrap; }
 .pg-lap .pg-deal { padding: 0.7em 0.6em; }
 .pg-lap .pg-deal button { padding: 0.35em 0.5em; gap: 0.35em; }
+.pg-pho .pg-bill .pg-undo em { grid-area: auto; }
