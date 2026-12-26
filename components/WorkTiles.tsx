@@ -12,7 +12,7 @@ const PIECES = [
   { img: "planner", fit: true, who: "An events company", value: 1200, suffix: " m²", line: "drawn, checked and priced on one screen", alt: "A plan of four joined tents on a measured grid" },
   { img: "library", at: "0 100%", who: "The same company", value: 2017, suffix: " photos", line: "and the right one in two clicks", alt: "A photo library filtered to one colour of tent" },
   { img: "designer", at: "0 0", who: "A Christmas tree shop", value: 45, suffix: " hours", line: "back each December. The form does the quoting", alt: "A nine foot tree in red and gold beside its live price" },
-  { img: "agency", at: "50% 22%", who: "A PR agency", value: 2, suffix: " languages", line: "one site, English and Chinese", alt: "A performer in red and green opera costume on a deep red page" },
+  { img: "agency", at: "50% 22%", who: "A PR agency", value: 1, suffix: " day", line: "from first draft to full site, in English and Chinese", alt: "A performer in red and green opera costume on a deep red page" },
 ];
 
 function Piece({ p }: { p: (typeof PIECES)[number] }) {
