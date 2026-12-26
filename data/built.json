@@ -1,0 +1,59 @@
+{
+  "_how": "Everything AISS has built that is live or in daily use. The number on the site is simply the length of this list: add a line and it goes up by one. Only add things that are really running. No client names: this file is public.",
+  "groups": [
+    { "name": "Websites", "items": [
+      "A Christmas tree shop's website",
+      "An events company's website",
+      "A PR agency's website, in two languages",
+      "A whiskey's website",
+      "An investment firm's website",
+      "A foundation's website",
+      "A garden guide's website",
+      "A sandbox you're allowed to break",
+      "The page you're reading"
+    ] },
+    { "name": "Apps", "items": [
+      "A garden guide, on iPhone",
+      "The same guide, on Android",
+      "A portal for the people who look after the gardens",
+      "A tutoring portal with live lessons"
+    ] },
+    { "name": "Forms and shops", "items": [
+      "A 3D tent designer that asks for the quote",
+      "A quote form for bigger builds",
+      "Another for a sister company",
+      "A tree designer: lights, ribbon, price as you go",
+      "A checkout, for paying before the tree drops",
+      "Enquiry emails with the design drawn inside",
+      "A website editor with an undo button"
+    ] },
+    { "name": "Running a business", "items": [
+      "A sales pipeline that fills itself from the website",
+      "A shared inbox that keeps private mail private",
+      "A tent planner, drawn to scale",
+      "A quote builder that makes its own PDFs",
+      "Purchase orders, approved on one page",
+      "Time off and working from home, booked in two taps",
+      "A sales league, for bragging",
+      "A list of what's broken, and who fixed it",
+      "A report on what people search for",
+      "Client rankings, worked out from the emails"
+    ] },
+    { "name": "Running ours", "items": [
+      "An inbox that spots the jobs hiding in it",
+      "A calendar that knows about the inbox",
+      "A pipeline you can drag about",
+      "Invoices and costs, sorted by department",
+      "Budgets that add themselves up",
+      "Documents you can edit, version and sign",
+      "Meeting notes that write themselves",
+      "A password vault",
+      "An assistant that knows the business",
+      "A checker that marks websites out of 100",
+      "A morning paper of AI news",
+      "Traffic reports for the sites we look after",
+      "A lookout that notices when something goes down",
+      "A tally of what we save each client"
+    ] }
+  ]
+}

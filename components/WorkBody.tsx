@@ -1,3 +1,4 @@
+import Built from "@/components/Built";
 import Projects from "@/components/Projects";
 import Trades from "@/components/Trades";
 import { LINKS, TEAM_DEMO } from "@/lib/links";
@@ -8,6 +9,7 @@ export default function WorkBody() {
       <section className="wrap page-top">
         <span className="label">Work</span>
         <h1 className="section-title">Built, and still running</h1>
+        <Built open />
         <Projects />
         <p className="after-list">
           <a href={TEAM_DEMO("/")} className="button">

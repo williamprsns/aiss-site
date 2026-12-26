@@ -1,5 +1,7 @@
+import Built from "@/components/Built";
 import CostOfRepeat from "@/components/CostOfRepeat";
 import HeroReel from "@/components/HeroReel";
+import HowItGoes from "@/components/HowItGoes";
 import LetterForm from "@/components/LetterForm";
 import LiveLedger from "@/components/LiveLedger";
 import { Cup, Dusk } from "@/components/Scenes";
@@ -9,12 +11,6 @@ import Playground from "@/components/Playground";
 import Projects from "@/components/Projects";
 import Trades from "@/components/Trades";
 import { LINKS, SANDBOX } from "@/lib/links";
-
-const STAGES = [
-  { name: "Audit", line: "We time the jobs that repeat and price each one." },
-  { name: "Build", line: "We build what takes them over." },
-  { name: "Partnership", line: "You message us. It gets done." },
-];
 
 export default function HomeBody() {
   return (
@@ -57,6 +53,7 @@ export default function HomeBody() {
       <section className="section wrap">
         <span className="label">02, what we&rsquo;ve built</span>
         <h2 className="section-title">Built, and still running</h2>
+        <Built />
         <Projects />
         <p className="fineprint">Clients stay anonymous. Savings are our estimates until each client signs them off.</p>
       </section>
@@ -80,17 +77,8 @@ export default function HomeBody() {
 
       <section className="section wrap">
         <span className="label">05, how it works</span>
-        <h2 className="section-title">Audit, build, then just message us</h2>
-        <ol className="steps">
-          {STAGES.map((s) => (
-            <li key={s.name}>
-              <i className="dia" />
-              <h3>{s.name}</h3>
-              <p>{s.line}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="secure">Security runs underneath all of it, checked by a specialist.</p>
+        <h2 className="section-title">Hand over the boring bit</h2>
+        <HowItGoes />
       </section>
 
       <section className="contact" id="contact">

@@ -32,6 +32,17 @@ export default function LetterForm() {
     const said = new URLSearchParams(location.hash.slice(1)).get("ask");
     const box = letter.current?.elements.namedItem("ask");
     if (said && box instanceof HTMLTextAreaElement && !box.value) box.value = said.slice(0, 280);
+
+    // "Hand over the boring bit" fills it in too, unless they've written something of their own.
+    let ours = "";
+    const onAsk = (e: Event) => {
+      const el = letter.current?.elements.namedItem("ask");
+      if (!(el instanceof HTMLTextAreaElement) || (el.value && el.value !== ours)) return;
+      ours = String((e as CustomEvent).detail).slice(0, 280);
+      el.value = ours;
+    };
+    window.addEventListener("aiss:ask", onAsk);
+    return () => window.removeEventListener("aiss:ask", onAsk);
   }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
