@@ -8,11 +8,22 @@ import { useSeen } from "@/lib/useTween";
 
 // Clients stay anonymous: no names, logos, hire prices or guests' faces in any picture.
 // Pictures live in public/work, outside this public repo until each client agrees.
+const src = (img: string) => `${PREVIEW ? "" : "/"}work/${img}.webp`;
+
+const SITES = [
+  { img: "site-events", alt: "An events company's website" },
+  { img: "site-agency", alt: "A PR agency's website" },
+  { img: "site-trees", alt: "A Christmas tree shop's website" },
+  { img: "site-gardens", alt: "A garden guide's website" },
+  { img: "site-invest", alt: "An investment company's website" },
+  { img: "site-whiskey", alt: "A whiskey maker's website" },
+  { img: "site-foundation", alt: "A charitable foundation's website" },
+];
+
 const PIECES = [
-  { img: "planner", fit: true, who: "An events company", value: 1200, suffix: " m²", line: "drawn, checked and priced on one screen", alt: "A plan of four joined tents on a measured grid" },
-  { img: "library", at: "0 100%", who: "The same company", value: 2017, suffix: " photos", line: "and the right one in two clicks", alt: "A photo library filtered to one colour of tent" },
-  { img: "designer", at: "0 0", who: "A Christmas tree shop", value: 45, suffix: " hours", line: "back each December. The form does the quoting", alt: "A nine foot tree in red and gold beside its live price" },
-  { img: "agency", at: "50% 22%", who: "A PR agency", value: 1, suffix: " day", line: "from first draft to full site, in English and Chinese", alt: "A performer in red and green opera costume on a deep red page" },
+  { img: "", who: "Shops, agencies, investors and a whiskey maker", value: 7, suffix: " websites", line: "designed and built by us. The latest took a day", alt: "" },
+  { img: "planner", who: "An events company", value: 1100, suffix: " hours", line: "back a year. One app runs its sales and operations", alt: "A tent layout drawn to scale inside the app" },
+  { img: "designer", who: "A Christmas tree shop", value: 45, suffix: " hours", line: "back each December. The form does the quoting", alt: "A nine foot tree in red and gold beside its live price" },
 ];
 
 function Piece({ p }: { p: (typeof PIECES)[number] }) {
@@ -22,11 +33,20 @@ function Piece({ p }: { p: (typeof PIECES)[number] }) {
     if (seen) setRun((n) => n + 1);
   }, [seen]);
   return (
-    <li ref={ref} className="piece" onPointerEnter={(e) => e.pointerType === "mouse" && setRun((n) => n + 1)}>
-      <div className={`shot${p.fit ? " fit" : ""}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${PREVIEW ? "" : "/"}work/${p.img}.webp`} alt={p.alt} style={{ objectPosition: p.at }} />
-      </div>
+    <li ref={ref} className={`piece${p.img ? "" : " wide"}`} onPointerEnter={(e) => e.pointerType === "mouse" && setRun((n) => n + 1)}>
+      {p.img ? (
+        <div className="shot">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src(p.img)} alt={p.alt} />
+        </div>
+      ) : (
+        <div className="sites">
+          {SITES.map((x) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={x.img} src={src(x.img)} alt={x.alt} />
+          ))}
+        </div>
+      )}
       <p className="piece-who">{p.who}</p>
       <p className="piece-fig">
         <CountUp value={p.value} suffix={p.suffix} />
@@ -42,7 +62,7 @@ export default function WorkTiles() {
   return (
     <ul className="work">
       {PIECES.map((p) => (
-        <Piece key={p.img} p={p} />
+        <Piece key={p.who} p={p} />
       ))}
     </ul>
   );

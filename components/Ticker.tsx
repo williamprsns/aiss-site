@@ -1,0 +1,38 @@
+const BUILDS = [
+  "Websites, from 24 hours",
+  "Mobile apps, from 7 days",
+  "CRMs",
+  "Ops dashboards",
+  "Automations",
+  "AI connectors",
+  "Password managers",
+];
+
+/** One thin line of everything we build, always moving. Pauses when pointed at. */
+export default function Ticker() {
+  const run = (hidden: boolean) => (
+    <ul aria-hidden={hidden || undefined}>
+      {BUILDS.map((b) => (
+        <li key={b}>
+          {b}
+          <i className="dia" />
+        </li>
+      ))}
+      <li className="ticker-sum">
+        All in one simple system
+        <i className="dia" />
+      </li>
+    </ul>
+  );
+  return (
+    <section className="ticker" aria-label="What we build">
+      <p>One system. Less time, less money.</p>
+      <div className="ticker-window">
+        <div className="ticker-belt">
+          {run(false)}
+          {run(true)}
+        </div>
+      </div>
+    </section>
+  );
+}

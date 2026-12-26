@@ -3,6 +3,7 @@ import HeroReel from "@/components/HeroReel";
 import LetterForm from "@/components/LetterForm";
 import LiveLedger from "@/components/LiveLedger";
 import { Cup, Dusk } from "@/components/Scenes";
+import Ticker from "@/components/Ticker";
 import WorkTiles from "@/components/WorkTiles";
 import { LINKS, SANDBOX, TEAM_DEMO } from "@/lib/links";
 
@@ -53,6 +54,8 @@ export default function HomeBody() {
           <LiveLedger />
         </div>
       </section>
+
+      <Ticker />
 
       <CostOfRepeat />
 

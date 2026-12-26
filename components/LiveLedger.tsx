@@ -82,12 +82,6 @@ export default function LiveLedger() {
             <CountUp value={Math.round(figures.savedPerYearGbp)} prefix="£" />
           </dd>
         </div>
-        <div>
-          <dt>Staff hours back per year</dt>
-          <dd>
-            <CountUp value={figures.hoursPerYear} />
-          </dd>
-        </div>
       </dl>
     </section>
   );
