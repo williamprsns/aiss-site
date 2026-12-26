@@ -93,7 +93,7 @@ export default function HomeBody() {
         <p className="secure">Security runs underneath all of it, checked by a specialist.</p>
       </section>
 
-      <section className="contact">
+      <section className="contact" id="contact">
         <div className="wrap">
           <span className="label">06, your turn</span>
           <h2 className="section-title">You ask</h2>
