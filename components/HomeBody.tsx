@@ -4,17 +4,10 @@ import LetterForm from "@/components/LetterForm";
 import LiveLedger from "@/components/LiveLedger";
 import { Cup, Dusk } from "@/components/Scenes";
 import Ticker from "@/components/Ticker";
+import Playground from "@/components/Playground";
 import Projects from "@/components/Projects";
 import Trades from "@/components/Trades";
-import { LINKS, SANDBOX, TEAM_DEMO } from "@/lib/links";
-
-// Each opens the real AISS Team on made-up data, straight on that page.
-const DEMOS = [
-  { name: "Every inbox, one place", line: "Gmail and Outlook together, filed to the right client.", href: TEAM_DEMO("/emails") },
-  { name: "Logins vault", line: "Passwords and keys, with who can see what.", href: TEAM_DEMO("/vault") },
-  { name: "Finances", line: "Invoices, paid and owed, ready for Xero.", href: TEAM_DEMO("/finances") },
-  { name: "Sales pipeline", line: "Every deal from first call to retainer.", href: TEAM_DEMO("/pipeline") },
-];
+import { LINKS, SANDBOX } from "@/lib/links";
 
 const STAGES = [
   { name: "Audit", line: "We time the jobs that repeat and price each one." },
@@ -72,23 +65,8 @@ export default function HomeBody() {
       <section className="section wrap">
         <span className="label">03, the sandbox</span>
         <h2 className="section-title">Go on, break something</h2>
-        <p className="section-lede">The real tools, on made-up data. You get your own copy, wiped after two hours.</p>
-        <ul className="demos">
-          {DEMOS.map((t) => (
-            <li key={t.name}>
-              <a href={t.href}>
-                <strong>{t.name}</strong>
-                <i className="dia" />
-                <span>{t.line}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="after-list">
-          <a href={SANDBOX} className="ghost">
-            See every demo
-          </a>
-        </p>
+        <p className="section-lede">Type in your own names and numbers. It&rsquo;s all made up, so you can&rsquo;t do any harm.</p>
+        <Playground />
       </section>
 
       <section className="section wrap">
