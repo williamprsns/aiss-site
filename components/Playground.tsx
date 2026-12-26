@@ -3,15 +3,14 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Typed from "@/components/Typed";
 import { Wordmark } from "@/components/Wordmark";
-import { SANDBOX, TEAM_DEMO } from "@/lib/links";
 import { DEAL_STAGES, START, TEAM, fileTo, newId, newSecret, pounds, type Data, type Login, type Mail } from "@/lib/playground";
 import { useTween } from "@/lib/useTween";
 
 const APPS = [
-  { key: "mail", short: "Emails", name: "Every inbox, one place", line: "Gmail and Outlook together, filed to the right client.", page: "/emails", icon: "M3 6h18v12H3zM3 7l9 6 9-6" },
-  { key: "logins", short: "Passwords", name: "Logins vault", line: "Passwords and keys, with who can see what.", page: "/vault", icon: "M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3" },
-  { key: "bills", short: "Finances", name: "Finances", line: "Invoices, paid and owed, ready for Xero.", page: "/finances", icon: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" },
-  { key: "deals", short: "Pipeline", name: "Sales pipeline", line: "Every deal from first call to retainer.", page: "/pipeline", icon: "M4 20V12M10 20V7M16 20v-6M21 20H3" },
+  { key: "mail", short: "Emails", icon: "M3 6h18v12H3zM3 7l9 6 9-6" },
+  { key: "logins", short: "Passwords", icon: "M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3" },
+  { key: "bills", short: "Finances", icon: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" },
+  { key: "deals", short: "Pipeline", icon: "M4 20V12M10 20V7M16 20v-6M21 20H3" },
 ] as const;
 type App = (typeof APPS)[number]["key"];
 type Side = "lap" | "pho";
@@ -77,6 +76,7 @@ export default function Playground() {
     }, 2100);
   };
 
+  const rolls = courier?.n ?? 0;
   const current = APPS.find((a) => a.key === app)!;
   const device = (side: Side) => {
     const props = { side, data: seen[side], act: act(side), say };
@@ -111,25 +111,30 @@ export default function Playground() {
 
   return (
     <div className="pg">
-      <div className="pg-tabs">
-        {APPS.map((a) => (
-          <button key={a.key} type="button" aria-pressed={a.key === app} onClick={() => setApp(a.key)}>
-            <i className="dia" />
-            <strong>{a.name}</strong>
-            <span>{a.line}</span>
-          </button>
-        ))}
-      </div>
+      <p className="pg-box">
+        Or there&rsquo;s the toy version <small>ages 3 and up, no batteries</small>
+      </p>
 
       <div ref={desk} className={`pg-desk${broken ? " broken" : ""}`}>
         <div className="pg-lap" inert={small || broken} aria-hidden={small || undefined}>
+          <svg className="pg-key" viewBox="0 0 60 40" aria-hidden="true" style={{ transform: `rotateX(${rolls * 540}deg)` }}>
+            <path d="M58 20H28M28 20C32 6 22 1 14 4S8 18 28 20M28 20C32 34 22 39 14 36S8 22 28 20" />
+          </svg>
           <div className="pg-lid">
             <div className="pg-screen">{device("lap")}</div>
           </div>
           <div className="pg-base">
             <i className="dia" />
           </div>
+          {["left", "right"].map((w) => (
+            <span key={w} className={`pg-wheel ${w}`} style={{ transform: `rotate(${rolls * 360}deg)` }} aria-hidden="true">
+              <i className="dia" />
+            </span>
+          ))}
         </div>
+        <svg className="pg-string" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 8C30 70 60 60 100 20" />
+        </svg>
         <div className="pg-pho" inert={broken}>
           <div className="pg-screen">{device("pho")}</div>
         </div>
@@ -144,15 +149,8 @@ export default function Playground() {
           <button type="button" className="ghost pg-smash" onClick={smash} disabled={broken}>
             Break it
           </button>
-          <a href={TEAM_DEMO(current.page)} className="button">
-            Open the real one
-          </a>
         </div>
       </div>
-      <p className="fineprint">
-        This is a small copy of AISS Team, on made-up data. The real one gives you your own version, wiped after two hours.{" "}
-        <a href={SANDBOX}>See every demo</a>
-      </p>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import HeroReel from "@/components/HeroReel";
 import LetterForm from "@/components/LetterForm";
 import LiveLedger from "@/components/LiveLedger";
 import { Cup, Dusk } from "@/components/Scenes";
+import RealThing from "@/components/RealThing";
 import Ticker from "@/components/Ticker";
 import Playground from "@/components/Playground";
 import Projects from "@/components/Projects";
@@ -65,7 +66,8 @@ export default function HomeBody() {
       <section className="section wrap">
         <span className="label">03, the sandbox</span>
         <h2 className="section-title">Go on, break something</h2>
-        <p className="section-lede">Type in your own names and numbers. It&rsquo;s all made up, so you can&rsquo;t do any harm.</p>
+        <p className="section-lede">This is the system we run our own company on. You get your own copy, wiped after two hours.</p>
+        <RealThing />
         <Playground />
       </section>
 
