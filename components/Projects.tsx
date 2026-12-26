@@ -39,7 +39,12 @@ const PROJECTS: Project[] = [
     shots: [
       { say: "Drawn to the half metre", img: "planner", alt: "Four joined tents drawn to scale in the tent designer", pops: [{ img: "planner-kit", left: -4, top: 30, width: 34, kind: "sheet" }] },
       { say: "Every last peg counted", img: "planner", alt: "The same plan, with its pick list of pegs, plates and carabiners", pops: [{ img: "planner-pick", left: 63, top: 34, width: 40, kind: "sheet" }] },
-      { say: "Then seen in 3D, guests and all", img: "planner-3d", alt: "A 3D tent on grass with tables, guests and festoon lights" },
+      {
+        say: "Then seen in 3D, guests and all",
+        img: "planner",
+        alt: "The plan again, with its tent standing beside it in 3D: tables, guests and festoon lights",
+        pops: [{ img: "planner-tent", left: 27, top: 61, width: 78, kind: "cut" }],
+      },
     ],
   },
   {
@@ -51,7 +56,7 @@ const PROJECTS: Project[] = [
     suffix: " hours",
     line: "to build, with a 3D tent designer for a quote form",
     shots: [
-      { say: "The front door", img: "events-home", alt: "A stretch tent beside a pool at dusk", pops: [{ img: "events-quote", left: 5, top: 84.4, width: 14.9, kind: "cut" }] },
+      { say: "The front door", img: "events-home", alt: "A stretch tent beside a pool at dusk", pops: [{ img: "events-quote", left: 4.04, top: 72.41, width: 12.09, kind: "cut" }] },
       { say: "The quote form", img: "events-designer", alt: "A 3D tent surrounded by choices of event, colour, sides and guests" },
     ],
   },
@@ -64,7 +69,7 @@ const PROJECTS: Project[] = [
     suffix: " hours",
     line: "to build, in English and in Chinese",
     shots: [
-      { say: "The entrance", img: "agency-home", alt: "An opera performer mid-leap on deep red", pops: [{ img: "agency-dancer", left: 63.3, top: 12, width: 32.6, kind: "cut" }] },
+      { say: "The entrance", img: "agency-home", alt: "An opera performer mid-leap on deep red", pops: [{ img: "agency-dancer", left: 62.1, top: 12.06, width: 31.09, kind: "cut" }] },
       { say: "The work", img: "agency-work", alt: "A fan of event photographs" },
       { say: "More of it", img: "agency-more", alt: "Another fan of event photographs" },
     ],
