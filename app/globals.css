@@ -1,6 +1,7 @@
 @import "./brand.css";
 @import "./playground.css";
 @import "./built.css";
+@import "./scenes.css";
 @tailwind base;
 @tailwind utilities;
 

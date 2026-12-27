@@ -50,7 +50,7 @@ export default function HomeBody() {
 
       <CostOfRepeat />
 
-      <section className="section wrap">
+      <section className="section wrap on-mars">
         <span className="label">02, what we&rsquo;ve built</span>
         <h2 className="section-title">Built, and still running</h2>
         <Built />
@@ -68,7 +68,7 @@ export default function HomeBody() {
         <Playground />
       </section>
 
-      <section className="section wrap">
+      <section className="section wrap on-street">
         <span className="label">04, made yours</span>
         <h2 className="section-title">Then made yours</h2>
         <p className="section-lede">Inbox, calendar, pipeline, finances: we keep the core and bend the rest around you.</p>

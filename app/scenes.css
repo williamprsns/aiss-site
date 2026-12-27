@@ -1,0 +1,22 @@
+/* Faint photos behind three sections, graded by tools/scenes.py. Each lies in the quiet part of its section; nothing is read on top of the busy part. */
+main { overflow-x: clip; }
+.cost { position: relative; isolation: isolate; }
+.cost::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/hero/hall.webp") 50% 42% / max(100%, 1400px) auto no-repeat; }
+.on-mars, .on-street { --scene: max(100vw, 1280px); position: relative; isolation: isolate; }
+.on-mars::before, .on-street::before { content: ""; position: absolute; z-index: -1; left: calc(50% - var(--scene) / 2); width: var(--scene); height: calc(var(--scene) * 0.5639); background: 0 0 / 100% auto no-repeat; pointer-events: none; }
+/* Sky behind the count, then the factory in a gap of its own before the projects. */
+.on-mars::before { top: 0; opacity: 0.88; background-image: url("/hero/mars.webp"); }
+.on-mars .tally-few { margin-top: max(1rem, calc(var(--scene) * 0.42 - 305px)); }
+/* With the full list open there is a lot to read, so the planet steps back. */
+.on-mars::before { transition: opacity 400ms ease; }
+.on-mars:has(.tally-list)::before { opacity: 0.22; }
+/* The street runs along the bottom, under everything it could be made into. */
+.section.on-street { padding-bottom: calc(var(--scene) * 0.285); }
+.on-street::before { bottom: calc(var(--scene) * -0.115); background-image: url("/hero/town.webp"); }
+@media (max-width: 760px) {
+  .cost::before { background-size: auto 60rem; background-position: 50% 8rem; }
+  .on-mars, .on-street { --scene: 900px; }
+  .on-mars::before { left: -110px; top: 215px; }
+  .on-mars .tally-few { margin-top: 15.5rem; }
+  .on-street::before { left: -430px; }
+}
