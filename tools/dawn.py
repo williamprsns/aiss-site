@@ -69,7 +69,7 @@ def dawn(name, crowd, span, up, down, bend, px, scale, thin, logo, size, words, 
     for _ in range(own_stars):
         u, v = rng.uniform(-span / 2, span / 2), rng.uniform(-up, 0)
         r = rng.choice([0.9, 1.4, 2.1], p=[0.7, 0.25, 0.05]) * min(1, 0.36 * s + 0.28)
-        if not (words[0] < u < words[2] and words[1] < v < words[3]) and not (abs(u - logo[0]) < size * 0.6 and -6 < v - logo[1] < size + 6):
+        if not -165 < v < -40 and not (words[0] < u < words[2] and words[1] < v < words[3]) and not (abs(u - logo[0]) < size * 0.6 and -6 < v - logo[1] < size + 6):
             q, t = (u + span / 2) * s, (v + up) * s
             p.ellipse((q - r, t - r, q + r, t + r), fill=int(rng.uniform(60, 215)))
     lx, ly = logo
@@ -94,5 +94,5 @@ def dawn(name, crowd, span, up, down, bend, px, scale, thin, logo, size, words, 
     Image.fromarray(np.clip(a, 0, 255).astype("uint8")).save(f"{out}/{name}.webp", quality=82, method=6)
 
 
-dawn("dawn", 1010, 1900, 420, 330, 52, 2400, W / 1900, 1.9, (-15, -205), 74, (-520, -400, -25, -40), 620)
+dawn("dawn", 1010, 1900, 420, 330, 52, 2400, W / 1900, 1.9, (330, -300), 74, (-520, -400, -25, -40), 620)
 dawn("dawn-phone", 510, 600, 700, 330, 30, 1200, 1.5, 1.15, (175, -520), 56, (-300, -440, 300, -340), 420)

@@ -14,7 +14,6 @@ export default function PrivacyBody() {
   return (
     <main id="main">
       <div className="wrap page-top privacy">
-        <span className="label">Privacy</span>
         <h1 className="section-title">What we know about you</h1>
         <p className="section-lede">Less than you&rsquo;d think. Last updated {PRIVACY_DATE}.</p>
 

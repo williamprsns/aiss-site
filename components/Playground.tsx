@@ -112,7 +112,7 @@ export default function Playground() {
   return (
     <div className="pg">
       <p className="pg-box">
-        Or there&rsquo;s the toy version <small>ages 3 and up, no batteries</small>
+        The toy version <small>ages 3 and up, no batteries</small>
       </p>
 
       <div ref={desk} className={`pg-desk${broken ? " broken" : ""}`}>

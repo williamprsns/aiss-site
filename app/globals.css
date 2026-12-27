@@ -49,7 +49,7 @@ body {
 
 /* Type */
 .label { display: block; margin: 0 0 0.9rem; font: 500 0.85rem/1.4 var(--mono); color: var(--leaf); }
-.section { padding-top: clamp(4.5rem, 9vw, 7.5rem); }
+.section { padding-top: clamp(4rem, 7vw, 6rem); }
 .section-title { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 500; margin: 0; max-width: 20ch; }
 .section-lede { margin: 1rem 0 0; max-width: 34rem; color: var(--dim); }
 .fineprint { margin-top: 1.5rem; font-size: 0.85rem; color: var(--dim); }
@@ -218,7 +218,7 @@ body {
 .after-list { display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 2rem 0 0; }
 
 /* Ask: a typewritten letter you could pick up */
-.contact { padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
+.contact { padding: clamp(4rem, 7vw, 6rem) 0; }
 .contact.page { padding-top: clamp(3rem, 6vw, 5rem); min-height: 78vh; }
 .post { position: relative; margin-top: 2.5rem; max-width: 46rem; }
 .letter {
@@ -246,7 +246,7 @@ body {
 .letter .line.to { margin: 1.5rem 0 0; }
 .letter-end { display: flex; flex-wrap: wrap; gap: 0.8rem 1.25rem; align-items: center; margin-top: 2rem; }
 .letter .button { font: 500 1rem/1 var(--mono); padding: 1.05rem 2rem; box-shadow: 0 10px 20px -12px rgba(20, 60, 45, 0.7); }
-.letter-privacy a { color: inherit; }
+.letter-privacy a { color: inherit; white-space: nowrap; }
 .letter-privacy { margin: 0; font-size: 0.8rem; color: #625c50; flex: 1 1 14rem; }
 .letter-error { margin: 1rem 0 0; color: #97321d; font-size: 0.95rem; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -460,53 +460,12 @@ body {
 }
 
 /* Built */
-.built {
-  list-style: none;
-  padding: 0;
-  margin: 2.5rem 0 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-}
-.built li {
-  display: flex;
-  flex-direction: column;
-  padding-top: 1.25rem;
-  border-top: 2px solid var(--ink);
-}
-.built-num {
-  font-variant-numeric: proportional-nums !important;
-  font-size: clamp(3rem, 6.5vw, 5.25rem);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  font-variant-numeric: proportional-nums;
-  text-shadow: var(--mark);
-}
-.built-unit {
-  margin-top: 0.4rem;
-  color: var(--moss);
-  font-weight: 600;
-}
-.built-what {
-  margin-top: 0.75rem;
-  color: var(--slate);
-  font-size: 0.95rem;
-}
-@media (max-width: 760px) {
-  .built {
-    grid-template-columns: 1fr;
-  }
-}
-
-
-/* The one light section: off-white, for the visitor's own sums */
 .cost { --mist: #ebe4d8; --steel: #d2c8b7; --slate: #59606c; --paper: #fffdf8; color: var(--ink); }
 
 /* What repeat work costs: the audit scans a week, a statement prints */
 .cost {
   margin-top: 0;
-  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+  padding: clamp(3.5rem, 6vw, 5rem) 0;
   background: var(--cream);
 }
 .calc {
@@ -860,44 +819,8 @@ body {
 }
 
 /* What the same hours would buy */
-.instead {
-  margin-top: clamp(3.5rem, 7vw, 5rem);
-}
-.instead-title {
-  margin: 0;
-  font-weight: 700;
-  font-size: clamp(1.5rem, 3vw, 2.1rem);
-  letter-spacing: -0.03em;
-}
-.instead .built {
-  margin-top: 1.5rem;
-}
-.instead .built li {
-  position: relative;
-  border-top: 0;
-  opacity: 0;
-  transform: translateY(14px);
-}
-.instead .built li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 2px;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-.instead.run .built li {
-  opacity: 1;
-  transform: none;
-  transition: opacity 500ms ease calc(var(--i) * 160ms), transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 160ms);
-}
-.instead.run .built li::before {
-  transform: scaleX(1);
-  transition: transform 700ms cubic-bezier(0.6, 0, 0.3, 1) calc(var(--i) * 160ms);
-}
+.instead { margin: 2.25rem 0 0; max-width: 46rem; text-wrap: balance; font-size: clamp(1.1rem, 1.8vw, 1.35rem); line-height: 1.5; letter-spacing: -0.01em; color: var(--ink); }
+.instead .num { font-weight: 500; color: var(--moss); }
 
 /* The wordmark folds into its A as you read down, and types itself back out */
 .wm {
@@ -961,16 +884,9 @@ body {
 .wm-d { transition-property: transform, opacity; }
 
 .cost .section-title { color: var(--ink); }
-.cost .label { color: var(--moss); }
 .cost .dia { background: var(--moss); }
 .cost { margin-top: 0; }
 .scan, .paper { background: #fffdf8; }
-.instead .built-num { font: 500 clamp(2.2rem, 4.5vw, 3.4rem)/1 var(--mono); letter-spacing: -0.07em; color: var(--moss); text-shadow: none; }
-.instead .built-unit { color: var(--ink); font-weight: 500; }
-.instead .built li { padding: 1.3rem; border-radius: 14px; background: #fffdf8; box-shadow: 0 18px 34px -24px rgba(60, 45, 20, 0.55); }
-.instead .built li::before { display: none; }
-.instead .built { gap: 1.25rem; }
-.instead-title { font-weight: 500; font-size: clamp(1.3rem, 2.2vw, 1.6rem); }
 .calc { font-size: clamp(1.05rem, 1.8vw, 1.3rem); }
 .blank-num { font-family: var(--mono); font-weight: 500; }
 .blank-num input { letter-spacing: -0.04em; }
@@ -1016,7 +932,6 @@ body {
 /* Remarks on the numbers they type */
 .aside p { margin: 1.1rem 0 0; max-width: 44rem; font: 400 0.95rem/1.55 var(--mono); color: var(--moss); animation: remark 260ms cubic-bezier(0.2, 0.9, 0.2, 1.2); }
 @keyframes remark { from { opacity: 0; transform: translateY(6px); } }
-.built-num { white-space: nowrap; }
 .say-it { font-family: var(--mono); font-size: 0.82rem; }
 .say-it button { background: none; border: 0; padding: 0.6rem 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 4px; }
 .site-footer .ibeam { color: var(--moss); }

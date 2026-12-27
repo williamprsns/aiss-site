@@ -86,7 +86,7 @@ export default function Built() {
           </section>
         </div>
       )}
-      <p className="tally-few">A few examples:</p>
+      <span className="tally-few" aria-hidden="true" />
     </div>
   );
 }

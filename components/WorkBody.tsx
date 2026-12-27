@@ -7,7 +7,6 @@ export default function WorkBody() {
   return (
     <main id="main">
       <section className="wrap page-top work-top">
-        <span className="label">Work</span>
         <h1 className="section-title">Built, and still running</h1>
         <Built />
         <Projects />

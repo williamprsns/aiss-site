@@ -1,5 +1,6 @@
 "use client";
 
+import Row from "@/components/Row";
 import type { ReactNode } from "react";
 import Candles from "@/components/Candles";
 import { useSeen } from "@/lib/useTween";
@@ -216,12 +217,12 @@ export default function Trades() {
   return (
     <>
       <Defs />
-      <ul className="trades">
+      <Row className="trades" label="How it bends for each trade">
         {TRADES.map((t) => (
           <Trade key={t.who} t={t} />
         ))}
         <Candles />
-      </ul>
+      </Row>
       <p className="no-limit">
         No presets, so no ceiling: what we can build is <em>unlimited</em>. If you can describe it, we can build it.
       </p>

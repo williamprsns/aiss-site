@@ -195,30 +195,13 @@ function Instead({ run }: { run: boolean }) {
   const weeksOff = useTween(run ? hours / HOURS_PER_WEEK / s.team : 0, 1200, 0);
   const calls = useTween(run ? hours * 2 : 0, 1200, 0);
   const people = useTween(run ? hours / HOURS_PER_YEAR : 0, 1200, 0);
-  const moby = hours / 24;
-
-  const items = [
-    { n: oneDp(weeksOff), unit: s.team === 1 ? "weeks off, every year" : "weeks off each, every year", what: "Holiday the whole team could take without anything slipping." },
-    { n: whole(calls), unit: "calls with new clients", what: "Half an hour each. The calls that turn into work." },
-    { n: oneDp(people), unit: people >= 0.95 && people < 1.05 ? "full-time person" : "full-time people", what: "Paid all year to copy, paste, chase, and retype." },
-  ];
 
   return (
-    <div className={`instead${run ? " run" : ""}`}>
-      <h3 className="instead-title">The same hours would buy</h3>
-      <ul className="built">
-        {items.map((it, i) => (
-          <li key={i} style={{ ["--i" as string]: i }}>
-            <span className="built-num" style={fit(it.n, 8)}>
-              {it.n}
-            </span>
-            <span className="built-unit">{it.unit}</span>
-            <span className="built-what">{it.what}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="fineprint">Or {whole(moby)} readings of Moby-Dick, aloud, cover to cover. About a day each.</p>
-    </div>
+    <p className="instead">
+      The same hours would buy <b className="num">{oneDp(weeksOff)}</b> {s.team === 1 ? "weeks off, every year" : "weeks off each, every year"}, or{" "}
+      <b className="num">{whole(calls)}</b> calls with new clients, or <b className="num">{oneDp(people)}</b>{" "}
+      {people >= 0.95 && people < 1.05 ? "full-time person" : "full-time people"}. Or Moby-Dick, read aloud, {whole(hours / 24)} times.
+    </p>
   );
 }
 
@@ -230,7 +213,6 @@ export default function CostOfRepeat() {
   return (
     <section id="cost" className="cost" aria-labelledby="cost-title">
       <div className="wrap">
-        <span className="label">01, what it costs</span>
         <h2 id="cost-title" className="section-title">
           The bill nobody sends you
         </h2>

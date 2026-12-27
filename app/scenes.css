@@ -8,13 +8,13 @@ main { overflow-x: clip; }
 .section.on-mars { padding-top: clamp(4.5rem, 6vw, 5.5rem); }
 .on-mars .tally { margin-top: 1.75rem; }
 .on-mars::before { top: -65px; opacity: 0.88; background-image: url("/hero/mars.webp"); }
-.on-mars .tally-few { margin-top: max(1rem, calc(var(--scene) * 0.42 - 354px)); }
+.on-mars .tally-few { margin-top: max(1rem, calc(var(--scene) * 0.42 - 430px)); }
 /* With the full list open there is a lot to read, so the planet steps back. */
 .on-mars::before { transition: opacity 400ms ease; }
 .on-mars:has(.tally-list)::before { opacity: 0.22; }
 /* The street is only a backdrop: dimmed, behind the last of the trades, with their words on top. */
 .section.on-street { padding-bottom: 3rem; }
-.on-street::before { bottom: calc(var(--scene) * -0.09); opacity: 0.38; background-image: url("/hero/town.webp"); }
+.on-street::before { bottom: calc(var(--scene) * -0.09); opacity: 0.42; background-image: url("/hero/town.webp"); }
 .on-street .trade p:not(.trade-tag) { color: #bcc6d2; }
 /* On a tablet "Show all" drops to its own line, so the factory moves down to stay clear of it. */
 @media (min-width: 761px) and (max-width: 1000px) {
@@ -26,7 +26,7 @@ main { overflow-x: clip; }
 @media (max-width: 760px) {
   /* The hall stays put while the sums scroll over it, so it shows through every gap. */
   section.cost { clip-path: inset(0); }
-  .cost::before { display: block; position: sticky; top: 0; inset: 0 auto auto; height: 100vh; height: 100svh; margin: calc(clamp(4.5rem, 9vw, 7.5rem) * -1) 0 calc(clamp(4.5rem, 9vw, 7.5rem) - 100vh); margin-bottom: calc(clamp(4.5rem, 9vw, 7.5rem) - 100svh); background: url("/hero/hall-phone.webp") 100% 62% / 120vw auto no-repeat; opacity: 0.5; -webkit-mask-image: linear-gradient(#000 58%, transparent 79%); mask-image: linear-gradient(#000 58%, transparent 79%); }
+  .cost::before { display: block; position: sticky; top: 0; inset: 0 auto auto; height: 100vh; height: 100svh; margin: calc(clamp(3.5rem, 6vw, 5rem) * -1) 0 calc(clamp(3.5rem, 6vw, 5rem) - 100vh); margin-bottom: calc(clamp(3.5rem, 6vw, 5rem) - 100svh); background: url("/hero/hall-phone.webp") 100% 62% / 120vw auto no-repeat; opacity: 0.5; -webkit-mask-image: linear-gradient(#000 58%, transparent 79%); mask-image: linear-gradient(#000 58%, transparent 79%); }
   /* Tied to the line under the factory, so opening the list above never moves it. */
   .on-mars::before { content: none; }
   .on-mars { clip-path: inset(0 -100vw -100vw); }
@@ -36,19 +36,23 @@ main { overflow-x: clip; }
   .section.on-street { padding-bottom: 1.5rem; }
   .on-street::before { left: 50%; margin-left: -50vw; bottom: -3rem; width: 100vw; height: 128vw; background: url("/hero/town-phone.webp") 72% 0 / auto 100% no-repeat; }
   .projects .stage-stamp { right: 0; top: -20px; gap: 0.3rem; padding: 0.35rem 0.5rem; font-size: 0.7rem; }
-  /* So do the projects, with Mars behind them. The room at the top is for whatever climbs out. */
-  .tally + .projects-band .projects { display: flex; align-items: flex-start; gap: 1.75rem; margin: -0.5rem calc(50% - 50vw) 0; padding: 2rem 1.5rem 1rem; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: 1.5rem; scrollbar-width: none; }
-  .projects::-webkit-scrollbar { display: none; }
-  .projects .project { flex: 0 0 min(79vw, 330px); overflow: visible; scroll-snap-align: start; }
   .projects .typed { min-height: 4.65em; }
-  .projects .stage-phones { aspect-ratio: 1.46; }
   .projects .fan img { height: 100%; top: 0; }
   .projects .awake .fan img:nth-child(1) { transform: translateX(-80%) rotate(-9deg) scale(0.92); }
   .projects .awake .fan img:nth-child(3) { transform: translateX(80%) rotate(9deg) scale(0.92); }
-  .on-street .trades { display: flex; gap: 1.5rem; margin: -1.25rem calc(50% - 50vw) 0; padding: 0 1.5rem 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: 1.5rem; scrollbar-width: none; }
-  .on-street .trades::-webkit-scrollbar { display: none; }
-  .on-street .trade { flex: 0 0 min(72vw, 300px); scroll-snap-align: start; }
+  .on-street .row.row.trades { margin-top: -0.75rem; }
 }
+/* Projects are all one shape, so they can stand in a row. The room at the top is for whatever climbs out. */
+.projects-band .row.row.projects { align-items: flex-start; gap: clamp(1.75rem, 3vw, 2.5rem); margin-top: 0; padding-top: 2rem; overflow-y: hidden; }
+.row.row.projects .project { display: block; flex-basis: min(79vw, 30rem); overflow: visible; }
+.row.projects .project-text { margin-top: 1.4rem; }
+.row.projects .screen { aspect-ratio: 1.72; }
+.row.projects .stage-phones { aspect-ratio: 1.56; }
+.row.projects .piece-fig { font-size: clamp(1.9rem, 3vw, 2.5rem); }
+.row.projects .says { display: flex; flex-wrap: wrap; gap: 0 1.3rem; margin-top: 0.7rem; }
+.row.row.trades { gap: clamp(1.5rem, 3vw, 2.5rem); margin-top: 1.5rem; }
+.row.row.trades .trade { flex-basis: min(72vw, 17.5rem); }
+
 /* Until a project has slid into place it hangs back. Then it comes up, and whatever lives in it climbs out. */
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
   .projects .stage { transition: transform 520ms cubic-bezier(0.2, 1.3, 0.4, 1); }
@@ -76,7 +80,7 @@ main { overflow-x: clip; }
 .work-top .projects-band { position: relative; }
 .work-top .projects-band::before { top: 18rem; bottom: 6rem; opacity: 0.5; background: linear-gradient(rgba(143, 176, 214, 0.09) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(143, 176, 214, 0.09) 1px, transparent 1px) 0 0 / 28px 28px, url("/hero/paper.webp") 50% 0 / max(100%, 480px) auto; -webkit-mask-image: linear-gradient(transparent, #000 22rem calc(100% - 26rem), transparent); mask-image: linear-gradient(transparent, #000 22rem calc(100% - 26rem), transparent); }
 .work-launch { position: relative; padding-bottom: 2rem; }
-.work-launch::before { bottom: -3rem; height: 640px; opacity: 0.6; background: url("/hero/launch.webp") 100% 100% / auto 100% no-repeat; }
+.work-launch::before { bottom: -3rem; height: 500px; opacity: 0.6; background: url("/hero/launch.webp") 100% 100% / auto 100% no-repeat; }
 @media (max-width: 760px) {
   .work-top .tally-few { margin-top: 1.5rem; }
   .work-top::before { height: 172.9vw; opacity: 0.5; background: url("/hero/mars-phone.webp") 50% 0 / 100% auto no-repeat; }

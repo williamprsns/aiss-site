@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Row from "@/components/Row";
 import CountUp from "@/components/CountUp";
 import Typed from "@/components/Typed";
 import { PREVIEW } from "@/lib/links";
@@ -228,12 +229,11 @@ export default function Projects() {
   return (
     <>
       <div className="projects-band">
-        {/* A grid on a laptop, a row to swipe along on a phone. */}
-        <ul className="projects">
+        <Row className="projects" label="Things we've built">
           {PROJECTS.map((p) => (
             <Stage key={p.id} p={p} />
           ))}
-        </ul>
+        </Row>
       </div>
       <p className="websites-sum">
         Our websites are set to save the clients behind them <CountUp value={20650} prefix="£" /> a year in running costs.
