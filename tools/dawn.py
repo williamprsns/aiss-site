@@ -98,5 +98,5 @@ def dawn(name, crowd, span, up, down, bend, px, logo, size, seed, words):
     Image.fromarray(np.clip(a, 0, 255).astype("uint8")).save(f"{out}/{name}.webp", quality=80, method=6)
 
 
-dawn("dawn", 1010, 1900, 420, 330, 52, 2400, (-15, -205), 74, 11, (-520, -210, -130, -40))
+dawn("dawn", 1010, 1900, 420, 330, 52, 2400, (-15, -205), 74, 11, (-520, -400, -25, -40))
 dawn("dawn-phone", 510, 600, 700, 330, 30, 1200, (175, -520), 56, 5, (-300, -440, 300, -340))
