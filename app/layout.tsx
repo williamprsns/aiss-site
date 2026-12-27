@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   description:
     "AISS builds frontier AI tools and automations that take the repetitive work off your team. You ask, it's done.",
   icons: { icon: "/favicon.png", apple: "/apple-touch-icon.png" },
-  metadataBase: new URL("https://aiss-site.replit.app"),
+  metadataBase: new URL("https://aiss.studio"),
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     siteName: "AISS",
@@ -27,8 +28,8 @@ const ORG = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "AISS",
-  url: "https://aiss-site.replit.app",
-  logo: "https://aiss-site.replit.app/apple-touch-icon.png",
+  url: "https://aiss.studio",
+  logo: "https://aiss.studio/apple-touch-icon.png",
   description: "Frontier AI tools and automations built around how a business already works.",
   areaServed: "Worldwide",
   knowsAbout: ["AI automation", "Bespoke software", "Email automation", "Password management", "SEO"],

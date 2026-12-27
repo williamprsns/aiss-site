@@ -246,6 +246,7 @@ body {
 .letter .line.to { margin: 1.5rem 0 0; }
 .letter-end { display: flex; flex-wrap: wrap; gap: 0.8rem 1.25rem; align-items: center; margin-top: 2rem; }
 .letter .button { font: 500 1rem/1 var(--mono); padding: 1.05rem 2rem; box-shadow: 0 10px 20px -12px rgba(20, 60, 45, 0.7); }
+.letter-privacy a { color: inherit; }
 .letter-privacy { margin: 0; font-size: 0.8rem; color: #625c50; flex: 1 1 14rem; }
 .letter-error { margin: 1rem 0 0; color: #97321d; font-size: 0.95rem; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -312,6 +313,7 @@ body {
 .footer-row { display: flex; align-items: center; gap: 0.75rem 1.5rem; flex-wrap: wrap; }
 .footer-row p { margin: 0; }
 .footer-row nav { margin-left: auto; display: flex; gap: 1.25rem; }
+.footer-legal { flex-basis: 100%; font-size: 0.8rem; line-height: 1.5; }
 .footer-row a { color: inherit; padding: 0.5rem 0; }
 
 /* Inner pages */
@@ -1023,3 +1025,20 @@ body {
 
 /* On a phone, whatever climbs out of a stage stops at the edge of the page. */
 @media (max-width: 760px) { .project { overflow-x: clip; overflow-clip-margin: 18px; } }
+
+/* The privacy policy: the short version on a card, then the whole thing. */
+.privacy { padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+.pv-short { max-width: 44rem; margin: 2.5rem 0 0; padding: clamp(1.4rem, 3.5vw, 2.25rem); border-radius: 14px; background: var(--cream); color: var(--night); box-shadow: var(--float); }
+.pv-short h2 { margin: 0 0 1rem; font-size: 1.35rem; font-weight: 500; letter-spacing: -0.02em; }
+.pv-short ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.pv-short li { display: grid; grid-template-columns: 11px 1fr; gap: 0.9rem; line-height: 1.5; }
+.pv-short .dia { width: 10px; height: 13px; margin-top: 0.4em; background: var(--moss); }
+.pv { max-width: 44rem; margin-top: clamp(2.75rem, 6vw, 4rem); counter-reset: pv; line-height: 1.65; color: #bcc6d2; }
+.pv section { margin-top: 2.75rem; }
+.pv h2 { margin: 0 0 0.75rem; font-size: 1.4rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; color: var(--cream); }
+.pv h2::before { counter-increment: pv; content: counter(pv) "."; margin-right: 0.6rem; color: var(--leaf); font: 400 0.95em/1 var(--mono); }
+.pv p { margin: 0.8rem 0 0; }
+.pv ol { list-style: decimal; margin: 0.8rem 0 0; padding-left: 1.6rem; display: grid; gap: 0.6rem; }
+.pv ol li::marker { color: var(--leaf); font: 400 0.85em var(--mono); }
+.pv strong { font-weight: 500; color: var(--cream); }
+.pv a { color: var(--leaf); overflow-wrap: anywhere; }

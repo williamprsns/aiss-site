@@ -4,11 +4,12 @@ import { createRoot } from "react-dom/client";
 import { Footer, Header, type Page } from "@/components/Chrome";
 import ContactBody from "@/components/ContactBody";
 import HomeBody from "@/components/HomeBody";
+import PrivacyBody from "@/components/PrivacyBody";
 import WorkBody from "@/components/WorkBody";
 
 const read = (): Page => {
   const h = location.hash.slice(1);
-  return h === "work" || h === "contact" ? h : "home";
+  return h === "work" || h === "contact" || h === "privacy" ? h : "home";
 };
 
 function App() {
@@ -22,7 +23,7 @@ function App() {
     window.addEventListener("hashchange", go);
     return () => window.removeEventListener("hashchange", go);
   }, []);
-  const Body = { home: HomeBody, work: WorkBody, contact: ContactBody }[page];
+  const Body = { home: HomeBody, work: WorkBody, contact: ContactBody, privacy: PrivacyBody }[page];
   return (
     <>
       <Header page={page} />

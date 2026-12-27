@@ -9,7 +9,15 @@ export const LINKS = {
   home: PREVIEW ? "#home" : "/",
   work: PREVIEW ? "#work" : "/work/",
   contact: PREVIEW ? "#contact" : "/contact/",
+  privacy: PREVIEW ? "#privacy" : "https://privacy.aiss.studio/",
 };
 
-// UK companies must show these on their website. Filled in once Companies House confirms them.
-export const COMPANY = { name: "", number: "", office: "" };
+// UK companies must show these on their website, but only once they exist. AISS Limited was applied for on 24 Dec 2026.
+// When Companies House accepts it, put the number here and set PRIVACY_DATE: the footer and the privacy policy switch over by themselves.
+export const COMPANY = {
+  name: "AISS Limited",
+  number: PREVIEW ? "[number to follow]" : "",
+  office: "The Courtyard, Shoreham Road, Upper Beeding, Steyning, West Sussex, BN44 3TN",
+};
+export const PRIVACY_EMAIL = "studio@williamparsons.me";
+export const PRIVACY_DATE = "27 December 2026";

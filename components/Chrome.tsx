@@ -2,7 +2,7 @@ import SayIt from "@/components/SayIt";
 import { FooterMark, HeaderMark } from "@/components/Wordmark";
 import { COMPANY, LINKS, SANDBOX } from "@/lib/links";
 
-export type Page = "home" | "work" | "contact";
+export type Page = "home" | "work" | "contact" | "privacy";
 
 export function Header({ page }: { page: Page }) {
   return (
@@ -39,10 +39,11 @@ export function Footer() {
           <a href={LINKS.work}>Work</a>
           <a href={SANDBOX}>Sandbox</a>
           <a href={LINKS.contact}>Contact</a>
+          <a href={LINKS.privacy}>Privacy</a>
         </nav>
         {COMPANY.number && (
-          <p style={{ flexBasis: "100%" }}>
-            {COMPANY.name}. Registered in England and Wales, number {COMPANY.number}. Registered office: {COMPANY.office}
+          <p className="footer-legal">
+            {COMPANY.name}. Registered in England and Wales, number {COMPANY.number}. Registered office: {COMPANY.office}.
           </p>
         )}
       </div>

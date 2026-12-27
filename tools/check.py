@@ -16,7 +16,7 @@ bad = []
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for width in (1440, 1024, 768, 390, 360):
-        for view in ("home", "work", "contact"):
+        for view in ("home", "work", "contact", "privacy"):
             page = browser.new_page(viewport={"width": width, "height": 900})
             page.on("pageerror", lambda e, w=width, v=view: bad.append(f"{v} {w}: {e}"))
             page.on("requestfailed", lambda r, w=width, v=view: bad.append(f"{v} {w}: missing {r.url}"))

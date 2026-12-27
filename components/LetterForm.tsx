@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Typed from "@/components/Typed";
 import Postbox from "@/components/Postbox";
-import { PREVIEW } from "@/lib/links";
+import { LINKS, PREVIEW } from "@/lib/links";
 
 const ENDPOINT =
   process.env.NEXT_PUBLIC_ENQUIRY_URL ??
@@ -224,7 +224,8 @@ export default function LetterForm() {
             {state === "sending" ? "Sending" : "Send"}
           </button>
           <p className="letter-privacy">
-            {PREVIEW ? "Preview only: nothing you type here is sent." : "We only use what you write here to reply to you."}
+            {PREVIEW ? "Preview only: nothing you type here is sent." : "We only use what you write here to reply to you."}{" "}
+            <a href={LINKS.privacy}>How we look after it</a>
           </p>
         </div>
         {state === "error" && (
