@@ -39,7 +39,7 @@ export default {
     out.headers.set("strict-transport-security", "max-age=15552000");
     out.headers.set("x-content-type-options", "nosniff");
     out.headers.set("referrer-policy", "strict-origin-when-cross-origin");
-    out.headers.set("x-frame-options", "SAMEORIGIN");
+    out.headers.set("x-frame-options", "SAMEorigin");
     return out;
   },
 };
