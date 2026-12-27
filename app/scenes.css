@@ -26,7 +26,7 @@ main { overflow-x: clip; }
 @media (max-width: 760px) {
   /* The hall stays put while the sums scroll over it, so it shows through every gap. */
   section.cost { clip-path: inset(0); }
-  .cost::before { display: block; position: sticky; top: 0; inset: 0 auto auto; height: 100vh; height: 100svh; margin: calc(clamp(4.5rem, 9vw, 7.5rem) * -1) 0 -100vh; margin-bottom: -100svh; background: url("/hero/hall-phone.webp") 100% 62% / 120vw auto no-repeat; opacity: 0.5; -webkit-mask-image: linear-gradient(#000 58%, transparent 79%); mask-image: linear-gradient(#000 58%, transparent 79%); }
+  .cost::before { display: block; position: sticky; top: 0; inset: 0 auto auto; height: 100vh; height: 100svh; margin: calc(clamp(4.5rem, 9vw, 7.5rem) * -1) 0 calc(clamp(4.5rem, 9vw, 7.5rem) - 100vh); margin-bottom: calc(clamp(4.5rem, 9vw, 7.5rem) - 100svh); background: url("/hero/hall-phone.webp") 100% 62% / 120vw auto no-repeat; opacity: 0.5; -webkit-mask-image: linear-gradient(#000 58%, transparent 79%); mask-image: linear-gradient(#000 58%, transparent 79%); }
   /* Tied to the line under the factory, so opening the list above never moves it. */
   .on-mars::before { content: none; }
   .on-mars { clip-path: inset(0 -100vw -100vw); }
