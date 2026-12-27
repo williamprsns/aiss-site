@@ -210,11 +210,14 @@ function Stage({ p }: { p: Project }) {
 export default function Projects() {
   return (
     <>
-      <ul className="projects">
-        {PROJECTS.map((p) => (
-          <Stage key={p.id} p={p} />
-        ))}
-      </ul>
+      <div className="projects-band">
+        {/* A grid on a laptop, a row to swipe along on a phone. */}
+        <ul className="projects">
+          {PROJECTS.map((p) => (
+            <Stage key={p.id} p={p} />
+          ))}
+        </ul>
+      </div>
       <p className="websites-sum">
         Our websites are set to save the clients behind them <CountUp value={20650} prefix="£" /> a year in running costs.
       </p>

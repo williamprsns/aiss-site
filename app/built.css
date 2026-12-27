@@ -23,7 +23,7 @@
 .tally-list li span { display: block; margin-top: 0.1rem; font-size: 0.88rem; line-height: 1.45; color: var(--dim); }
 .tally-list a { color: var(--leaf); display: inline-block; padding: 0.5rem 0; }
 .tally-few { margin: 3rem 0 0; color: var(--dim); }
-.tally + .projects { margin-top: 1.5rem; }
+.tally + .projects-band .projects { margin-top: 1.5rem; }
 @media (max-width: 900px) {
   .tally-top { grid-template-columns: minmax(0, 1fr); }
   .tally-now { min-height: 4.6em; justify-content: start; margin-top: 0.75rem; }

@@ -36,6 +36,14 @@ main { overflow-x: clip; }
   .section.on-street { padding-bottom: 1.5rem; }
   .on-street::before { left: 50%; margin-left: -50vw; bottom: -3rem; width: 100vw; height: 128vw; background: url("/hero/town-phone.webp") 72% 0 / auto 100% no-repeat; }
   .projects .stage-stamp { right: 0; top: -20px; gap: 0.3rem; padding: 0.35rem 0.5rem; font-size: 0.7rem; }
+  /* So do the projects, with Mars behind them. The room at the top is for whatever climbs out. */
+  .tally + .projects-band .projects { display: flex; align-items: flex-start; gap: 1.75rem; margin: -0.5rem calc(50% - 50vw) 0; padding: 2rem 1.5rem 1rem; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: 1.5rem; scrollbar-width: none; }
+  .projects::-webkit-scrollbar { display: none; }
+  .projects .project { flex: 0 0 min(79vw, 330px); overflow: visible; scroll-snap-align: start; }
+  .projects .stage-phones { aspect-ratio: 1.46; }
+  .projects .fan img { height: 100%; top: 0; }
+  .projects .awake .fan img:nth-child(1) { transform: translateX(-80%) rotate(-9deg) scale(0.92); }
+  .projects .awake .fan img:nth-child(3) { transform: translateX(80%) rotate(9deg) scale(0.92); }
   .on-street .trades { display: flex; gap: 1.5rem; margin: -1.25rem calc(50% - 50vw) 0; padding: 0 1.5rem 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: 1.5rem; scrollbar-width: none; }
   .on-street .trades::-webkit-scrollbar { display: none; }
   .on-street .trade { flex: 0 0 min(72vw, 300px); scroll-snap-align: start; }
@@ -45,16 +53,17 @@ main { overflow-x: clip; }
 
 /* The Work page: Mars at the top, the workshop's blueprint under the projects, and the pencil waiting by the button. */
 .work-top { position: relative; isolation: isolate; }
-.work-top::before, .work-top .projects::before, .work-launch::before { content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw); width: 100vw; pointer-events: none; }
+.work-top::before, .work-top .projects-band::before, .work-launch::before { content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw); width: 100vw; pointer-events: none; }
 .work-top .tally-few { margin-top: 11rem; }
 .work-top::before { top: -72px; height: max(56.4vw, 720px); opacity: 0.6; background: url("/hero/mars.webp") 50% 0 / cover no-repeat; }
-.work-top .projects { position: relative; }
-.work-top .projects::before { top: 18rem; bottom: 6rem; opacity: 0.5; background: linear-gradient(rgba(143, 176, 214, 0.09) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(143, 176, 214, 0.09) 1px, transparent 1px) 0 0 / 28px 28px, url("/hero/paper.webp") 50% 0 / max(100%, 480px) auto; -webkit-mask-image: linear-gradient(transparent, #000 22rem calc(100% - 26rem), transparent); mask-image: linear-gradient(transparent, #000 22rem calc(100% - 26rem), transparent); }
+.work-top .projects-band { position: relative; }
+.work-top .projects-band::before { top: 18rem; bottom: 6rem; opacity: 0.5; background: linear-gradient(rgba(143, 176, 214, 0.09) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(143, 176, 214, 0.09) 1px, transparent 1px) 0 0 / 28px 28px, url("/hero/paper.webp") 50% 0 / max(100%, 480px) auto; -webkit-mask-image: linear-gradient(transparent, #000 22rem calc(100% - 26rem), transparent); mask-image: linear-gradient(transparent, #000 22rem calc(100% - 26rem), transparent); }
 .work-launch { position: relative; padding-bottom: 2rem; }
 .work-launch::before { bottom: -3rem; height: 640px; opacity: 0.6; background: url("/hero/launch.webp") 100% 100% / auto 100% no-repeat; }
 @media (max-width: 760px) {
   .work-top .tally-few { margin-top: 1.5rem; }
   .work-top::before { height: 172.9vw; opacity: 0.5; background: url("/hero/mars-phone.webp") 50% 0 / 100% auto no-repeat; }
+  .work-top .projects-band::before { top: 6rem; bottom: -2rem; -webkit-mask-image: linear-gradient(transparent, #000 40% 70%, transparent); mask-image: linear-gradient(transparent, #000 40% 70%, transparent); }
   .work-launch::before { height: 420px; opacity: 0.55; background-position: calc(100% + 4.5rem) 100%; }
 }
 .on-street.last { padding-bottom: 3.5rem; }
