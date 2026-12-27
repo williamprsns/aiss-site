@@ -32,6 +32,8 @@ export function Portrait() {
 }
 
 const W = 20, ROW = 21, TALL = 27, PAD = 28;
+// They stand on the horizon, so the rows fall away at each end. Matches the picture in tools/dawn.py.
+const BEND: Record<number, number> = { 50: 52, 25: 30 };
 
 /** One of us: a head, and the A from the logo with its diamond. Drawn around the feet at x, y. */
 const body = (x: number, y: number) => `M${x - 2.3} ${y - 17}h4.6l5.4 17h-4.5l-1.1-3.6h-4.2l-1.1 3.6h-4.5z`;
@@ -50,11 +52,12 @@ export default function Agents({ n, cols, className, who, onMeet }: { n: number;
       const row = Math.floor(i / cols);
       const inRow = row === rows - 1 ? n - row * cols : cols;
       const x = (i % cols) * W + W / 2 + ((cols - inRow) * W) / 2 + (row % 2 ? W / 2 : 0) + (r() - 0.5) * 3;
-      return { x, y: PAD + TALL + row * ROW + (r() - 0.5) * 4, row, far: 1 - row / Math.max(1, rows - 1) };
+      const drop = (BEND[cols] ?? 0) * ((2 * x) / (cols * W + W / 2) - 1) ** 2;
+      return { x, y: PAD + TALL + row * ROW + (r() - 0.5) * 4 + drop, row, far: 1 - row / Math.max(1, rows - 1) };
     });
   }, [n, cols]);
   const rows = team[n - 1].row + 1;
-  const wide = cols * W + W / 2, high = PAD + TALL + (rows - 1) * ROW + 34;
+  const wide = cols * W + W / 2, high = PAD + TALL + (rows - 1) * ROW + 34 + (BEND[cols] ?? 0);
 
   // Press anyone in the photo and they step forward.
   const meet = (e: React.PointerEvent) => {

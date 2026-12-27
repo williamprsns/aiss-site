@@ -112,12 +112,24 @@ export default function Crew() {
             </div>
           </div>
         </div>
-        <Agents n={n} cols={50} className="crew-wide" who={who} onMeet={meet} />
-        <Agents n={n} cols={25} className="crew-tall" who={who} onMeet={meet} />
+        <div className="crew-world">
+          <Agents n={n} cols={50} className="crew-wide" who={who} onMeet={meet} />
+          <Agents n={n} cols={25} className="crew-tall" who={who} onMeet={meet} />
+        </div>
+      </div>
+      {/* Names in our own lettering, not their logos: a wall of logos reads as a client list, and they aren't clients. */}
+      <div className="names" aria-hidden="true">
+        <div>
+          {Array.from({ length: 8 }, (_, i) =>
+            SAME.map((c) => (
+              <span key={c.name + i}>{c.name}</span>
+            )),
+          )}
+        </div>
       </div>
       <div className="stack-wrap">
       <div>
-      <h3 className="stack-title">Built like the big ones</h3>
+      <h3 className="stack-title">Same tools as Goldman Sachs. Smaller&nbsp;office.</h3>
       <p className="section-lede">
         We write software with Claude Code and keep the data in PostgreSQL on Amazon Web Services. So do engineers at these
         companies. Then we add the team above.
