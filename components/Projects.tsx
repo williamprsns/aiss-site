@@ -112,27 +112,44 @@ function Stage({ p }: { p: Project }) {
   const [ref, seen] = useSeen<HTMLLIElement>(0.45);
   const [run, setRun] = useState(0);
   const calm = useRef(false);
+  const slides = useRef(false);
 
   useEffect(() => {
     calm.current = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (seen) setRun((n) => n + 1);
-    // No mouse to hover with: wake up when scrolled to instead.
-    if (!seen || calm.current || window.matchMedia("(hover: hover)").matches) return;
-    const el = ref.current;
+    slides.current = window.matchMedia("(hover: none), (max-width: 760px)").matches;
+    if (calm.current || !slides.current) return;
+    // No mouse to hover with, so each one plays from the start whenever its picture arrives.
+    const el = ref.current?.querySelector(".stage");
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setAwake(e.isIntersecting), { threshold: 0.55 });
+    let on = false;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        const next = e.intersectionRatio >= 0.7 || (on && e.intersectionRatio > 0.3);
+        if (next === on) return;
+        on = next;
+        setAwake(on);
+        if (!on) return;
+        setAt(0);
+        setRun((n) => n + 1);
+      },
+      { threshold: [0.3, 0.7] },
+    );
     io.observe(el);
     return () => io.disconnect();
-  }, [seen, ref]);
+  }, [ref]);
+
+  useEffect(() => {
+    if (seen && !slides.current) setRun((n) => n + 1);
+  }, [seen]);
 
   useEffect(() => {
     if (!awake || calm.current) return;
-    const id = window.setInterval(() => setAt((n) => (n + 1) % p.shots.length), 2400);
+    const id = window.setInterval(() => setAt((n) => (n + 1) % p.shots.length), slides.current ? 2000 : 2400);
     return () => window.clearInterval(id);
   }, [awake, at, p.shots.length]);
 
   const mouse = (on: boolean) => (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse") return;
+    if (e.pointerType !== "mouse" || slides.current) return;
     setAwake(on);
     if (on) setRun((n) => n + 1);
   };
@@ -187,7 +204,7 @@ function Stage({ p }: { p: Project }) {
       <div className="project-text">
         <p className="piece-who">{p.who}</p>
         <p className="piece-fig">
-          <CountUp value={p.value} prefix={p.prefix} suffix={p.suffix} />
+          <CountUp key={slides.current ? run : 0} value={p.value} prefix={p.prefix} suffix={p.suffix} />
         </p>
         <p className="typed">
           <Typed text={p.line} run={run} />

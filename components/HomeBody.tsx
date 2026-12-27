@@ -59,12 +59,13 @@ export default function HomeBody() {
         <p className="fineprint">Clients stay anonymous. Savings are our estimates until each client signs them off.</p>
       </section>
 
+      {/* Night before dawn: the lit window, then first light behind the team. */}
+      <Dusk />
+
       <section className="section wrap">
         <span className="label">03, the frontier</span>
         <Crew />
       </section>
-
-      <Dusk />
 
       <section className="section wrap">
         <span className="label">04, the sandbox</span>
@@ -79,6 +80,11 @@ export default function HomeBody() {
         <h2 className="section-title">Then made yours</h2>
         <p className="section-lede">Inbox, calendar, pipeline, finances: we keep the core and bend the rest around you.</p>
         <Trades />
+        <p className="after-list">
+          <a href={LINKS.contact} className="ghost">
+            Tell us what you&rsquo;d change
+          </a>
+        </p>
       </section>
 
       <section className="section wrap">
