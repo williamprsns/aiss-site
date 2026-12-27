@@ -17,24 +17,24 @@
           "does": "Led by film, in English and Chinese, and built in 24 hours"
         },
         {
-          "name": "A whiskey's website",
-          "does": "A heritage brand made for collectors, with enquiries built in"
+          "name": "A whiskey brand's website",
+          "does": "A premium heritage brand made for collectors, with enquiries built in"
         },
         {
           "name": "An investment firm's website",
-          "does": "Designed and built from a blank page"
+          "does": "Designed and built from scratch, with no template underneath"
         },
         {
           "name": "A charitable foundation's website",
-          "does": "Designed around the work it supports"
+          "does": "Custom designed around the work it supports"
         },
         {
-          "name": "A garden guide's website",
-          "does": "Satellite maps of each site, with its trails drawn on top"
+          "name": "A heritage app's website",
+          "does": "Satellite maps of each site, with its walking trails drawn on top"
         },
         {
           "name": "A sandbox you're allowed to break",
-          "does": "Everyone gets a private copy of our real platform, wiped after two hours"
+          "does": "A private copy of our real platform for every visitor, created on the spot and wiped after two hours"
         },
         {
           "name": "The page you're reading",
@@ -46,20 +46,20 @@
       "name": "Apps",
       "items": [
         {
-          "name": "A garden guide for iPhone",
-          "does": "Live maps, themed trails, and walks made to order, on the App Store"
+          "name": "A visitor guide app for iPhone",
+          "does": "Live maps, themed trails, and walks made for each visitor, on the App Store"
         },
         {
-          "name": "The same guide for Android",
-          "does": "On Google Play, from the same core"
+          "name": "The same app for Android",
+          "does": "Built from the same core, and on Google Play"
         },
         {
-          "name": "A control room for the gardens",
-          "does": "Staff add places, draw trails, publish in several languages, and see where visitors go"
+          "name": "A content system for heritage sites",
+          "does": "Staff add places, draw trails, publish in several languages, and see where visitors go, from a phone"
         },
         {
-          "name": "A live classroom",
-          "does": "The tutor sends questions and games to the pupil's screen and watches the working appear"
+          "name": "A live teaching platform",
+          "does": "The tutor sends questions and games to the pupil's screen and sees every answer as it's given"
         }
       ]
     },
@@ -68,27 +68,27 @@
       "items": [
         {
           "name": "A 3D tent designer",
-          "does": "Shape it, spin it round, set a budget, and watch the guide price move"
+          "does": "Customers shape a tent, spin it round, set a budget, and watch the guide price move"
         },
         {
-          "name": "A quote form for one-off structures",
-          "does": "For the jobs nobody has built before, so it asks what a surveyor would"
+          "name": "A quote form for bespoke structures",
+          "does": "Gathers what's needed to price a structure nobody has built before"
         },
         {
           "name": "A quote form for cleaning and repairs",
           "does": "For the sister company that looks after the tents once the party's over"
         },
         {
-          "name": "A spinning tree designer",
-          "does": "Size, lights, ribbons, and toppers, with the total adding itself up"
+          "name": "A 3D Christmas tree designer",
+          "does": "Size, lights, ribbons, and toppers on a spinning tree, priced as you choose"
         },
         {
-          "name": "A one-page checkout",
-          "does": "Card payment, address lookup, a delivery date, and when the crew will knock"
+          "name": "An online checkout",
+          "does": "Card payments, address lookup, delivery dates, and when the crew will arrive, all on one page"
         },
         {
-          "name": "Enquiries that arrive finished",
-          "does": "The customer's 3D design lands in the inbox as a picture, with every answer beside it"
+          "name": "Enquiry emails that include the design",
+          "does": "The customer's 3D design arrives as a picture, with every answer beside it, ready to quote"
         },
         {
           "name": "A website builder to replace WordPress",
@@ -100,44 +100,44 @@
       "name": "Running a business",
       "items": [
         {
-          "name": "A sales pipeline that fills itself",
-          "does": "Website enquiries turn into deals, with the client's answers already in place"
+          "name": "A custom CRM",
+          "does": "Website enquiries become deals by themselves, with every answer the client gave already filled in"
         },
         {
-          "name": "A company inbox with locked doors",
-          "does": "Shared mail for the team and private mail for its owner. Not even an admin can peek"
+          "name": "A shared company inbox",
+          "does": "Team mail in one place and personal mail kept private, even from the admins"
         },
         {
           "name": "A layout planner that retired Fusion 360",
           "does": "Drag tents on a scale plan, walk round them in 3D, and get a kit list down to the last peg"
         },
         {
-          "name": "A quote builder",
-          "does": "Prices the job, adds the kit each tent needs, and hands over a finished PDF"
+          "name": "An automatic quote builder",
+          "does": "Choose the tents and it adds every part they need, prices the job, and produces the finished PDF"
         },
         {
-          "name": "Purchase orders with a conscience",
-          "does": "Approval rules send each one to the right person before a penny is spent"
+          "name": "Purchase order approvals",
+          "does": "Rules send each order to the right person to approve before any money is spent"
         },
         {
-          "name": "Time off and home days",
-          "does": "Shows who's away, who's covering, and what clashes, before anyone says yes"
+          "name": "Holiday and home-working planner",
+          "does": "Shows who's away, who's covering, and where requests clash, before a manager approves them"
         },
         {
-          "name": "A sales league",
-          "does": "Points come from profit, and half of them wait until the client has paid"
+          "name": "A live sales leaderboard",
+          "does": "Points come from real profit, and half are held back until the client has paid"
         },
         {
-          "name": "A fault log",
-          "does": "What's broken, who has it, and how it was fixed"
+          "name": "A maintenance tracker",
+          "does": "Every fault recorded, given to someone, and followed until it's fixed"
         },
         {
-          "name": "A search report",
-          "does": "What people typed, the page they landed on, and whether they asked for a quote"
+          "name": "A search performance report",
+          "does": "What people searched, which page they landed on, and whether they went on to ask for a quote"
         },
         {
-          "name": "Client rankings",
-          "does": "Worked out from the emails themselves, so you know who to ring first"
+          "name": "AI client rankings",
+          "does": "Reads the emails with each client and ranks the relationships, so you know who needs a call"
         }
       ]
     },
@@ -150,55 +150,55 @@
         },
         {
           "name": "One calendar for every account",
-          "does": "Everybody's events on one timeline, with repeats, guests, and video links"
+          "does": "Google and Outlook on one timeline, with repeating events, guests, and video links added for you"
         },
         {
-          "name": "A pipeline you can drag",
-          "does": "First call to retainer, with undo and a note of who brought it in"
+          "name": "A sales pipeline",
+          "does": "Drag deals from first call to signed client, with their value, history, and who brought them in"
         },
         {
-          "name": "Finances",
-          "does": "Every invoice and subscription by department, ready for the accountant"
+          "name": "A finance system",
+          "does": "Every invoice, cost, and subscription, sorted by department, tracked from sent to paid, and ready for the accountant"
         },
         {
-          "name": "Budgets and forecasts",
-          "does": "A month-by-month sheet that totals itself as you type"
+          "name": "A budgeting and forecasting tool",
+          "does": "Month-by-month plans that recalculate as you type, so you can see how long the money lasts"
         },
         {
-          "name": "A document studio",
-          "does": "Write together live, compare versions word by word, sign on screen, and send a PDF"
+          "name": "A document editor with signing built in",
+          "does": "Write together live, compare versions word by word, sign on screen, and export a branded PDF"
         },
         {
-          "name": "A meeting note-taker",
-          "does": "Joins the call, ignores the small talk, and writes up decisions and actions"
+          "name": "An AI meeting assistant",
+          "does": "Joins the call, transcribes it, drops the small talk, and writes up the decisions and who's doing what"
         },
         {
           "name": "A password manager",
           "does": "Opens with your face, shares one login at a time, records every look, and flags what to change when someone leaves"
         },
         {
-          "name": "An assistant that does the work",
-          "does": "Answers from live company data, then presses the buttons, with your permissions and no more"
+          "name": "An AI assistant that does the work",
+          "does": "Answers from live company data, then carries out the job on screen, limited to what you're allowed to do"
         },
         {
-          "name": "A website auditor",
-          "does": "Crawls each site overnight, tests the links it finds, and marks it for Google and for AI search"
+          "name": "An SEO and AI-search auditor",
+          "does": "Crawls each website every night, tests its links and speed, scores it, and lists what to fix"
         },
         {
-          "name": "A morning paper of AI news",
-          "does": "Reads the labs' own feeds overnight and keeps only what we can use"
+          "name": "An AI research desk",
+          "does": "Reads the AI labs' own announcements every night, keeps what matters, and explains why in a line"
         },
         {
-          "name": "Traffic reports",
-          "does": "Search, visits, and ads for each client, page by page"
+          "name": "A search and advertising dashboard",
+          "does": "Pulls Google search, website visits, and ad results for every client into one place, page by page and day by day"
         },
         {
-          "name": "A lookout",
-          "does": "Checks the sites and tools we rely on, and emails the moment one goes down"
+          "name": "Round-the-clock monitoring",
+          "does": "Tests every website and tool we depend on every five minutes, day and night, and emails us the moment one stops working"
         },
         {
-          "name": "A tally of what we save",
-          "does": "Hours and pounds for each client, added up as we go"
+          "name": "A savings calculator",
+          "does": "Works out what each client gains in a year, person by person: hours saved, what those hours cost, and the subscriptions they no longer need"
         }
       ]
     }
