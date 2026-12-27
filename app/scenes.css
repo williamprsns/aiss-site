@@ -20,3 +20,5 @@ main { overflow-x: clip; }
   .on-mars .tally-few { margin-top: 15.5rem; }
   .on-street::before { left: -430px; }
 }
+/* The page's remarks can land on top of the cabinets, so they bring their own bit of wall. */
+.cost .aside p { width: fit-content; padding: 0.35rem 0.7rem; margin-left: -0.7rem; border-radius: 6px; background: rgba(247, 243, 235, 0.9); }
