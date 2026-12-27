@@ -61,23 +61,28 @@ export function Wordmark({ folded, tone, className }: { folded: boolean; tone: T
 export function HeaderMark() {
   const [folded, setFolded] = useState(false);
   const [hover, setHover] = useState(false);
-  const last = useRef(0);
 
+  // Measured from where the reader last turned round, not frame by frame: a slow nudge on a
+  // trackpad still counts, and one jumpy frame doesn't.
   useEffect(() => {
+    const ENOUGH = 16;
     let raf = 0;
+    let isFolded = false;
+    let turn = window.scrollY;
     const update = () => {
       raf = 0;
       const y = window.scrollY;
-      const dy = y - last.current;
-      if (y < 120) setFolded(false);
-      else if (dy > 6) setFolded(true);
-      else if (dy < -6) setFolded(false);
-      last.current = y;
+      turn = isFolded ? Math.max(turn, y) : Math.min(turn, y);
+      const next = y >= 120 && (isFolded ? y > turn - ENOUGH : y > turn + ENOUGH);
+      if (next === isFolded) return;
+      isFolded = next;
+      turn = y;
+      setFolded(next);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
-    last.current = window.scrollY;
+    if (window.scrollY >= 120) turn = 0;
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {

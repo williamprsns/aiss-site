@@ -132,8 +132,8 @@ function Statement({ run }: { run: boolean }) {
     let t = window.setTimeout(function next() {
       n += 1;
       setLines(n);
-      if (n < LINES) t = window.setTimeout(next, 520);
-    }, 900);
+      if (n < LINES) t = window.setTimeout(next, 460);
+    }, 2300);
     return () => window.clearTimeout(t);
   }, [run]);
 

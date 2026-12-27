@@ -40,7 +40,7 @@ body {
 .ghost:hover { border-color: var(--cream); }
 
 /* Header: melts into the page */
-.site-header { position: sticky; top: 0; z-index: 20; background: rgba(11, 21, 36, 0.985); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); }
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(11, 21, 36, 0.985); }
 .header-row { display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .site-header nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); font-size: 0.95rem; }
 .site-header nav a { color: var(--dim); text-decoration: none; padding: 0.6rem 0; transition: color 160ms ease; }
@@ -219,10 +219,10 @@ body {
 .trade:hover .e-sale { opacity: 0; transition: opacity 1ms 330ms; }
 .trade:hover .e-sold { opacity: 1; transition: opacity 1ms 330ms; }
 @keyframes flip { 48% { transform: scaleX(0.02); } 52% { transform: scaleX(0.02); } }
-.trade.seen .s-receipt { animation-name: print; animation-duration: 1.3s; animation-timing-function: steps(9); }
-.trade:hover .s-receipt { animation-name: print2; animation-duration: 1.3s; animation-timing-function: steps(9); }
-@keyframes print { from { transform: translateY(96px); } }
-@keyframes print2 { from { transform: translateY(96px); } }
+.trade.seen .s-receipt { animation-name: print; animation-duration: 1.6s; animation-timing-function: linear; }
+.trade:hover .s-receipt { animation-name: print2; animation-duration: 1.6s; animation-timing-function: linear; }
+@keyframes print { 0.0% { transform: translateY(96.0px); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 16.0% { transform: translateY(72.0px); } 25.0% { transform: translateY(72.0px); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 41.0% { transform: translateY(48.0px); } 50.0% { transform: translateY(48.0px); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 66.0% { transform: translateY(24.0px); } 75.0% { transform: translateY(24.0px); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 91.0% { transform: translateY(0.0px); } 100% { transform: none; } }
+@keyframes print2 { 0.0% { transform: translateY(96.0px); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 16.0% { transform: translateY(72.0px); } 25.0% { transform: translateY(72.0px); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 41.0% { transform: translateY(48.0px); } 50.0% { transform: translateY(48.0px); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 66.0% { transform: translateY(24.0px); } 75.0% { transform: translateY(24.0px); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 91.0% { transform: translateY(0.0px); } 100% { transform: none; } }
 .trade:hover .s-key { animation: key 220ms ease calc(var(--k) * 45ms); }
 @keyframes key { 50% { transform: translateY(3px); } }
 @media (hover: none) { .trade.seen .e-sale { opacity: 0; transition: opacity 1ms 1200ms; } .trade.seen .e-sold { opacity: 1; transition: opacity 1ms 1200ms; } }
@@ -752,8 +752,14 @@ body {
 }
 .statement.run .paper {
   transform: none;
-  transition: transform 1300ms steps(16, end) 300ms;
+  animation: feed 2100ms linear 300ms backwards;
 }
+/* A till printer: six smooth pushes with a beat between them, and a light that blinks while it works. */
+@keyframes feed { 0.0% { transform: translateY(-102.0%); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 10.7% { transform: translateY(-85.0%); } 16.7% { transform: translateY(-85.0%); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 27.3% { transform: translateY(-68.0%); } 33.3% { transform: translateY(-68.0%); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 44.0% { transform: translateY(-51.0%); } 50.0% { transform: translateY(-51.0%); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 60.7% { transform: translateY(-34.0%); } 66.7% { transform: translateY(-34.0%); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 77.3% { transform: translateY(-17.0%); } 83.3% { transform: translateY(-17.0%); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 94.0% { transform: translateY(-0.0%); } 100% { transform: none; } }
+.slot::before { content: ""; position: absolute; right: 16px; top: -3px; width: 26px; height: 6px; border-radius: 3px; background: #33506f; }
+.statement.run .slot::before { background: var(--leaf); animation: printing 350ms steps(2, jump-none) 300ms 6; }
+@keyframes printing { from { background: #33506f; } to { background: #8ff0c0; } }
+@media (prefers-reduced-motion: reduce) { .statement.run .paper, .statement.run .slot::before { animation: none; } }
 .paper-head {
   display: flex;
   justify-content: space-between;
@@ -790,7 +796,7 @@ body {
   font-size: 0.95rem;
   clip-path: inset(0 100% 0 0);
   opacity: 0.2;
-  transition: clip-path 480ms steps(18, end), opacity 200ms ease;
+  transition: clip-path 420ms linear, opacity 200ms ease;
 }
 .paper-lines li.on {
   clip-path: inset(0);
@@ -930,13 +936,13 @@ body {
 }
 .wm.folded {
   width: calc(var(--h) * 0.8);
-  transition-delay: 200ms;
+  transition-delay: 110ms;
 }
 .wm-l {
   transform-box: fill-box;
   transform-origin: 50% 100%;
   transition: opacity 180ms ease, transform 300ms cubic-bezier(0.2, 0.9, 0.2, 1.25);
-  transition-delay: calc(120ms + var(--n) * 90ms);
+  transition-delay: calc(40ms + var(--n) * 60ms);
 }
 .wm.folded .wm-l {
   opacity: 0;
@@ -958,12 +964,10 @@ body {
   align-items: center;
   text-decoration: none;
 }
-.header-row {
-  transition: height 300ms cubic-bezier(0.6, 0, 0.3, 1);
-}
-.head-folded .header-row {
-  height: 58px;
-}
+/* Slims by sliding up, not by changing height: a new height would push the whole page and restart the scroll. */
+.site-header, .header-row { transition: transform 240ms cubic-bezier(0.6, 0, 0.3, 1); }
+.head-folded .site-header { transform: translateY(-14px); }
+.head-folded .header-row { transform: translateY(7px); }
 .wm-foot {
   --h: 26px;
 }
@@ -971,8 +975,8 @@ body {
 /* Folded, it is the A from the phone icon: heavier, and a little taller at the top. */
 .wm-icon { opacity: 0; transition: opacity 160ms ease; }
 .wm-a { transition: opacity 160ms ease; }
-.wm.folded .wm-icon { opacity: 1; transition-delay: 220ms; }
-.wm.folded .wm-a, .wm.folded .wm-d { opacity: 0; transition-delay: 220ms; }
+.wm.folded .wm-icon { opacity: 1; transition-delay: 130ms; }
+.wm.folded .wm-a, .wm.folded .wm-d { opacity: 0; transition-delay: 130ms; }
 .wm-d { transition-property: transform, opacity; }
 
 .cost .section-title { color: var(--ink); }

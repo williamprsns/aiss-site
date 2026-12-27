@@ -83,7 +83,7 @@ export default function Built({ open = false }: { open?: boolean }) {
           </section>
         </div>
       )}
-      <p className="tally-few">A few we like showing off:</p>
+      <p className="tally-few">A few examples:</p>
     </div>
   );
 }

@@ -5,31 +5,39 @@ main { overflow-x: clip; }
 .on-mars, .on-street { --scene: max(100vw, 1280px); position: relative; isolation: isolate; }
 .on-mars::before, .on-street::before { content: ""; position: absolute; z-index: -1; left: calc(50% - var(--scene) / 2); width: var(--scene); height: calc(var(--scene) * 0.5639); background: 0 0 / 100% auto no-repeat; pointer-events: none; }
 /* Sky behind the count, then the factory in a gap of its own before the projects. */
-.on-mars::before { top: 0; opacity: 0.88; background-image: url("/hero/mars.webp"); }
-.on-mars .tally-few { margin-top: max(1rem, calc(var(--scene) * 0.42 - 305px)); }
+.section.on-mars { padding-top: clamp(4.5rem, 6vw, 5.5rem); }
+.on-mars .tally { margin-top: 1.75rem; }
+.on-mars::before { top: -65px; opacity: 0.88; background-image: url("/hero/mars.webp"); }
+.on-mars .tally-few { margin-top: max(1rem, calc(var(--scene) * 0.42 - 354px)); }
 /* With the full list open there is a lot to read, so the planet steps back. */
 .on-mars::before { transition: opacity 400ms ease; }
 .on-mars:has(.tally-list)::before { opacity: 0.22; }
-/* The street runs along the bottom, under everything it could be made into. */
-.section.on-street { padding-bottom: calc(var(--scene) * 0.285); }
-.on-street::before { bottom: calc(var(--scene) * -0.115); background-image: url("/hero/town.webp"); }
+/* The street is only a backdrop: dimmed, behind the last of the trades, with their words on top. */
+.section.on-street { padding-bottom: 3rem; }
+.on-street::before { bottom: calc(var(--scene) * -0.09); opacity: 0.38; background-image: url("/hero/town.webp"); }
+.on-street .trade p:not(.trade-tag) { color: #bcc6d2; }
 /* On a tablet "Prove it" drops to its own line, so the factory moves down to stay clear of it. */
 @media (min-width: 761px) and (max-width: 1000px) {
   .on-mars, .on-street { --scene: 1000px; }
-  .on-mars::before { top: 200px; }
-  .on-mars .tally-few { margin-top: 15rem; }
-  .section.on-street { padding-bottom: calc(var(--scene) * 0.285 + 3.5rem); }
+  .on-mars::before { top: 135px; }
+  .on-mars .tally-few { margin-top: 13.5rem; }
 }
-/* A phone has no quiet margins, so each photo gets its own cut and its own gap, sized by the screen's width. */
+/* On a phone the photos stay behind the content and take no room of their own. */
 @media (max-width: 760px) {
-  section.cost { padding-bottom: 88vw; }
-  .cost::before { inset: auto 0 0; height: 90.4vw; background: url("/hero/hall-phone.webp") 50% 100% / 100% auto no-repeat; }
-  /* Tied to the line under the factory, so opening the list above never slides it out of its gap. */
+  /* The hall stays put while the sums scroll over it, so it shows through every gap. */
+  section.cost { clip-path: inset(0); }
+  .cost::before { display: block; position: sticky; top: 0; inset: 0 auto auto; height: 100vh; height: 100svh; margin: calc(clamp(4.5rem, 9vw, 7.5rem) * -1) 0 -100vh; margin-bottom: -100svh; background: url("/hero/hall-phone.webp") 100% 62% / 120vw auto no-repeat; opacity: 0.6; -webkit-mask-image: linear-gradient(#000 58%, transparent 79%); mask-image: linear-gradient(#000 58%, transparent 79%); }
+  /* Tied to the line under the factory, so opening the list above never moves it. */
   .on-mars::before { content: none; }
-  .on-mars .tally-few { position: relative; margin-top: 66vw; }
-  .on-mars .tally-few::before { content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw); bottom: -12vw; width: 100vw; height: 172.9vw; background: url("/hero/mars-phone.webp") 0 0 / 100% 100% no-repeat; pointer-events: none; }
-  .section.on-street { padding-bottom: 72vw; }
-  .on-street::before { left: 50%; margin-left: -50vw; bottom: -8vw; width: 100vw; height: 89.2vw; background: url("/hero/town-phone.webp") 0 0 / 100% 100% no-repeat; }
+  .on-mars { clip-path: inset(0 -100vw -100vw); }
+  .on-mars .tally-few { position: relative; margin-top: 1.5rem; }
+  .on-mars .tally-few::before { content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw); bottom: -28vw; width: 100vw; height: 172.9vw; opacity: 0.62; background: url("/hero/mars-phone.webp") 0 0 / 100% 100% no-repeat; pointer-events: none; }
+  /* The trades become a row to swipe along, with the street behind them. */
+  .section.on-street { padding-bottom: 1.5rem; }
+  .on-street::before { left: 50%; margin-left: -50vw; bottom: -3rem; width: 100vw; height: 128vw; background: url("/hero/town-phone.webp") 72% 0 / auto 100% no-repeat; }
+  .on-street .trades { display: flex; gap: 1.5rem; margin: 1.5rem calc(50% - 50vw) 0; padding: 0 1.5rem 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: 1.5rem; scrollbar-width: none; }
+  .on-street .trades::-webkit-scrollbar { display: none; }
+  .on-street .trade { flex: 0 0 min(72vw, 300px); scroll-snap-align: start; }
 }
 /* The page's remarks can land on top of the cabinets, so they bring their own bit of wall. */
 .cost .aside p { width: fit-content; padding: 0.35rem 0.7rem; margin-left: -0.7rem; border-radius: 6px; background: rgba(247, 243, 235, 0.9); }
