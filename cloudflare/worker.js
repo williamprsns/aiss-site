@@ -40,6 +40,9 @@ export default {
     out.headers.set("x-content-type-options", "nosniff");
     out.headers.set("referrer-policy", "strict-origin-when-cross-origin");
     out.headers.set("x-frame-options", "SAMEORIGIN");
+    // The page's own links are relative, so from privacy.aiss.studio they need sending home.
+    if (path === "/privacy/" && url.hostname === "privacy.aiss.studio")
+      return new HTMLRewriter().on('a[href^="/"]', { element: (a) => { a.setAttribute("href", HOME + a.getAttribute("href")); } }).transform(out);
     return out;
   },
 };
