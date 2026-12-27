@@ -35,7 +35,8 @@ main { overflow-x: clip; }
   /* The trades become a row to swipe along, with the street behind them. */
   .section.on-street { padding-bottom: 1.5rem; }
   .on-street::before { left: 50%; margin-left: -50vw; bottom: -3rem; width: 100vw; height: 128vw; background: url("/hero/town-phone.webp") 72% 0 / auto 100% no-repeat; }
-  .on-street .trades { display: flex; gap: 1.5rem; margin: 1.5rem calc(50% - 50vw) 0; padding: 0 1.5rem 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: 1.5rem; scrollbar-width: none; }
+  .projects .stage-stamp { right: 0; top: -20px; gap: 0.3rem; padding: 0.35rem 0.5rem; font-size: 0.7rem; }
+  .on-street .trades { display: flex; gap: 1.5rem; margin: -1.25rem calc(50% - 50vw) 0; padding: 0 1.5rem 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-left: 1.5rem; scrollbar-width: none; }
   .on-street .trades::-webkit-scrollbar { display: none; }
   .on-street .trade { flex: 0 0 min(72vw, 300px); scroll-snap-align: start; }
 }

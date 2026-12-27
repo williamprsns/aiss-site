@@ -200,7 +200,7 @@ function Instead({ run }: { run: boolean }) {
   const items = [
     { n: oneDp(weeksOff), unit: s.team === 1 ? "weeks off, every year" : "weeks off each, every year", what: "Holiday the whole team could take without anything slipping." },
     { n: whole(calls), unit: "calls with new clients", what: "Half an hour each. The calls that turn into work." },
-    { n: oneDp(people), unit: people >= 0.95 && people < 1.05 ? "full-time person" : "full-time people", what: "Paid all year to copy, paste, chase and re-type." },
+    { n: oneDp(people), unit: people >= 0.95 && people < 1.05 ? "full-time person" : "full-time people", what: "Paid all year to copy, paste, chase, and retype." },
   ];
 
   return (

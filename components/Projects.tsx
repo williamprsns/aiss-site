@@ -81,7 +81,7 @@ const PROJECTS: Project[] = [
     bar: "quote form",
     value: 45,
     suffix: " hours",
-    line: "of calls, quotes and invoices saved every December. Built in two days",
+    line: "of calls, quotes, and invoices saved every December. Built in two days",
     shots: [
       { say: "Choose a tree", img: "trees-silver", alt: "A six foot tree in silver, priced at 720 pounds" },
       { say: "Change your mind", img: "trees-gold", alt: "An eight foot tree in gold, priced at 1,230 pounds" },
