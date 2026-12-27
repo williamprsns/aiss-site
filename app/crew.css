@@ -24,6 +24,8 @@
 
 /* The world they stand on. Sized from the crowd, so the horizon always meets the back row: 1010 units wide, or 510 on a phone. */
 .section:has(> .crew) { isolation: isolate; clip-path: inset(0 -100vw -14rem); margin-bottom: clamp(-3rem, -4vw, -1rem); }
+/* The picture runs on below its own section, so whatever comes next has to sit in front of it. */
+.section:has(> .crew) + .section { position: relative; z-index: 1; }
 .crew-world { position: relative; margin-top: 9rem; }
 .crew-world::before { content: ""; position: absolute; z-index: -1; left: 50%; width: 188.12%; aspect-ratio: 1900 / 750; margin-left: -94.06%; margin-top: -37.4%; background: url("/hero/dawn.webp") 0 0 / 100% 100% no-repeat; pointer-events: none; opacity: 0; transition: opacity 1400ms ease; }
 .crew.seen .crew-world::before { opacity: 1; }
