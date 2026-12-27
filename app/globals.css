@@ -41,7 +41,7 @@ body {
 .ghost:hover { border-color: var(--cream); }
 
 /* Header: melts into the page */
-.site-header { position: sticky; top: 0; z-index: 20; background: rgba(11, 21, 36, 0.985); }
+.site-header { position: sticky; top: 0; z-index: 20; background: #0b1524; }
 .header-row { display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .site-header nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); font-size: 0.95rem; }
 .site-header nav a { color: var(--dim); text-decoration: none; padding: 0.6rem 0; transition: color 160ms ease; }

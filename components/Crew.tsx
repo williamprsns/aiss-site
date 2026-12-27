@@ -6,7 +6,7 @@ import CountUp from "@/components/CountUp";
 import { useAgentCount } from "@/lib/agents";
 import { useSeen } from "@/lib/useTween";
 
-// Only companies with both halves on the public record. Each link is the page that says so.
+// Only companies with both halves on the public record. The links are our proof: check them before adding a name.
 const SAME = [
   {
     name: "Goldman Sachs",
@@ -29,25 +29,6 @@ const SAME = [
     data: "https://aws.amazon.com/blogs/database/how-wiz-achieved-near-zero-downtime-for-amazon-aurora-postgresql-major-version-upgrades-at-scale-using-aurora-blue-green-deployments/",
   },
 ];
-
-function Yes({ href }: { href?: string }) {
-  const gem = (
-    <svg viewBox="0 0 16 20" aria-hidden="true">
-      <path d="M8 1l7 9-7 9-7-9z" />
-    </svg>
-  );
-  return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      {gem}
-      <span className="sr-only">Yes, see the source</span>
-    </a>
-  ) : (
-    <span className="gem">
-      {gem}
-      <span className="sr-only">Yes</span>
-    </span>
-  );
-}
 
 export default function Crew() {
   const n = useAgentCount();
@@ -117,49 +98,18 @@ export default function Crew() {
           <Agents n={n} cols={25} className="crew-tall" who={who} onMeet={meet} />
         </div>
       </div>
+      <h3 className="names-title">Using the same tools as</h3>
       {/* Names in our own lettering, not their logos: a wall of logos reads as a client list, and they aren't clients. */}
-      <div className="names" aria-hidden="true">
+      <div className="names">
         <div>
           {Array.from({ length: 8 }, (_, i) =>
             SAME.map((c) => (
-              <span key={c.name + i}>{c.name}</span>
+              <span key={c.name + i} aria-hidden={i > 0}>{c.name}</span>
             )),
           )}
         </div>
       </div>
-      <div className="stack-wrap">
-      <div>
-      <h3 className="stack-title">Same tools as Goldman Sachs. Smaller&nbsp;office.</h3>
-      <p className="section-lede">
-        We write software with Claude Code and keep the data in PostgreSQL on Amazon Web Services. So do engineers at these
-        companies. Then we add the team above.
-      </p>
-      <p className="fineprint">Press a diamond to see where each one was made public. We use the same tools; we don&rsquo;t work with them. Yet.</p>
-      </div>
-      <table className="stack">
-        <thead>
-          <tr>
-            <td />
-            <th scope="col">Builds with Claude Code</th>
-            <th scope="col">PostgreSQL on AWS</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr className="us">
-            <th scope="row">AISS</th>
-            <td><Yes /></td>
-            <td><Yes /></td>
-          </tr>
-          {SAME.map((c) => (
-            <tr key={c.name}>
-              <th scope="row">{c.name}</th>
-              <td><Yes href={c.code} /></td>
-              <td><Yes href={c.data} /></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      </div>
+      <p className="names-sub">Claude Code for the software, PostgreSQL on AWS for the data.</p>
     </>
   );
 }
