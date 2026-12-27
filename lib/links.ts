@@ -1,8 +1,8 @@
 // The private preview is one page, so its links switch views instead of loading pages.
 export const PREVIEW = process.env.NEXT_PUBLIC_PREVIEW === "1";
 
-// The sandbox and AISS Team run on their Replit and studio addresses until aiss.studio is connected.
-export const SANDBOX = "https://aiss-sandbox.replit.app/";
+// Each address is set up in cloudflare/worker.js.
+export const SANDBOX = "https://sandbox.aiss.studio/";
 export const TEAM_DEMO = (page: string) => `https://team.aiss.studio/demo?to=${encodeURIComponent(page)}`;
 
 export const LINKS = {
