@@ -13,12 +13,23 @@ main { overflow-x: clip; }
 /* The street runs along the bottom, under everything it could be made into. */
 .section.on-street { padding-bottom: calc(var(--scene) * 0.285); }
 .on-street::before { bottom: calc(var(--scene) * -0.115); background-image: url("/hero/town.webp"); }
+/* On a tablet "Prove it" drops to its own line, so the factory moves down to stay clear of it. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .on-mars, .on-street { --scene: 1000px; }
+  .on-mars::before { top: 200px; }
+  .on-mars .tally-few { margin-top: 15rem; }
+  .section.on-street { padding-bottom: calc(var(--scene) * 0.285 + 3.5rem); }
+}
+/* A phone has no quiet margins, so each photo gets its own cut and its own gap, sized by the screen's width. */
 @media (max-width: 760px) {
-  .cost::before { background-size: auto 60rem; background-position: 50% 8rem; }
-  .on-mars, .on-street { --scene: 900px; }
-  .on-mars::before { left: -110px; top: 215px; }
-  .on-mars .tally-few { margin-top: 15.5rem; }
-  .on-street::before { left: -430px; }
+  section.cost { padding-bottom: 88vw; }
+  .cost::before { inset: auto 0 0; height: 90.4vw; background: url("/hero/hall-phone.webp") 50% 100% / 100% auto no-repeat; }
+  /* Tied to the line under the factory, so opening the list above never slides it out of its gap. */
+  .on-mars::before { content: none; }
+  .on-mars .tally-few { position: relative; margin-top: 66vw; }
+  .on-mars .tally-few::before { content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw); bottom: -12vw; width: 100vw; height: 172.9vw; background: url("/hero/mars-phone.webp") 0 0 / 100% 100% no-repeat; pointer-events: none; }
+  .section.on-street { padding-bottom: 72vw; }
+  .on-street::before { left: 50%; margin-left: -50vw; bottom: -8vw; width: 100vw; height: 89.2vw; background: url("/hero/town-phone.webp") 0 0 / 100% 100% no-repeat; }
 }
 /* The page's remarks can land on top of the cabinets, so they bring their own bit of wall. */
 .cost .aside p { width: fit-content; padding: 0.35rem 0.7rem; margin-left: -0.7rem; border-radius: 6px; background: rgba(247, 243, 235, 0.9); }
