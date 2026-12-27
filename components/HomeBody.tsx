@@ -1,4 +1,5 @@
 import Built from "@/components/Built";
+import Crew from "@/components/Crew";
 import CostOfRepeat from "@/components/CostOfRepeat";
 import HeroReel from "@/components/HeroReel";
 import HowItGoes from "@/components/HowItGoes";
@@ -26,7 +27,7 @@ export default function HomeBody() {
                 <i className="dia" />
               </span>
             </h1>
-            <p className="hero-lede">AI and automation, built around how your business already works.</p>
+            <p className="hero-lede">Frontier AI and automation, built around how your business already works.</p>
             <div className="hero-cta">
               <a href={LINKS.contact} className="button">
                 Ask us
@@ -76,14 +77,19 @@ export default function HomeBody() {
       </section>
 
       <section className="section wrap">
-        <span className="label">05, how it works</span>
+        <span className="label">05, who does the work</span>
+        <Crew />
+      </section>
+
+      <section className="section wrap">
+        <span className="label">06, how it works</span>
         <h2 className="section-title">Hand over the boring bit</h2>
         <HowItGoes />
       </section>
 
       <section className="contact" id="contact">
         <div className="wrap">
-          <span className="label">06, your turn</span>
+          <span className="label">07, your turn</span>
           <h2 className="section-title">You ask</h2>
           <LetterForm />
         </div>

@@ -1,0 +1,45 @@
+/* Who does the work: one diamond per agent, then who else trusts the same tools */
+.crew-n { color: var(--leaf); }
+.crew { margin-top: 2.5rem; }
+.crew svg { display: block; width: 100%; height: auto; }
+.crew .crew-tall { display: none; }
+.crew-all { fill: var(--leaf); opacity: 0.75; }
+.crew-tea { fill: var(--cream); }
+.crew-note { font: 600 17px/1 var(--hand); fill: var(--cream); }
+.crew-all { clip-path: inset(0 0 100% 0); }
+.crew-tea, .crew-note { opacity: 0; }
+.crew.seen .crew-all { clip-path: inset(0); transition: clip-path 900ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.crew.seen .crew-tea, .crew.seen .crew-note { opacity: 1; transition: opacity 240ms ease 850ms; }
+.proof { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem; }
+.proof strong { display: block; font-size: 1.3rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; color: var(--cream); white-space: normal; }
+.proof strong.num { color: var(--leaf); }
+.proof p { margin: 0.5rem 0 0; color: var(--dim); }
+.fineprint a { color: inherit; }
+
+/* The trading floor: prices first, then the chart */
+.trades .candles { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: center; margin-top: 1rem; padding: 1.5rem; border-radius: 16px; background: rgba(13, 25, 42, 0.92); }
+.candles svg { filter: none; font: 400 11.5px var(--mono); }
+.candles text { fill: var(--dim); }
+.c-grid path { stroke: rgba(169, 180, 194, 0.14); }
+.c-prices text { font-size: 15px; }
+.c-bars path { stroke-width: 1.4; fill: none; }
+.c-bars .up path { stroke: var(--leaf); } .c-bars .up rect { fill: var(--leaf); }
+.c-bars .down path { stroke: #d98a6a; } .c-bars .down rect { fill: #d98a6a; }
+.c-bars .c-vol { opacity: 0.28; }
+.c-mean { fill: none; stroke: var(--cream); stroke-width: 1.6; opacity: 0.75; }
+.c-last path { stroke: var(--leaf); stroke-dasharray: 3 4; } .c-last rect { fill: var(--leaf); } .candles .c-last text { fill: #0b1524; font-weight: 500; }
+.c-bars { clip-path: inset(0 100% 0 0); } .c-last { opacity: 0; }
+.candles.seen .c-prices { opacity: 0; transition: opacity 350ms ease 800ms; }
+.candles.seen .c-bars { clip-path: inset(0); transition: clip-path 1500ms cubic-bezier(0.4, 0, 0.3, 1) 1000ms; }
+.candles.seen .c-last { opacity: 1; transition: opacity 250ms ease 2300ms; }
+.candles .c-note { font: 600 17px/1 var(--hand); opacity: 0.8; }
+.no-limit { margin: 2.5rem 0 0; max-width: 40rem; font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.01em; color: var(--cream); }
+.no-limit em { font-style: normal; color: var(--leaf); }
+@media (max-width: 760px) {
+  .crew .crew-wide { display: none; } .crew .crew-tall { display: block; }
+  .proof { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .trades .candles { display: block; margin-top: 0; padding: 0; background: none; flex-basis: min(84vw, 360px); }
+  .candles svg { width: 100%; max-width: none; height: auto; aspect-ratio: 300 / 200; font-size: 15px; }
+  .no-limit { font-size: 1.1rem; margin-top: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .crew *, .candles * { transition: none !important; } }

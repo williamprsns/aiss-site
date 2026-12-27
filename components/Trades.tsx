@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import Candles from "@/components/Candles";
 import { useSeen } from "@/lib/useTween";
 
 const Defs = () => (
@@ -219,7 +220,11 @@ export default function Trades() {
         {TRADES.map((t) => (
           <Trade key={t.who} t={t} />
         ))}
+        <Candles />
       </ul>
+      <p className="no-limit">
+        No presets, so no ceiling: what we can build is <em>unlimited</em>. If you can describe it, we can build it.
+      </p>
     </>
   );
 }

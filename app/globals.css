@@ -2,6 +2,7 @@
 @import "./playground.css";
 @import "./built.css";
 @import "./scenes.css";
+@import "./crew.css";
 @tailwind base;
 @tailwind utilities;
 

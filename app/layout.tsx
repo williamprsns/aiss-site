@@ -6,9 +6,9 @@ import "@fontsource/caveat/latin-600.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AISS | AI and automation that gives your team its week back",
+  title: "AISS | Frontier AI and automation that gives your team its week back",
   description:
-    "AISS builds AI tools and automations that take the repetitive work off your team. You ask, it's done.",
+    "AISS builds frontier AI tools and automations that take the repetitive work off your team. You ask, it's done.",
   icons: { icon: "/favicon.png", apple: "/apple-touch-icon.png" },
   metadataBase: new URL("https://aiss-site.replit.app"),
   openGraph: {
@@ -29,7 +29,7 @@ const ORG = {
   name: "AISS",
   url: "https://aiss-site.replit.app",
   logo: "https://aiss-site.replit.app/apple-touch-icon.png",
-  description: "AI tools and automations built around how a business already works.",
+  description: "Frontier AI tools and automations built around how a business already works.",
   areaServed: "Worldwide",
   knowsAbout: ["AI automation", "Bespoke software", "Email automation", "Password management", "SEO"],
 };
