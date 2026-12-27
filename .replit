@@ -8,6 +8,13 @@ deploymentTarget = "static"
 build = ["sh", "-c", "npm ci && npm run build"]
 publicDir = "out"
 
+# Browsers must ask whether a page has changed before reusing their saved copy.
+# Without this, a page saved before a publish looks for a stylesheet that no longer exists and shows up broken.
+[[deployment.responseHeaders]]
+path = "/*"
+name = "Cache-Control"
+value = "no-cache"
+
 [[ports]]
 localPort = 3000
 externalPort = 80
