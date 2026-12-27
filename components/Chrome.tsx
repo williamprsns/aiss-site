@@ -1,6 +1,6 @@
 import SayIt from "@/components/SayIt";
 import { FooterMark, HeaderMark } from "@/components/Wordmark";
-import { COMPANY, LINKS, SANDBOX } from "@/lib/links";
+import { COMPANY, LINKEDIN, LINKS, SANDBOX } from "@/lib/links";
 
 export type Page = "home" | "work" | "contact" | "privacy";
 
@@ -40,6 +40,7 @@ export function Footer() {
           <a href={SANDBOX}>Sandbox</a>
           <a href={LINKS.contact}>Contact</a>
           <a href={LINKS.privacy}>Privacy</a>
+          <a href={LINKEDIN}>LinkedIn</a>
         </nav>
         {COMPANY.number && (
           <p className="footer-legal">

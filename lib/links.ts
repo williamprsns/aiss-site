@@ -3,6 +3,7 @@ export const PREVIEW = process.env.NEXT_PUBLIC_PREVIEW === "1";
 
 // Each address is set up in cloudflare/worker.js.
 export const SANDBOX = "https://sandbox.aiss.studio/";
+export const LINKEDIN = "https://www.linkedin.com/company/aiss-studio";
 export const TEAM_DEMO = (page: string) => `https://team.aiss.studio/demo?to=${encodeURIComponent(page)}`;
 
 export const LINKS = {

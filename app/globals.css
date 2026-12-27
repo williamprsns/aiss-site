@@ -312,7 +312,7 @@ body {
 .site-footer { background: var(--cream); color: #4d5666; padding: 2rem 0 2.5rem; font-size: 0.88rem; }
 .footer-row { display: flex; align-items: center; gap: 0.75rem 1.5rem; flex-wrap: wrap; }
 .footer-row p { margin: 0; }
-.footer-row nav { margin-left: auto; display: flex; gap: 1.25rem; }
+.footer-row nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 .footer-legal { flex-basis: 100%; font-size: 0.8rem; line-height: 1.5; }
 .footer-row a { color: inherit; padding: 0.5rem 0; }
 
