@@ -19,6 +19,12 @@ export default function Built({ open = false }: { open?: boolean }) {
   const [show, setShow] = useState(ALL.length - 1);
   const [list, setList] = useState(open);
   const [held, setHeld] = useState(false);
+  const [touched, setTouched] = useState(false);
+
+  // Forty-odd lines is a long way to scroll on a phone, so there the list always starts folded.
+  useEffect(() => {
+    if (open && window.matchMedia("(max-width: 760px)").matches) setList(false);
+  }, [open]);
 
   useEffect(() => {
     if (!seen) return;
@@ -54,13 +60,13 @@ export default function Built({ open = false }: { open?: boolean }) {
           <span className="tally-no">no. {show + 1}</span>
           <span key={show} className={counted ? "tally-flip" : undefined}>{ALL[show]}</span>
         </p>
-        <button type="button" className="tally-more" aria-expanded={list} onClick={() => setList((l) => !l)}>
+        <button type="button" className="tally-more" aria-expanded={list} onClick={() => { setTouched(true); setList((l) => !l); }}>
           <i className="dia" />
           {list ? "Fold the list away" : "Prove it"}
         </button>
       </div>
       {list && (
-        <div className="tally-list">
+        <div className={`tally-list${touched ? "" : " unasked"}`}>
           {built.groups.map((g) => (
             <section key={g.name}>
               <h3>
