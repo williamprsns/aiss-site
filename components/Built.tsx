@@ -12,19 +12,13 @@ const calm = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").match
  * How many things we've built, counted out loud: the number races through the real list, naming each one,
  * and stops at the end. Then it keeps turning them over. The number is the length of data/built.json.
  */
-export default function Built({ open = false }: { open?: boolean }) {
+export default function Built() {
   const [ref, seen] = useSeen<HTMLDivElement>(0.4);
   const [n, setN] = useState(ALL.length);
   const [counted, setCounted] = useState(false);
   const [show, setShow] = useState(ALL.length - 1);
-  const [list, setList] = useState(open);
+  const [list, setList] = useState(false);
   const [held, setHeld] = useState(false);
-  const [touched, setTouched] = useState(false);
-
-  // Forty-odd lines is a long way to scroll on a phone, so there the list always starts folded.
-  useEffect(() => {
-    if (open && window.matchMedia("(max-width: 760px)").matches) setList(false);
-  }, [open]);
 
   useEffect(() => {
     if (!seen) return;
@@ -58,15 +52,15 @@ export default function Built({ open = false }: { open?: boolean }) {
         </p>
         <p className="tally-now" aria-hidden="true" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
           <span className="tally-no">no. {show + 1}</span>
-          <span key={show} className={counted ? "tally-flip" : undefined}>{ALL[show]}</span>
+          <span key={show} className={counted ? "tally-flip" : undefined}>{ALL[show].name}</span>
         </p>
-        <button type="button" className="tally-more" aria-expanded={list} onClick={() => { setTouched(true); setList((l) => !l); }}>
+        <button type="button" className="tally-more" aria-expanded={list} onClick={() => setList((l) => !l)}>
           <i className="dia" />
-          {list ? "Fold the list away" : "Prove it"}
+          {list ? "Fold them away" : `Show all ${ALL.length}`}
         </button>
       </div>
       {list && (
-        <div className={`tally-list${touched ? "" : " unasked"}`}>
+        <div className="tally-list">
           {built.groups.map((g) => (
             <section key={g.name}>
               <h3>
@@ -74,7 +68,10 @@ export default function Built({ open = false }: { open?: boolean }) {
               </h3>
               <ul>
                 {g.items.map((i) => (
-                  <li key={i}>{i}</li>
+                  <li key={i.name}>
+                    <strong>{i.name}</strong>
+                    <span>{i.does}</span>
+                  </li>
                 ))}
               </ul>
             </section>
@@ -83,7 +80,7 @@ export default function Built({ open = false }: { open?: boolean }) {
             <h3>Next</h3>
             <ul>
               <li>
-                <a href={LINKS.contact}>Number {ALL.length + 1}, whatever you ask for</a>
+                <a href={LINKS.contact}>Number {ALL.length + 1} is whatever you ask for</a>
               </li>
             </ul>
           </section>

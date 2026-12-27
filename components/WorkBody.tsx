@@ -9,7 +9,7 @@ export default function WorkBody() {
       <section className="wrap page-top work-top">
         <span className="label">Work</span>
         <h1 className="section-title">Built, and still running</h1>
-        <Built open />
+        <Built />
         <Projects />
         <div className="work-launch">
         <p className="after-list">

@@ -16,7 +16,7 @@ main { overflow-x: clip; }
 .section.on-street { padding-bottom: 3rem; }
 .on-street::before { bottom: calc(var(--scene) * -0.09); opacity: 0.38; background-image: url("/hero/town.webp"); }
 .on-street .trade p:not(.trade-tag) { color: #bcc6d2; }
-/* On a tablet "Prove it" drops to its own line, so the factory moves down to stay clear of it. */
+/* On a tablet "Show all" drops to its own line, so the factory moves down to stay clear of it. */
 @media (min-width: 761px) and (max-width: 1000px) {
   .on-mars, .on-street { --scene: 1000px; }
   .on-mars::before { top: 135px; }
@@ -45,16 +45,19 @@ main { overflow-x: clip; }
 /* The Work page: Mars at the top, the workshop's blueprint under the projects, and the pencil waiting by the button. */
 .work-top { position: relative; isolation: isolate; }
 .work-top::before, .work-top .projects::before, .work-launch::before { content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw); width: 100vw; pointer-events: none; }
-.work-top::before { top: -72px; height: max(56.4vw, 720px); opacity: 0.34; background: url("/hero/mars.webp") 50% 0 / cover no-repeat; }
+.work-top .tally-few { margin-top: 11rem; }
+.work-top::before { top: -72px; height: max(56.4vw, 720px); opacity: 0.6; background: url("/hero/mars.webp") 50% 0 / cover no-repeat; }
 .work-top .projects { position: relative; }
 .work-top .projects::before { top: 18rem; bottom: 6rem; opacity: 0.5; background: linear-gradient(rgba(143, 176, 214, 0.09) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(143, 176, 214, 0.09) 1px, transparent 1px) 0 0 / 28px 28px, url("/hero/paper.webp") 50% 0 / max(100%, 480px) auto; -webkit-mask-image: linear-gradient(transparent, #000 22rem calc(100% - 26rem), transparent); mask-image: linear-gradient(transparent, #000 22rem calc(100% - 26rem), transparent); }
 .work-launch { position: relative; padding-bottom: 2rem; }
 .work-launch::before { bottom: -3rem; height: 640px; opacity: 0.6; background: url("/hero/launch.webp") 100% 100% / auto 100% no-repeat; }
 @media (max-width: 760px) {
+  .work-top .tally-few { margin-top: 1.5rem; }
   .work-top::before { height: 172.9vw; opacity: 0.5; background: url("/hero/mars-phone.webp") 50% 0 / 100% auto no-repeat; }
   .work-launch::before { height: 420px; opacity: 0.55; background-position: calc(100% + 4.5rem) 100%; }
 }
-@media (max-width: 760px) { .tally-list.unasked { display: none; } }
 .on-street.last { padding-bottom: 3.5rem; }
 .on-street.last::before { bottom: 0; }
 .work-launch .fineprint { max-width: min(34rem, calc(100% - 4.5rem)); }
+.work-top::before { transition: opacity 400ms ease; }
+.work-top:has(.tally-list)::before { opacity: 0.3; }

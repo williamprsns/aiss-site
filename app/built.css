@@ -13,12 +13,14 @@
 .tally-more:hover .dia, .tally-more[aria-expanded="true"] .dia { transform: rotate(180deg) scale(1.2); }
 .tally-list { margin-top: 2.5rem; columns: 3; column-gap: 3rem; animation: tally-open 360ms cubic-bezier(0.2, 0.9, 0.2, 1); }
 @keyframes tally-open { from { clip-path: inset(0 0 100% 0); } }
-.tally-list section { break-inside: avoid-column; margin: 0 0 2rem; }
-.tally-list h3 { margin: 0 0 0.5rem; font-weight: 500; font-size: 1.1rem; }
+.tally-list section { margin: 0 0 2rem; }
+.tally-list h3 { break-after: avoid; }
+.tally-list h3 { margin: 0 0 0.6rem; font: 500 0.85rem/1.4 var(--mono); color: var(--leaf); }
 .tally-list h3 .num { color: var(--leaf); font-size: 0.95rem; margin-left: 0.3rem; }
 .tally-list ul { list-style: none; margin: 0; padding: 0; }
-.tally-list li { padding: 0.22rem 0; font-size: 0.95rem; line-height: 1.4; color: var(--dim); transition: color 140ms ease, transform 140ms ease; }
-.tally-list li:hover { color: var(--cream); transform: translateX(4px); }
+.tally-list li { padding: 0.45rem 0; break-inside: avoid; }
+.tally-list li strong { display: block; font-size: 0.98rem; font-weight: 500; line-height: 1.35; color: var(--cream); }
+.tally-list li span { display: block; margin-top: 0.1rem; font-size: 0.88rem; line-height: 1.45; color: var(--dim); }
 .tally-list a { color: var(--leaf); display: inline-block; padding: 0.5rem 0; }
 .tally-few { margin: 3rem 0 0; color: var(--dim); }
 .tally + .projects { margin-top: 1.5rem; }
