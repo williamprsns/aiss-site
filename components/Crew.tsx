@@ -1,10 +1,10 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import Agents, { CARDS, Portrait } from "@/components/Agents";
 import CountUp from "@/components/CountUp";
 import { useAgentCount } from "@/lib/agents";
 import { useSeen } from "@/lib/useTween";
-
-const TILE = 20;
 
 // Only companies with both halves on the public record. Each link is the page that says so.
 const SAME = [
@@ -49,47 +49,81 @@ function Yes({ href }: { href?: string }) {
   );
 }
 
-/** One diamond per agent, in rows. The last one is having a break. */
-function Field({ n, cols, className }: { n: number; cols: number; className: string }) {
-  const at = (i: number) => [(i % cols) * TILE + TILE / 2, Math.floor(i / cols) * TILE + TILE / 2];
-  let d = "";
-  for (let i = 0; i < n - 1; i++) {
-    const [x, y] = at(i);
-    d += `M${x} ${y - 7}l5.5 7-5.5 7-5.5-7z`;
-  }
-  const [x, y] = at(n - 1);
-  return (
-    <svg className={className} viewBox={`0 0 ${cols * TILE} ${Math.ceil(n / cols) * TILE + 34}`} aria-hidden="true">
-      <path d={d} className="crew-all" />
-      <path d={`M${x} ${y - 7}l5.5 7-5.5 7-5.5-7z`} className="crew-tea" />
-      <text x={x - 2} y={y + 30} textAnchor="end" className="crew-note">
-        this one&rsquo;s making the tea
-      </text>
-    </svg>
-  );
-}
-
 export default function Crew() {
   const n = useAgentCount();
   const [ref, seen] = useSeen<HTMLDivElement>(0.3);
+  const [who, setWho] = useState<number | null>(null);
+  const [card, setCard] = useState(0);
+  const held = useRef(0);
+
+  // Somebody new steps forward every few seconds, unless a visitor has just called someone.
+  useEffect(() => {
+    if (!seen) return;
+    let step = 0;
+    const next = () => {
+      if (performance.now() < held.current) return;
+      // Somebody from the front half, away from the edges, so they're easy to spot.
+      let i = step * 137 + 11;
+      const from = Math.floor(n * 0.5);
+      while (Math.abs(((from + (i % (n - 1 - from))) % 25) - 12) > 8) i += 1;
+      setWho(from + (i % (n - 1 - from)));
+      setCard(step % CARDS.length);
+      step += 1;
+    };
+    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const first = window.setTimeout(next, still ? 0 : 900);
+    const t = still ? 0 : window.setInterval(next, 4800);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(t);
+    };
+  }, [seen, n]);
+
+  const meet = (i: number) => {
+    held.current = performance.now() + 9000;
+    setWho(i);
+    setCard((c) => (c + 1 + (i % (CARDS.length - 1))) % CARDS.length);
+  };
+  const me = CARDS[card];
+
   return (
     <>
-      <h2 className="section-title">
-        A small team of <CountUp value={n} className="crew-n" />
-      </h2>
+      <h2 className="section-title">Ahead of the curve, and staying there</h2>
       <p className="section-lede">
-        Each one is an AI agent with a single job. One reads contracts, one chases invoices, and one exists purely to argue
-        with our plans. The ones we wrote ourselves learn from the jobs we finish.
+        We build with frontier AI. Every night one of our agents reads what the AI labs have released, every week another goes
+        looking for better tools, and the good ones join the team.
       </p>
       <div ref={ref} className={`crew${seen ? " seen" : ""}`}>
-        <Field n={n} cols={50} className="crew-wide" />
-        <Field n={n} cols={25} className="crew-tall" />
+        <div className="crew-head">
+          <p>
+            <CountUp value={n} className="crew-n" />
+            <span>AI agents, each trained for one job. Press one to see its card.</span>
+          </p>
+          <div className={`id-card${who === null ? " blank" : ""}`}>
+            <span className="id-photo">
+              <Portrait />
+            </span>
+            <div key={card} className="id-words">
+              <strong>{me.name}</strong>
+              <p>{me.job}</p>
+              <p className="id-from">
+                <span>Trained on</span> {me.from}
+              </p>
+            </div>
+          </div>
+        </div>
+        <Agents n={n} cols={50} className="crew-wide" who={who} onMeet={meet} />
+        <Agents n={n} cols={25} className="crew-tall" who={who} onMeet={meet} />
       </div>
+      <div className="stack-wrap">
+      <div>
       <h3 className="stack-title">Built like the big ones</h3>
       <p className="section-lede">
         We write software with Claude Code and keep the data in PostgreSQL on Amazon Web Services. So do engineers at these
-        companies. Then we add the {n} above.
+        companies. Then we add the team above.
       </p>
+      <p className="fineprint">Press a diamond to see where each one was made public. We use the same tools; we don&rsquo;t work with them. Yet.</p>
+      </div>
       <table className="stack">
         <thead>
           <tr>
@@ -113,7 +147,7 @@ export default function Crew() {
           ))}
         </tbody>
       </table>
-      <p className="fineprint">Press a diamond to see where each one was made public. We use the same tools; we don&rsquo;t work with them. Yet.</p>
+      </div>
     </>
   );
 }

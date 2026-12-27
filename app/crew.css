@@ -1,17 +1,37 @@
-/* Who does the work: one diamond per agent, then who else trusts the same tools */
-.crew-n { color: var(--leaf); }
+/* The frontier: the team, stood like a school photo, then who else builds this way */
 .crew { margin-top: 2.5rem; }
+.crew-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 1.5rem 3rem; align-items: end; }
+.crew-head > p { display: grid; gap: 0.6rem; margin: 0; max-width: 24rem; color: var(--dim); }
+.crew-n { font-size: clamp(3.5rem, 8vw, 6rem); line-height: 0.9; letter-spacing: -0.05em; color: var(--leaf); }
+.id-card { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 1.1rem; height: 9.75rem; padding: 0.9rem; border-radius: 12px; background: var(--cream); color: var(--night); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7); transition: opacity 300ms ease; }
+.id-card.blank { opacity: 0; }
+.id-photo { display: grid; place-items: end center; overflow: hidden; border-radius: 7px; background: linear-gradient(#1d3350, #14243b); }
+.crew .id-photo svg { width: 88%; height: auto; }
+.id-photo path:first-child { fill: var(--cream); }
+.id-words { display: flex; flex-direction: column; animation: say 260ms ease both; }
+.id-words strong { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+.id-words p { margin: 0.2rem 0 0; font-size: 0.95rem; line-height: 1.35; color: #3b4656; }
+.id-words .id-from { margin-top: auto; color: var(--night); }
+.id-from span { display: block; font: 400 0.75rem/1.5 var(--mono); color: #1f6b4f; }
 .crew svg { display: block; width: 100%; height: auto; }
 .crew .crew-tall { display: none; }
-.crew-all { fill: var(--leaf); opacity: 0.75; }
-.crew-tea { fill: var(--cream); }
-.crew-note { font: 600 17px/1 var(--hand); fill: var(--cream); }
-.crew-all { clip-path: inset(0 0 100% 0); }
-.crew-tea, .crew-note { opacity: 0; }
-.crew.seen .crew-all { clip-path: inset(0); transition: clip-path 900ms cubic-bezier(0.2, 0.7, 0.2, 1); }
-.crew.seen .crew-tea, .crew.seen .crew-note { opacity: 1; transition: opacity 240ms ease 850ms; }
-.stack-title { margin: 3.5rem 0 0; font-size: 1.6rem; font-weight: 500; letter-spacing: -0.025em; color: var(--cream); }
-.stack { width: 100%; max-width: 46rem; margin: 2rem 0 0; border-collapse: collapse; }
+.team { cursor: pointer; overflow: visible; touch-action: manipulation; }
+.team-body { fill: color-mix(in srgb, #6f86a3, #22344d calc(var(--far) * 100%)); stroke: var(--night); stroke-width: 1.4; paint-order: stroke; }
+.team-gem { fill: var(--leaf); }
+.team-row .team-gem { opacity: calc(1 - var(--far) * 0.55); }
+.team-row { opacity: 0; transform: translateY(10px); }
+.crew.seen .team-row { opacity: 1; transform: none; transition: opacity 320ms ease, transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--r) * 45ms); }
+.team-tea path:first-child { fill: #cfc9bd; stroke: var(--night); stroke-width: 1.4; paint-order: stroke; }
+.team-tea .mug { fill: var(--cream); }
+.team-tea text { font: 600 15px/1 var(--hand); fill: var(--cream); }
+.team-up { pointer-events: none; animation: step-up 420ms cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+.team-up path:first-child { fill: var(--cream); stroke: var(--night); stroke-width: 1; paint-order: stroke; }
+@keyframes step-up { from { transform: scale(1); } to { transform: scale(1.95); } }
+@keyframes say { from { opacity: 0; } to { opacity: 1; } }
+
+.stack-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem 4rem; align-items: start; margin-top: 3.5rem; }
+.stack-title { margin: 0; font-size: 1.6rem; font-weight: 500; letter-spacing: -0.025em; color: var(--cream); }
+.stack { width: 100%; margin: 0; border-collapse: collapse; }
 .stack th, .stack td { padding: 0.35rem 0; text-align: center; font-weight: 400; }
 .stack thead th { padding-bottom: 0.75rem; font: 400 0.85rem/1.4 var(--mono); color: var(--dim); vertical-align: bottom; width: 30%; }
 .stack tbody th { text-align: left; font-size: 1.15rem; letter-spacing: -0.015em; color: var(--cream); }
@@ -42,10 +62,13 @@
 .no-limit { margin: 2.5rem 0 0; max-width: 40rem; font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.01em; color: var(--cream); }
 .no-limit em { font-style: normal; color: var(--leaf); }
 @media (max-width: 760px) {
+  .crew-head { grid-template-columns: minmax(0, 1fr); }
+  .id-card { height: 10.5rem; }
+  .stack-wrap { grid-template-columns: minmax(0, 1fr); margin-top: 2.5rem; }
   .crew .crew-wide { display: none; } .crew .crew-tall { display: block; }
   .stack thead th { font-size: 0.78rem; padding-left: 0.4rem; padding-right: 0.4rem; }
   .trades .candles { display: block; margin-top: 0; padding: 0; background: none; flex-basis: min(84vw, 360px); }
   .candles svg { width: 100%; max-width: none; height: auto; aspect-ratio: 300 / 200; font-size: 15px; }
   .no-limit { font-size: 1.1rem; margin-top: 1.5rem; }
 }
-@media (prefers-reduced-motion: reduce) { .crew *, .candles * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .crew *, .candles * { transition: none !important; animation: none !important; } .team-up { transform: scale(1.95); } }

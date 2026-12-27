@@ -59,10 +59,15 @@ export default function HomeBody() {
         <p className="fineprint">Clients stay anonymous. Savings are our estimates until each client signs them off.</p>
       </section>
 
+      <section className="section wrap">
+        <span className="label">03, the frontier</span>
+        <Crew />
+      </section>
+
       <Dusk />
 
       <section className="section wrap">
-        <span className="label">03, the sandbox</span>
+        <span className="label">04, the sandbox</span>
         <h2 className="section-title">Go on, break something</h2>
         <p className="section-lede">This is the system we run our own company on. You get your own copy, wiped after two hours.</p>
         <RealThing />
@@ -70,15 +75,10 @@ export default function HomeBody() {
       </section>
 
       <section className="section wrap on-street">
-        <span className="label">04, made yours</span>
+        <span className="label">05, made yours</span>
         <h2 className="section-title">Then made yours</h2>
         <p className="section-lede">Inbox, calendar, pipeline, finances: we keep the core and bend the rest around you.</p>
         <Trades />
-      </section>
-
-      <section className="section wrap">
-        <span className="label">05, who does the work</span>
-        <Crew />
       </section>
 
       <section className="section wrap">
