@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useAgentCount } from "@/lib/agents";
 import { PREVIEW } from "@/lib/links";
 import { WM } from "@/lib/wordmark";
 
@@ -13,28 +14,64 @@ import { WM } from "@/lib/wordmark";
  */
 
 // `at` is in seconds of the film. A cue lasts until the next one.
-type Cue = { at: number; show: "word" | "ask" | "done" | "mark" | "nothing"; lines?: string[]; under?: string };
+type Cue = { at: number; show: "word" | "ask" | "done" | "mark" | "nothing"; lines?: string[]; under?: string; count?: boolean };
 const CUES: Cue[] = [
   { at: 0, show: "nothing" }, // the window, and "night shift" for a moment
   { at: 4, show: "word", lines: ["FRONTIER", "AI"] }, // the lamp clicks on
   { at: 6.6, show: "nothing" },
   { at: 6.85, show: "word", lines: ["AUTOMATIONS"] }, // the envelopes stack themselves
-  { at: 9.85, show: "word", lines: ["AI", "AGENTS"] }, // the light finds its way along the cable
-  { at: 12.85, show: "word", lines: ["CUSTOM", "SOFTWARE"], under: "websites, apps, finance tools, and file sorting" }, // the cards snap into a grid, and stay a second longer
-  { at: 16.85, show: "word", lines: ["CYBERSECURITY"], under: "and password managers" }, // the keys settle
-  { at: 19.6, show: "nothing" }, // the mug fills itself, and nobody says a word
-  { at: 23.35, show: "word", lines: ["ANYTHING", "REPETITIVE"] }, // morning
-  { at: 25.45, show: "ask" }, // then the tick is drawn on the glass
-  { at: 27.35, show: "done" }, // as the sun reaches the raindrops
-  { at: 29, show: "mark" }, // the A of ASK flies up and becomes the logo
-  { at: 32.3, show: "nothing" }, // morning melts back into night
+  { at: 9.85, show: "word", lines: ["AGENTS"], count: true }, // the light finds its way along the cable
+  { at: 12.85, show: "word", lines: ["CUSTOM", "SOFTWARE"] }, // the cards snap into a grid
+  { at: 15.85, show: "word", lines: ["CYBERSECURITY"], under: "and password managers" }, // the keys settle
+  { at: 18.6, show: "nothing" }, // the mug fills itself, and nobody says a word
+  { at: 22.35, show: "word", lines: ["ANYTHING", "REPETITIVE"] }, // morning
+  { at: 24.45, show: "ask" }, // then the tick is drawn on the glass
+  { at: 26.35, show: "done" }, // as the sun reaches the raindrops
+  { at: 29.6, show: "mark" }, // the A of ASK, which was the logo's all along, glides home
+  { at: 33.2, show: "nothing" }, // morning melts back into night
 ];
 const REST = CUES.findIndex((c) => c.show === "done"); // where the page settles if the film can't play
 const at = (t: number) => CUES.reduce((found, c, i) => (t >= c.at ? i : found), 0);
 
 // Raise this with every new cut, so nobody sees an old film under new timings.
-const CUT = PREVIEW ? "" : "?v=2";
+const CUT = PREVIEW ? "" : "?v=3";
 const DIR = PREVIEW ? "film/" : "/film/";
+
+/** The logo's A at the weight of the big words. */
+function BoldA() {
+  return (
+    <svg viewBox="0 -4 84 104" aria-hidden="true">
+      <mask id="film-a-gap">
+        <rect x="-10" y="-10" width="104" height="120" fill="#fff" />
+        <path d="M42 46 L56 61.5 L42 77 L28 61.5Z" fill="#000" />
+      </mask>
+      <path fillRule="evenodd" d={WM.icon} fill="currentColor" mask="url(#film-a-gap)" />
+      <path d="M42 49.5 L52.5 61.5 L42 73.5 L31.5 61.5Z" fill="#5FBF95" />
+    </svg>
+  );
+}
+
+/** The real number of agents, read live. Runs up fast once and lands; its full width is held from the start, so nothing shifts. */
+function Count({ to }: { to: number }) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const t0 = performance.now();
+    let raf = 0;
+    const step = () => {
+      const k = Math.min((performance.now() - t0) / 1000, 1);
+      setN(Math.round(to * (1 - (1 - k) ** 4)));
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [to]);
+  return (
+    <b className="film-count">
+      <i>{to}</i>
+      <b>{n}</b>
+    </b>
+  );
+}
 
 export default function Film({ children }: { children?: React.ReactNode }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -96,57 +133,51 @@ export default function Film({ children }: { children?: React.ReactNode }) {
   }, [cut]);
 
   const now = CUES[cue];
+  const agents = useAgentCount();
 
-  // The other letters go, the A turns into the logo's A, flies to the corner, and the logo types itself out there.
+  // The A in ASK is the logo's A from the moment it is written. At the end the other letters go, and it glides to the corner.
   const letter = useRef<HTMLElement>(null);
-  const flyer = useRef<SVGSVGElement>(null);
+  const flyer = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (now.show !== "mark") return;
     const from = letter.current;
     const fly = flyer.current;
-    const goal = document.querySelector<SVGPathElement>(".brand .wm-icon g path:last-child");
-    const pen = document.createElement("canvas").getContext("2d");
-    if (!from || !fly || !goal || !pen || document.documentElement.classList.contains("head-solid")) return;
-
-    // Where the ink of the A really is: its box is taller than the letter.
-    const css = getComputedStyle(from);
-    pen.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
-    const ink = pen.measureText("A");
-    const box = from.getBoundingClientRect();
-    const high = ink.actualBoundingBoxAscent;
-    const top = box.top + ink.fontBoundingBoxAscent - high;
-    const middle = box.left + (ink.actualBoundingBoxRight - ink.actualBoundingBoxLeft) / 2;
-    const shape = goal.getBBox();
-    const wide = (high * shape.width) / shape.height;
-    const end = goal.getBoundingClientRect();
-    const left = middle - wide / 2;
-    fly.setAttribute("viewBox", `${shape.x} ${shape.y} ${shape.width} ${shape.height}`);
-    Object.assign(fly.style, { left: `${left}px`, top: `${top}px`, width: `${wide}px`, height: `${high}px` });
+    const goal = document.querySelector<SVGPathElement>(".brand .wm-a path:last-child");
+    if (!from || !fly || !goal || document.documentElement.classList.contains("head-solid")) return;
+    const a = from.getBoundingClientRect();
+    const b = goal.getBoundingClientRect(); // 100 tall in the logo's own units; the bold A stands 4 taller
+    const size = (b.height * 1.04) / a.height;
+    Object.assign(fly.style, { left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px` });
 
     const tell = (what: "away" | "land") => window.dispatchEvent(new CustomEvent("aiss:mark", { detail: what }));
     tell("away");
+    from.style.visibility = "hidden";
+    const glide = { delay: 250, duration: 1700, fill: "both" as const };
+    const [bold, fine] = Array.from(fly.children);
     const moves = [
-      from.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 600, duration: 220, fill: "both" }),
-      fly.animate([{ opacity: 0 }, { opacity: 1 }], { delay: 440, duration: 260, fill: "both" }),
-      fly.animate([{ transform: "none" }, { transform: `translate(${end.left - left}px, ${end.top - top}px) scale(${end.height / high})` }], {
-        delay: 780,
-        duration: 1350, // unhurried: it drifts off, travels, and settles
-        easing: "cubic-bezier(0.5, 0, 0.15, 1)",
-        fill: "both",
+      fly.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1, fill: "both" }),
+      fly.animate([{ transform: "none" }, { transform: `translate(${b.left - a.left}px, ${b.top - b.height * 0.04 - a.top}px) scale(${size})` }], {
+        ...glide,
+        easing: "cubic-bezier(0.45, 0, 0.2, 1)",
       }),
+      // On the way it thins to the weight of the logo, too slowly to notice, so nothing changes when it lands.
+      bold.animate([{ opacity: 1, offset: 0 }, { opacity: 1, offset: 0.5 }, { opacity: 0, offset: 0.9 }, { opacity: 0, offset: 1 }], glide),
+      fine.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: 0.15 }, { opacity: 1, offset: 0.5 }, { opacity: 1, offset: 1 }], glide),
     ];
     let landed = false;
     const land = () => {
       if (landed) return;
       landed = true;
       tell("land");
-      moves[1].cancel();
     };
-    const done = window.setTimeout(land, 2150);
+    const home = window.setTimeout(land, 1970);
+    const clear = window.setTimeout(() => moves[0].cancel(), 2010);
     return () => {
-      window.clearTimeout(done);
+      window.clearTimeout(home);
+      window.clearTimeout(clear);
       land();
       moves.forEach((m) => m.cancel());
+      from.style.visibility = "";
     };
   }, [now.show]);
 
@@ -175,32 +206,37 @@ export default function Film({ children }: { children?: React.ReactNode }) {
         </div>
       </div>
 
-      <svg className="film-fly" ref={flyer} aria-hidden="true">
-        <mask id="film-fly-m">
-          <rect x="-10" y="-10" width="120" height="123" fill="#fff" />
-          <path d="M42 46 L56 61.5 L42 77 L28 61.5Z" fill="#000" />
-        </mask>
-        <g mask="url(#film-fly-m)" fillRule="evenodd">
-          <path d={WM.icon} fill="#2C4363" transform="translate(1.6 1.6)" />
-          <path d={WM.icon} fill="#fff" />
-        </g>
-        <path d="M42 49.5 L52.5 61.5 L42 73.5 L31.5 61.5Z" fill="#5FBF95" />
-      </svg>
+      <div className="film-fly" ref={flyer} aria-hidden="true">
+        <BoldA />
+        <svg viewBox="0 -4 84 104">
+          <path d={WM.A} fill="#fff" />
+          <path d={WM.diamond} fill="#5FBF95" />
+        </svg>
+      </div>
 
       <div className="wrap film-body">
+        <div className="film-end">
         <h1 className="film-word film-line">
           <span>
-            You <b ref={letter}>a</b>sk.
+            You{" "}
+            <b className="film-a" ref={letter}>
+              <i>a</i>
+              <BoldA />
+            </b>
+            sk.
           </span>{" "}
           <span>
             It&rsquo;s done
             <i className="dia" />
           </span>
         </h1>
+        <p className="film-also">websites, apps, finance tools, and file sorting</p>
+        </div>
         {now.show === "word" && (
           <p className="film-word" key={cue} aria-hidden="true">
             {now.lines!.map((l, i) => (
               <span key={l}>
+                {i === 0 && now.count && <Count to={agents} />}
                 {l}
                 {i === now.lines!.length - 1 && <i className="dia" />}
               </span>

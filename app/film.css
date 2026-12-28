@@ -21,6 +21,9 @@
 .film-word span:nth-child(2) { animation-delay: 90ms; }
 .film-word .dia { width: 0.16em; height: 0.2em; margin-left: 0.1em; vertical-align: 0.02em; animation: dia-in 500ms cubic-bezier(0.2, 0.9, 0.2, 1.3) 320ms both; }
 .film-word small { display: block; text-wrap: balance; margin-top: 0.9em; font-size: clamp(1.25rem, 2.6vw, 2.2rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; animation: film-word 420ms cubic-bezier(0.2, 0.9, 0.2, 1) 650ms both; }
+.film-count { position: relative; display: inline-block; margin-right: 0.24em; color: var(--leaf); font-weight: inherit; font-variant-numeric: tabular-nums; }
+.film-count i { visibility: hidden; font-style: normal; }
+.film-count b { position: absolute; right: 0; top: 0; font-weight: inherit; }
 @keyframes film-word { from { opacity: 0; clip-path: inset(-80% 100% -80% -20%); } to { opacity: 1; clip-path: inset(-80% -40% -80% -20%); } }
 
 .film .film-foot { position: relative; width: 100%; padding-bottom: 1.6rem; }
@@ -31,18 +34,23 @@
 /* The last two beats. Unseen until then, but always there as the page's heading. */
 .film-word.film-line { text-transform: uppercase; }
 .film-word.film-line span { opacity: 0; animation: none; }
-.film-line b { font-weight: inherit; }
 .film-line .dia { animation: none; transform: scale(0) rotate(-90deg); }
 .film[data-show="ask"] .film-line span:first-child { opacity: 1; animation: film-word 520ms cubic-bezier(0.2, 0.9, 0.2, 1) both; }
 .film[data-show="done"] .film-line span { opacity: 1; }
-.film[data-show="done"] .film-line span:last-child { transform-origin: 0 100%; animation: film-land 460ms cubic-bezier(0.2, 0.9, 0.2, 1.35) both; }
-.film[data-show="done"] .film-line .dia { transform: none; animation: film-dia 620ms cubic-bezier(0.2, 0.9, 0.2, 1.3) 300ms both; }
+.film[data-show="done"] .film-line span:last-child { animation: film-word 520ms cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.film[data-show="done"] .film-line .dia { transform: none; animation: film-fade 500ms ease 380ms both; }
 .film[data-show="mark"] .film-line span { opacity: 1; color: transparent; text-shadow: none; transition: color 420ms ease, text-shadow 420ms ease; }
-.film[data-show="mark"] .film-line b { color: var(--cream); }
-.film[data-show="mark"] .film-line .dia { transform: scale(0) rotate(90deg); transition: transform 300ms ease; }
-.film-fly { position: fixed; z-index: 1; opacity: 0; overflow: visible; pointer-events: none; transform-origin: 0 0; will-change: transform, opacity; }
-@keyframes film-land { from { opacity: 0; transform: scale(1.09); } 45% { opacity: 1; } to { opacity: 1; transform: none; } }
-@keyframes film-dia { from { transform: scale(0) rotate(-180deg); } }
+.film[data-show="mark"] .film[data-show="mark"] .film-line .dia { transform: scale(0) rotate(90deg); transition: transform 300ms ease; }
+.film-a { position: relative; display: inline-block; width: 0.581em; height: 0.72em; margin: 0 0.03em 0 0.02em; font-weight: inherit; color: var(--cream); vertical-align: baseline; }
+.film-a i { position: absolute; font-size: 0; } /* out of the way, so the A stands on its feet like the other letters */
+.film-a svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.film-fly { position: fixed; z-index: 1; opacity: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; color: var(--cream); }
+.film-fly svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; will-change: opacity; }
+/* The easy jobs, as an afterthought. */
+.film-end { position: relative; }
+.film-also { position: absolute; left: 0; top: calc(100% + 0.9rem); margin: 0; white-space: nowrap; font-size: clamp(0.8rem, 3.7vw, 1.35rem); letter-spacing: -0.01em; color: var(--cream); opacity: 0; transition: opacity 420ms ease; }
+.film[data-show="done"] .film-also { opacity: 0.6; transition: opacity 900ms ease 700ms; }
+@keyframes film-fade { from { opacity: 0; } }
 
 @media (max-aspect-ratio: 4/5) {
   .film-frame { width: max(100cqw, 56.25cqh); aspect-ratio: 9 / 16; }
@@ -68,7 +76,8 @@ html:not(.head-solid) body:has(.film) .brand.away { opacity: 0; transition: opac
 body:has(.film[data-show="mark"]) .brand .wm { transition: none; }
 body:has(.film[data-show="mark"]) .brand :is(.wm-l, .wm-d) { transform: none; }
 body:has(.film[data-show="mark"]) .brand .wm-l { transition: opacity 520ms ease calc(80ms + var(--n) * 110ms); }
-body:has(.film[data-show="mark"]) .brand :is(.wm-a, .wm-d, .wm-icon) { transition: opacity 420ms ease; }
+body:has(.film[data-show="mark"]) .brand .wm-icon { opacity: 0; transition: none; }
+body:has(.film[data-show="mark"]) .brand :is(.wm-a, .wm-d) { opacity: 1; transition: none; }
 @media (prefers-reduced-motion: reduce) { html body:has(.film) .brand { opacity: 1 !important; } }
 
 /* The one thing in the menu that asks you to do something. */
