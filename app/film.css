@@ -48,7 +48,7 @@
 .film-fly svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; will-change: opacity; }
 /* The easy jobs, as an afterthought. */
 .film-end { position: relative; }
-.film-also { position: absolute; left: 0; top: calc(100% + 0.9rem); margin: 0; white-space: nowrap; font-size: clamp(0.8rem, 3.7vw, 1.35rem); letter-spacing: -0.01em; color: var(--cream); opacity: 0; transition: opacity 420ms ease; }
+.film-also { position: absolute; left: 0; top: calc(100% + 0.9rem); margin: 0; white-space: nowrap; font-size: clamp(0.95rem, 4vw, 1.35rem); letter-spacing: -0.01em; color: var(--cream); opacity: 0; transition: opacity 420ms ease; }
 .film[data-show="done"] .film-also { opacity: 0.6; transition: opacity 900ms ease 700ms; }
 @keyframes film-fade { from { opacity: 0; } }
 

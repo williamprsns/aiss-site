@@ -75,6 +75,7 @@ function Count({ to }: { to: number }) {
 
 export default function Film({ children }: { children?: React.ReactNode }) {
   const video = useRef<HTMLVideoElement>(null);
+  const spot = useRef(0); // how far in we are, kept when the film changes shape
   const [cut, setCut] = useState<"wide" | "phone" | null>(null);
   const [cue, setCue] = useState(0);
   const [on, setOn] = useState(false);
@@ -86,13 +87,23 @@ export default function Film({ children }: { children?: React.ReactNode }) {
       setCue(REST);
       return;
     }
-    setCut(window.matchMedia("(max-aspect-ratio: 4/5)").matches ? "phone" : "wide");
+    // Follows the window: turn a phone or shrink a browser, and the right film carries on from the same moment.
+    const tall = window.matchMedia("(max-aspect-ratio: 4/5)");
+    const pick = () => setCut(tall.matches ? "phone" : "wide");
+    pick();
+    tall.addEventListener("change", pick);
+    return () => tall.removeEventListener("change", pick);
   }, []);
 
   // Nobody ever presses play. If a phone refuses at first (low battery does this), any touch or scroll starts it.
   useEffect(() => {
     const v = video.current;
     if (!v || !cut) return;
+    const from = spot.current;
+    const resume = () => {
+      if (from > 0) v.currentTime = from;
+    };
+    v.addEventListener("loadedmetadata", resume, { once: true });
     v.muted = true;
     v.defaultMuted = true;
     v.setAttribute("muted", ""); // React leaves this off, and iPhones look for it
@@ -118,7 +129,10 @@ export default function Film({ children }: { children?: React.ReactNode }) {
     const late = window.setTimeout(() => v.currentTime === 0 && setCue(REST), 3000); // never a silent window
     let raf = 0;
     const tick = () => {
-      if (!v.paused) setCue(at(v.currentTime));
+      if (!v.paused && v.readyState > 1) {
+        spot.current = v.currentTime;
+        setCue(at(v.currentTime));
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -129,6 +143,7 @@ export default function Film({ children }: { children?: React.ReactNode }) {
       nudges.forEach((n) => window.removeEventListener(n, go));
       document.removeEventListener("visibilitychange", go);
       v.removeEventListener("canplay", go);
+      v.removeEventListener("loadedmetadata", resume);
     };
   }, [cut]);
 
@@ -230,7 +245,7 @@ export default function Film({ children }: { children?: React.ReactNode }) {
             <i className="dia" />
           </span>
         </h1>
-        <p className="film-also">websites, apps, finance tools, and file sorting</p>
+        <p className="film-also">websites, apps, and dashboards</p>
         </div>
         {now.show === "word" && (
           <p className="film-word" key={cue} aria-hidden="true">

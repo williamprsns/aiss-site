@@ -1,20 +1,26 @@
 "use client";
 
-import { useState } from "react";
-import Typed from "@/components/Typed";
+import { useEffect, useState } from "react";
 
-/** Tucked in the footer for anyone who has wondered. */
+/** Tucked in the footer: how to say the name, and a button that says it. */
 export default function SayIt() {
-  const [run, setRun] = useState(0);
+  const [can, setCan] = useState(false);
+  useEffect(() => setCan("speechSynthesis" in window), []);
+  const say = () => {
+    const word = new SpeechSynthesisUtterance("Ace.");
+    word.lang = "en-GB";
+    word.rate = 0.9;
+    const voice = speechSynthesis.getVoices().find((v) => v.lang.replace("_", "-") === "en-GB");
+    if (voice) word.voice = voice;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(word);
+  };
   return (
     <span className="say-it">
-      {run ? (
-        <span role="status">
-          <Typed text={'"Ace". We\'ll answer to "ayss". There is a third way, and we\'d rather you didn\'t.'} run={run} />
-        </span>
-      ) : (
-        <button type="button" onClick={() => setRun(1)}>
-          How do you say it?
+      It&rsquo;s pronounced ace. Not A-I-S-S.{" "}
+      {can && (
+        <button type="button" onClick={say} aria-label="Hear how AISS is said">
+          Hear it
         </button>
       )}
     </span>
