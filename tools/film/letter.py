@@ -34,7 +34,8 @@ def run(src,kind,mode):
     for k in range(len(T)):
         ok,f=cap.read(); t=k/24
         if mode=='night': p=[(t-.5)/.75,(t-1.3)/.75]; tk=0; dt=t
-        else: p=[1,1]; tk=(t-3.3)/.55; dt=9
+        elif kind=='wide': p=[(t-2.9)/.5,(t-3.4)/.5]; tk=(t-4.15)/.45; dt=t-2.6   # waits for the last big words to clear
+        else: p=[1,1]; tk=(t-4.0)/.5; dt=9
         m=np.zeros((H,W),np.uint8)
         for (a,x0,x1),q in zip(L,p): m=np.maximum(m,wipe(a,x0,x1,q))
         m=np.maximum(m,tick(pts,w,min(1,tk))); m=np.maximum(m,drips(x,y,s,dt,None)); m=turn(m,x,y,s)

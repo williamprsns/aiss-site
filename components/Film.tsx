@@ -11,21 +11,24 @@ import { PREVIEW } from "@/lib/links";
  */
 
 // `at` is in seconds of the film. A cue lasts until the next one.
-type Cue = { at: number; show: "headline" | "word" | "nothing"; lines?: string[] };
+type Cue = { at: number; show: "headline" | "word" | "nothing"; lines?: string[]; under?: string; quick?: boolean };
 const CUES: Cue[] = [
   { at: 0, show: "headline" },
   { at: 3.5, show: "nothing" },
-  { at: 4.7, show: "word", lines: ["FRONTIER", "AI"] },
+  { at: 4.7, show: "word", lines: ["FRONTIER", "AI"] }, // the lamp clicks on
   { at: 7.3, show: "nothing" },
-  { at: 7.6, show: "word", lines: ["WEBSITES"] },
-  { at: 9.1, show: "word", lines: ["MOBILE", "APPS"] },
-  { at: 10.6, show: "word", lines: ["AUTOMATIONS"] },
-  { at: 13.6, show: "word", lines: ["AI", "CONNECTORS"] },
-  { at: 16.6, show: "word", lines: ["CRMs"] },
-  { at: 18.0, show: "word", lines: ["OPS", "DASHBOARDS"] },
-  { at: 19.6, show: "word", lines: ["PASSWORD", "MANAGERS"] },
+  // The small jobs, gone in a blink. The phone wakes as its word arrives.
+  { at: 7.55, show: "word", lines: ["WEBSITES"], quick: true },
+  { at: 8.3, show: "word", lines: ["FILE", "SORTING"], quick: true },
+  { at: 9.05, show: "word", lines: ["MOBILE", "APPS"], quick: true },
+  { at: 9.8, show: "word", lines: ["FINANCE", "TOOLS"], quick: true },
+  { at: 10.55, show: "word", lines: ["AUTOMATIONS"] }, // the envelopes stack themselves
+  { at: 13.55, show: "word", lines: ["AI", "AGENTS"] }, // the light finds its way along the cable
+  { at: 16.55, show: "word", lines: ["CUSTOM", "SOFTWARE"] }, // the cards snap into a grid
+  { at: 19.55, show: "word", lines: ["CYBERSECURITY"], under: "and password managers" }, // the keys settle
   { at: 22.3, show: "nothing" }, // the mug fills itself, and nobody says a word
-  { at: 27.4, show: "headline" },
+  { at: 26.2, show: "word", lines: ["ANYTHING", "REPETITIVE"] }, // morning
+  { at: 28.6, show: "headline" },
 ];
 const LAST = CUES.length - 1;
 const at = (t: number) => CUES.reduce((found, c, i) => (t >= c.at ? i : found), 0);
@@ -123,13 +126,14 @@ export default function Film({ children }: { children?: React.ReactNode }) {
           <p className="hero-lede">Frontier AI and automation, built around how your business already works.</p>
         </div>
         {now.show === "word" && (
-          <p className="film-word" key={cue} aria-hidden="true">
+          <p className={now.quick ? "film-word quick" : "film-word"} key={cue} aria-hidden="true">
             {now.lines!.map((l, i) => (
               <span key={l}>
                 {l}
                 {i === now.lines!.length - 1 && <i className="dia" />}
               </span>
             ))}
+            {now.under && <small>{now.under}</small>}
           </p>
         )}
       </div>
