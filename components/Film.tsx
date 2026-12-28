@@ -231,7 +231,7 @@ export default function Film({ children }: { children?: React.ReactNode }) {
 
       <div className="wrap film-body">
         <div className="film-end">
-        <h1 className="film-word film-line">
+        <h1 className="film-word film-line" aria-label="You ask. It’s done">
           <span>
             You{" "}
             <b className="film-a" ref={letter}>
@@ -245,7 +245,7 @@ export default function Film({ children }: { children?: React.ReactNode }) {
             <i className="dia" />
           </span>
         </h1>
-        <p className="film-also">websites, apps, and dashboards</p>
+        <p className="film-also">websites, apps, dashboards, and more</p>
         </div>
         {now.show === "word" && (
           <p className="film-word" key={cue} aria-hidden="true">
