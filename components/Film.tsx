@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useAgentCount } from "@/lib/agents";
+import { drawFilm } from "@/lib/frames";
 import { PREVIEW } from "@/lib/links";
 import { WM } from "@/lib/wordmark";
 
@@ -78,7 +79,9 @@ export default function Film({ children }: { children?: React.ReactNode }) {
   const spot = useRef(0); // how far in we are, kept when the film changes shape
   const [cut, setCut] = useState<"wide" | "phone" | null>(null);
   const [cue, setCue] = useState(0);
-  const [on, setOn] = useState(false);
+  // "video" is the ordinary way. "drawn" is for phones that refuse to start one. "touch" is the last resort: it starts on a touch.
+  const [way, setWay] = useState<"video" | "drawn" | "touch">("video");
+  const canvas = useRef<HTMLCanvasElement>(null);
   const [still, setStill] = useState(false);
 
   useEffect(() => {
@@ -95,10 +98,10 @@ export default function Film({ children }: { children?: React.ReactNode }) {
     return () => tall.removeEventListener("change", pick);
   }, []);
 
-  // Nobody ever presses play. If a phone refuses at first (low battery does this), any touch or scroll starts it.
+  // Nobody ever presses play. If a phone refuses (Low Power Mode does this), we draw the film ourselves instead.
   useEffect(() => {
     const v = video.current;
-    if (!v || !cut) return;
+    if (!v || !cut || way === "drawn") return;
     const from = spot.current;
     const resume = () => {
       if (from > 0) v.currentTime = from;
@@ -110,7 +113,11 @@ export default function Film({ children }: { children?: React.ReactNode }) {
     v.setAttribute("webkit-playsinline", "");
     let seen = true;
     const go = () => {
-      if (seen && v.paused && !document.hidden) v.play().catch(() => {});
+      if (seen && v.paused && !document.hidden) {
+        v.play().catch((e) => {
+          if (e?.name === "NotAllowedError" && way === "video") setWay("drawn");
+        });
+      }
     };
     const watch = new IntersectionObserver(
       ([e]) => {
@@ -121,7 +128,7 @@ export default function Film({ children }: { children?: React.ReactNode }) {
       { threshold: 0.05 },
     );
     watch.observe(v.closest("section")!);
-    const nudges = ["touchstart", "pointerdown", "scroll", "keydown", "pageshow"];
+    const nudges = ["touchend", "click", "pointerdown", "scroll", "keydown", "pageshow"];
     nudges.forEach((n) => window.addEventListener(n, go, { passive: true }));
     document.addEventListener("visibilitychange", go);
     v.addEventListener("canplay", go);
@@ -145,7 +152,32 @@ export default function Film({ children }: { children?: React.ReactNode }) {
       v.removeEventListener("canplay", go);
       v.removeEventListener("loadedmetadata", resume);
     };
-  }, [cut]);
+  }, [cut, way]);
+
+  useEffect(() => {
+    const c = canvas.current;
+    if (!c || !cut || way !== "drawn") return;
+    let seen = true;
+    const watch = new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.05 });
+    watch.observe(c.closest("section")!);
+    let begun = false;
+    const late = window.setTimeout(() => !begun && setCue(REST), 4000); // never a silent window
+    const stop = drawFilm(c, `${DIR}${cut}.mp4${CUT}`, `${DIR}${cut}.json${CUT}`, {
+      from: spot.current,
+      running: () => seen && !document.hidden,
+      onTime: (t) => {
+        begun = true;
+        spot.current = t;
+        setCue(at(t));
+      },
+      onFail: () => setWay("touch"),
+    });
+    return () => {
+      window.clearTimeout(late);
+      watch.disconnect();
+      stop();
+    };
+  }, [cut, way]);
 
   const now = CUES[cue];
   const agents = useAgentCount();
@@ -204,7 +236,8 @@ export default function Film({ children }: { children?: React.ReactNode }) {
             <source media="(max-aspect-ratio: 4/5)" srcSet={`${DIR}phone-${still ? "last" : "first"}.webp${CUT}`} />
             <img src={`${DIR}wide-${still ? "last" : "first"}.webp${CUT}`} alt="" />
           </picture>
-          {cut && (
+          {cut && way === "drawn" && <canvas ref={canvas} aria-hidden="true" />}
+          {cut && way !== "drawn" && (
             <video
               ref={video}
               src={`${DIR}${cut}.mp4${CUT}`}
@@ -214,8 +247,6 @@ export default function Film({ children }: { children?: React.ReactNode }) {
               autoPlay
               preload="auto"
               disablePictureInPicture
-              className={on ? "on" : undefined}
-              onPlaying={() => setOn(true)}
             />
           )}
         </div>
