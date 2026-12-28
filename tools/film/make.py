@@ -2,10 +2,10 @@ import subprocess
 def ff(fc,out,crf,rate):
     k=out[:-4]
     subprocess.run(['ffmpeg','-v','error','-y','-i',f'A_{k}.mp4','-i','B.mp4','-i',f'C_{k}.mp4','-i','A.mp4','-filter_complex',fc,'-map','[v]','-an','-c:v','libx264','-preset','slow','-crf',str(crf),'-maxrate',rate,'-bufsize','6M','-profile:v','high','-movflags','+faststart',out],check=True)
-GA="fps=24,settb=1/24,eq=brightness=-0.02:saturation=0.95"
+GA="trim=0:3.3,setpts=PTS-STARTPTS,fps=24,settb=1/24,eq=brightness=-0.02:saturation=0.95"
 GB="fps=24,settb=1/24,eq=saturation=0.82,colorbalance=rs=-0.04:bs=0.06:rm=-0.03:bm=0.03,curves=all='0/0 0.25/0.24 0.5/0.46 0.75/0.65 1/0.78'"
 GC="fps=24,settb=1/24,curves=all='0/0 0.4/0.33 0.7/0.54 1/0.72',eq=saturation=1.12"
-X1="xfade=duration=0.5:offset=3.5"; END='[ab][{c}]xfade=duration=0.7:offset=25.8[abc];[3:v]trim=end_frame=1,tpad=stop_mode=clone:stop_duration=1,{G}{P}[n];[abc][n]xfade=duration=0.9:offset=31.9,format=yuv420p[v]'
+X1="xfade=duration=0.5:offset=2.8"; END='[ab][{c}]xfade=duration=0.7:offset=25.1[abc];[3:v]trim=end_frame=1,tpad=stop_mode=clone:stop_duration=1,{G}{P}[n];[abc][n]xfade=duration=0.9:offset=31.2,format=yuv420p[v]'
 ff(f"[0:v]{GA}[a];[1:v]{GB}[b];[2:v]{GC},tpad=stop_mode=clone:stop_duration=2.2[c];[a][b]{X1}[ab];"+END.format(c="c",G=GA,P=""),'wide.mp4',25,'3M')
 def pan(e): return f"crop=608:1080:x='(iw-608)*({e})':y=0,scale=720:1280,setsar=1"
 def seg(i,a,b,f): return f"[b{i}]trim={a}:{b},setpts=PTS-STARTPTS,{f}[q{i}];"

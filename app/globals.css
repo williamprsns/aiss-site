@@ -911,7 +911,7 @@ body {
 .ticker { display: flex; align-items: center; background: var(--night-2); font: 400 0.9rem/1 var(--mono); }
 .ticker p { flex: none; margin: 0; padding: 0.95rem 1.5rem; color: var(--leaf); position: relative; z-index: 1; }
 .ticker-window { flex: 1; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 4rem, #000 calc(100% - 4rem), transparent); mask: linear-gradient(90deg, transparent, #000 4rem, #000 calc(100% - 4rem), transparent); }
-.ticker-belt { display: flex; width: max-content; animation: belt 34s linear infinite; }
+.ticker-belt { display: flex; width: max-content; animation: belt 52s linear infinite; }
 .ticker:hover .ticker-belt { animation-play-state: paused; }
 .ticker ul { display: flex; list-style: none; margin: 0; padding: 0; }
 .ticker li { display: flex; align-items: center; white-space: nowrap; color: var(--cream); padding: 0.95rem 0; }

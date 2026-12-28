@@ -1,11 +1,16 @@
 const BUILDS = [
-  "Websites, in as little as a day",
-  "Mobile apps, from 7 days",
-  "CRMs",
-  "Ops dashboards",
   "Automations",
-  "AI connectors",
+  "AI agents",
+  "Custom software",
+  "Cybersecurity",
   "Password managers",
+  "Ops dashboards",
+  "CRMs",
+  "AI connectors",
+  "Finance tools",
+  "File sorting",
+  "Mobile apps, from 7 days",
+  "Websites, in as little as a day",
 ];
 
 /** One thin line of everything we build, always moving. Pauses when pointed at. */
