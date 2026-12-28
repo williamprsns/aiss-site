@@ -21,7 +21,8 @@ const js = await build({
 mkdirSync("preview/dist/work", { recursive: true });
 cpSync("public/work", "preview/dist/work", { recursive: true });
 cpSync("public/hero", "preview/dist/hero", { recursive: true });
+cpSync("public/film", "preview/dist/film", { recursive: true });
 writeFileSync(
   "preview/dist/index.html",
-  `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AISS site preview</title><meta name="claude:search" content="A private preview of the redesigned AISS website: dark navy pages with green figures, a coffee cup hero, project tiles, and an enquiry letter that folds into an envelope. Has Home, Work, and Contact views. Nothing typed in the form is sent."><style>${css}</style></head><body><div id="root"></div><script>${js.outputFiles[0].text.replaceAll("</script", "<\\/script")}</script></body></html>`,
+  `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AISS site preview</title><meta name="claude:search" content="A private preview of the redesigned AISS website: dark navy pages with green figures, an opening film of a rainy window and a desk working by itself, project tiles, and an enquiry letter that folds into an envelope. Has Home, Work, and Contact views. Nothing typed in the form is sent."><style>${css}</style></head><body><div id="root"></div><script>${js.outputFiles[0].text.replaceAll("</script", "<\\/script")}</script></body></html>`,
 );

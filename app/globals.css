@@ -3,6 +3,7 @@
 @import "./built.css";
 @import "./scenes.css";
 @import "./crew.css";
+@import "./film.css";
 @tailwind base;
 @tailwind utilities;
 

@@ -18,7 +18,7 @@ export function Header({ page }: { page: Page }) {
               Work
             </a>
             <a href={SANDBOX}>Sandbox</a>
-            <a href={LINKS.contact} aria-current={page === "contact" ? "page" : undefined}>
+            <a href={LINKS.contact} className="nav-ask" aria-current={page === "contact" ? "page" : undefined}>
               Contact
             </a>
           </nav>

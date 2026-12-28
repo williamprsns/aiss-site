@@ -1,51 +1,23 @@
 import Built from "@/components/Built";
 import Crew from "@/components/Crew";
 import CostOfRepeat from "@/components/CostOfRepeat";
-import HeroReel from "@/components/HeroReel";
+import Film from "@/components/Film";
 import HowItGoes from "@/components/HowItGoes";
 import LetterForm from "@/components/LetterForm";
 import LiveLedger from "@/components/LiveLedger";
-import { Cup } from "@/components/Scenes";
 import SameTools from "@/components/SameTools";
 import Ticker from "@/components/Ticker";
 import Playground from "@/components/Playground";
 import Projects from "@/components/Projects";
 import Trades from "@/components/Trades";
-import { LINKS, SANDBOX, TEAM_DEMO } from "@/lib/links";
+import { SANDBOX, TEAM_DEMO } from "@/lib/links";
 
 export default function HomeBody() {
   return (
     <main id="main">
-      <section className="hero">
-        <div className="wrap hero-grid">
-          <div>
-            <h1 className="hero-title">
-              You ask.
-              <br />
-              <span className="hero-done">
-                It&rsquo;s done
-                <i className="dia" />
-              </span>
-            </h1>
-            <p className="hero-lede">Frontier AI and automation, built around how your business already works.</p>
-            <div className="hero-cta">
-              <a href={LINKS.contact} className="button">
-                Ask us
-              </a>
-              <a href={SANDBOX} className="ghost">
-                Try a live demo
-              </a>
-            </div>
-          </div>
-          <div className="desk">
-            <HeroReel />
-            <Cup />
-          </div>
-        </div>
-        <div className="wrap">
-          <LiveLedger />
-        </div>
-      </section>
+      <Film>
+        <LiveLedger />
+      </Film>
 
       <Ticker />
 
