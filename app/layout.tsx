@@ -3,7 +3,7 @@ import "@fontsource-variable/schibsted-grotesk";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "@fontsource/caveat/latin-600.css";
-import { SHARE_LINE, SHARE_TITLE, pageMeta } from "@/lib/meta";
+import { SHARE_LINE, SHARE_TITLE, SHARE_UNDER, pageMeta } from "@/lib/meta";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   applicationName: "AISS",
   icons: { icon: "/favicon.png", apple: "/apple-touch-icon.png" },
   formatDetection: { telephone: false },
-  ...pageMeta({ url: "https://aiss.studio/", title: "AISS | Frontier AI and automation for your business", description: SHARE_LINE, share: SHARE_TITLE }),
+  ...pageMeta({ url: "https://aiss.studio/", title: "AISS | Frontier AI and automation for your business", description: SHARE_LINE, share: SHARE_TITLE, under: SHARE_UNDER }),
 };
 
 // Lets search engines read who we are and what we offer.
