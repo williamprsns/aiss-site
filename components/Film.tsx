@@ -8,7 +8,7 @@ import { WM } from "@/lib/wordmark";
 /**
  * The front of the site: a rainy window, a desk where nobody is sitting, and small jobs getting done until morning.
  * It opens on the window alone, the words come one by one, and "You ask. It's done" arrives with the morning,
- * with the tick on the glass between the asking and the doing. "night shift" is written into the glass of the film itself (tools/film).
+ * with the tick on the glass between the asking and the doing. At dawn "night shift" is written into the glass of the film itself (tools/film).
  * It loops while it can be seen, and waits while it can't.
  * The words are type on the page, not part of the video, so they stay sharp and can change without a new film.
  */
@@ -16,25 +16,25 @@ import { WM } from "@/lib/wordmark";
 // `at` is in seconds of the film. A cue lasts until the next one.
 type Cue = { at: number; show: "word" | "ask" | "done" | "mark" | "nothing"; lines?: string[]; under?: string; count?: boolean };
 const CUES: Cue[] = [
-  { at: 0, show: "nothing" }, // the window, and "night shift" for a moment
-  { at: 4, show: "word", lines: ["FRONTIER", "AI"] }, // the lamp clicks on
-  { at: 6.6, show: "nothing" },
-  { at: 6.85, show: "word", lines: ["AUTOMATIONS"] }, // the envelopes stack themselves
-  { at: 9.85, show: "word", lines: ["AGENTS"], count: true }, // the light finds its way along the cable
-  { at: 12.85, show: "word", lines: ["CUSTOM", "SOFTWARE"] }, // the cards snap into a grid
-  { at: 15.85, show: "word", lines: ["CYBERSECURITY"], under: "and password managers" }, // the keys settle
-  { at: 18.6, show: "nothing" }, // the mug fills itself, and nobody says a word
-  { at: 22.35, show: "word", lines: ["ANYTHING", "REPETITIVE"] }, // morning
-  { at: 24.45, show: "ask" }, // then the tick is drawn on the glass
-  { at: 26.35, show: "done" }, // as the sun reaches the raindrops
-  { at: 29.6, show: "mark" }, // the A of ASK, which was the logo's all along, glides home
-  { at: 33.2, show: "nothing" }, // morning melts back into night
+  { at: 0, show: "nothing" }, // the window, and nothing else
+  { at: 2.5, show: "word", lines: ["FRONTIER", "AI"] }, // the lamp clicks on
+  { at: 5.1, show: "nothing" },
+  { at: 5.35, show: "word", lines: ["AUTOMATIONS"] }, // the envelopes stack themselves
+  { at: 8.35, show: "word", lines: ["AGENTS"], count: true }, // the light finds its way along the cable
+  { at: 11.35, show: "word", lines: ["CUSTOM", "SOFTWARE"] }, // the cards snap into a grid
+  { at: 14.35, show: "word", lines: ["CYBERSECURITY"], under: "and password managers" }, // the keys settle
+  { at: 17.1, show: "nothing" }, // the mug fills itself, and nobody says a word
+  { at: 20.85, show: "word", lines: ["ANYTHING", "REPETITIVE"] }, // morning
+  { at: 22.95, show: "ask" }, // then the tick is drawn on the glass
+  { at: 24.85, show: "done" }, // as the sun reaches the raindrops
+  { at: 28.1, show: "mark" }, // the A of ASK, which was the logo's all along, glides home
+  { at: 31.7, show: "nothing" }, // morning melts back into night
 ];
 const REST = CUES.findIndex((c) => c.show === "done"); // where the page settles if the film can't play
 const at = (t: number) => CUES.reduce((found, c, i) => (t >= c.at ? i : found), 0);
 
 // Raise this with every new cut, so nobody sees an old film under new timings.
-const CUT = PREVIEW ? "" : "?v=3";
+const CUT = PREVIEW ? "" : "?v=4";
 const DIR = PREVIEW ? "film/" : "/film/";
 
 /** The logo's A at the weight of the big words. */
