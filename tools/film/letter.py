@@ -34,8 +34,8 @@ def run(src,kind,mode):
     for k in range(len(T)):
         ok,f=cap.read(); t=k/24; k0=.80
         if mode=='night': p=[(t-.15)/.35,(t-.45)/.35,(t-.85)/.6]; tk=0; dt=0; k0=.66*(1-min(1,max(0,(t-2.65)/.6)))   # the mist closes over it as the lamp comes on
-        elif kind=='wide': p=[(t-2.9)/.5,(t-3.4)/.5]; tk=(t-4.15)/.45; dt=t-2.6   # waits for the last big words to clear
-        else: p=[1,1]; tk=(t-4.0)/.5; dt=9
+        elif kind=='wide': p=[(t-2.55)/.4,(t-2.9)/.4]; tk=(t-3.7)/.45; dt=t-2.3   # waits for the last big words to clear
+        else: p=[1,1]; tk=(t-3.7)/.45; dt=9
         m=np.zeros((H,W),np.uint8)
         for (a,x0,x1),q in zip(L,p): m=np.maximum(m,wipe(a,x0,x1,q))
         m=np.maximum(m,tick(pts,w,min(1,tk))); m=np.maximum(m,drips(x,y,s,dt,None)); m=turn(m,x,y,s)

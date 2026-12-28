@@ -5,13 +5,14 @@ import { PREVIEW } from "@/lib/links";
 
 /**
  * The front of the site: a rainy window, a desk where nobody is sitting, and small jobs getting done until morning.
- * It opens on the window alone, the words come one by one, and the headline arrives with the morning. "night shift" is written into the glass of the film itself (tools/film).
+ * It opens on the window alone, the words come one by one, and "You ask. It's done" arrives with the morning,
+ * with the tick on the glass between the asking and the doing. "night shift" is written into the glass of the film itself (tools/film).
  * It loops while it can be seen, and waits while it can't.
  * The words are type on the page, not part of the video, so they stay sharp and can change without a new film.
  */
 
 // `at` is in seconds of the film. A cue lasts until the next one.
-type Cue = { at: number; show: "headline" | "word" | "nothing"; lines?: string[]; under?: string; quick?: boolean };
+type Cue = { at: number; show: "word" | "ask" | "done" | "nothing"; lines?: string[]; under?: string; quick?: boolean };
 const CUES: Cue[] = [
   { at: 0, show: "nothing" }, // the window, and "night shift" for a moment
   { at: 4, show: "word", lines: ["FRONTIER", "AI"] }, // the lamp clicks on
@@ -26,11 +27,12 @@ const CUES: Cue[] = [
   { at: 15.85, show: "word", lines: ["CUSTOM", "SOFTWARE"] }, // the cards snap into a grid
   { at: 18.85, show: "word", lines: ["CYBERSECURITY"], under: "and password managers" }, // the keys settle
   { at: 21.6, show: "nothing" }, // the mug fills itself, and nobody says a word
-  { at: 25.5, show: "word", lines: ["ANYTHING", "REPETITIVE"] }, // morning
-  { at: 27.9, show: "headline" },
-  { at: 31.3, show: "nothing" }, // morning melts back into night
+  { at: 25.35, show: "word", lines: ["ANYTHING", "REPETITIVE"] }, // morning
+  { at: 27.45, show: "ask" }, // then the tick is drawn on the glass
+  { at: 29.35, show: "done" }, // as the sun reaches the raindrops
+  { at: 32.4, show: "nothing" }, // morning melts back into night
 ];
-const REST = CUES.findIndex((c) => c.show === "headline"); // where the page settles if the film can't play
+const REST = CUES.findIndex((c) => c.show === "done"); // where the page settles if the film can't play
 const at = (t: number) => CUES.reduce((found, c, i) => (t >= c.at ? i : found), 0);
 
 const DIR = PREVIEW ? "film/" : "/film/";
@@ -122,17 +124,13 @@ export default function Film({ children }: { children?: React.ReactNode }) {
       </div>
 
       <div className="wrap film-body">
-        <div className="film-head">
-          <h1 className="hero-title">
-            You ask.
-            <br />
-            <span className="hero-done">
-              It&rsquo;s done
-              <i className="dia" />
-            </span>
-          </h1>
-          <p className="hero-lede">Frontier AI and automation, built around how your business already works.</p>
-        </div>
+        <h1 className="film-word film-line">
+          <span>You ask.</span>{" "}
+          <span>
+            It&rsquo;s done
+            <i className="dia" />
+          </span>
+        </h1>
         {now.show === "word" && (
           <p className={now.quick ? "film-word quick" : "film-word"} key={cue} aria-hidden="true">
             {now.lines!.map((l, i) => (

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const SHARE_TITLE = "You ask. It’s done";
 export const SHARE_LINE = "Frontier AI and automation, built around how your business already works.";
 // Messaging apps keep a copy of the picture, so give it a new name whenever it changes.
-const PICTURE = { url: "https://aiss.studio/share-2026-12.jpg", width: 1200, height: 630, type: "image/jpeg", alt: `AISS. ${SHARE_TITLE}. ${SHARE_LINE}` };
+const PICTURE = { url: "https://aiss.studio/share-2026-12-28.jpg", width: 1200, height: 630, type: "image/jpeg", alt: `${SHARE_TITLE}. Morning over London through a rainy window, with "night shift" ticked off on the glass.` };
 
 /** Tags for one page: `title` is for search results and the browser tab, `share` for link previews. */
 export function pageMeta(p: { url: string; title: string; description: string; share: string }): Metadata {
