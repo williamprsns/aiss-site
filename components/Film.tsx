@@ -5,7 +5,8 @@ import { PREVIEW } from "@/lib/links";
 
 /**
  * The front of the site: a rainy window, a desk where nobody is sitting, and small jobs getting done until morning.
- * The headline is there from the first second, gives way to the words, and comes back at dawn. It plays once, then rests.
+ * The headline is there from the first second, gives way to the words, and comes back at dawn. "night shift" is written into the glass of the film itself (tools/film).
+ * It loops while it can be seen, and waits while it can't.
  * The words are type on the page, not part of the video, so they stay sharp and can change without a new film.
  */
 
@@ -31,10 +32,11 @@ const at = (t: number) => CUES.reduce((found, c, i) => (t >= c.at ? i : found), 
 
 const DIR = PREVIEW ? "film/" : "/film/";
 
-type State = "waiting" | "playing" | "paused" | "ended";
+type State = "waiting" | "playing" | "paused";
 
 export default function Film({ children }: { children?: React.ReactNode }) {
   const video = useRef<HTMLVideoElement>(null);
+  const stopped = useRef(false); // someone pressed pause, so scrolling back must not start it again
   const [cut, setCut] = useState<"wide" | "phone" | null>(null);
   const [cue, setCue] = useState(0);
   const [state, setState] = useState<State>("waiting");
@@ -53,33 +55,39 @@ export default function Film({ children }: { children?: React.ReactNode }) {
     const v = video.current;
     if (!v || !cut) return;
     v.muted = true;
-    v.play().catch(() => setState("paused"));
+    const seen = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) v.pause();
+        else if (!stopped.current) v.play().catch(() => setState("paused"));
+      },
+      { threshold: 0.15 },
+    );
+    seen.observe(v.closest("section")!);
     let raf = 0;
     const tick = () => {
       setCue(at(v.currentTime));
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      seen.disconnect();
+    };
   }, [cut]);
 
   const press = () => {
     const v = video.current;
     if (!v) return;
-    if (state === "playing") v.pause();
-    else {
-      if (state === "ended") v.currentTime = 0;
-      v.play().catch(() => setState("paused"));
-    }
+    stopped.current = state === "playing";
+    if (stopped.current) v.pause();
+    else v.play().catch(() => setState("paused"));
   };
 
   const now = CUES[cue];
-  const headline = now.show === "headline";
-  const dawn = cue === LAST;
-  const name = state === "playing" ? "Pause the film" : state === "ended" ? "Play the film again" : "Play the film";
+  const name = state === "playing" ? "Pause the film" : "Play the film";
 
   return (
-    <section className="film" data-show={now.show} data-dawn={dawn || undefined}>
+    <section className="film" data-show={now.show}>
       <div className="film-stage" aria-hidden="true">
         <div className="film-frame">
           <picture>
@@ -91,19 +99,14 @@ export default function Film({ children }: { children?: React.ReactNode }) {
               ref={video}
               src={`${DIR}${cut}.mp4`}
               muted
+              loop
               playsInline
               preload="auto"
               className={state === "waiting" ? undefined : "on"}
               onPlaying={() => setState("playing")}
-              onPause={(e) => !e.currentTarget.ended && setState("paused")}
-              onEnded={() => setState("ended")}
+              onPause={() => setState("paused")}
             />
           )}
-          <svg className="film-glass" viewBox="0 0 200 190">
-            <text x="12" y="62">night</text>
-            <text x="46" y="112">shift</text>
-            <path d="M62 146 L84 170 L128 128" pathLength={1} />
-          </svg>
         </div>
       </div>
 
@@ -138,8 +141,6 @@ export default function Film({ children }: { children?: React.ReactNode }) {
             <svg viewBox="0 0 24 24" aria-hidden="true">
               {state === "playing" ? (
                 <path d="M8 6v12M16 6v12" />
-              ) : state === "ended" ? (
-                <path d="M6.5 8.5A7 7 0 1 1 5 13M6.5 4.5v4h4" />
               ) : (
                 <path className="solid" d="M9 6l9 6-9 6z" />
               )}
