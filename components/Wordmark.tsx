@@ -61,6 +61,22 @@ export function Wordmark({ folded, tone, className }: { folded: boolean; tone: T
 export function HeaderMark() {
   const [folded, setFolded] = useState(false);
   const [hover, setHover] = useState(false);
+  // At the end of the film on the home page, the A of ASK flies in and the rest types itself out from it.
+  const [film, setFilm] = useState<"" | "away" | "land">("");
+  useEffect(() => {
+    let typing = 0;
+    const hear = (e: Event) => {
+      const what = (e as CustomEvent<"away" | "land">).detail;
+      window.clearTimeout(typing);
+      setFilm(what);
+      if (what === "land") typing = window.setTimeout(() => setFilm(""), 90);
+    };
+    window.addEventListener("aiss:mark", hear);
+    return () => {
+      window.removeEventListener("aiss:mark", hear);
+      window.clearTimeout(typing);
+    };
+  }, []);
 
   // Measured from where the reader last turned round, not frame by frame: a slow nudge on a
   // trackpad still counts, and one jumpy frame doesn't.
@@ -72,6 +88,7 @@ export function HeaderMark() {
     const update = () => {
       raf = 0;
       const y = window.scrollY;
+      document.documentElement.classList.toggle("head-solid", y > 72); // over the film the menu is only words
       turn = isFolded ? Math.max(turn, y) : Math.min(turn, y);
       const next = y >= 120 && (isFolded ? y > turn - ENOUGH : y > turn + ENOUGH);
       if (next === isFolded) return;
@@ -99,13 +116,13 @@ export function HeaderMark() {
     <a
       href={LINKS.home}
       aria-label="AISS home"
-      className="brand"
+      className={film ? `brand ${film}` : "brand"}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       onFocus={() => setHover(true)}
       onBlur={() => setHover(false)}
     >
-      <Wordmark folded={folded && !hover} tone="light" />
+      <Wordmark folded={film !== "" || (folded && !hover)} tone="light" />
     </a>
   );
 }
