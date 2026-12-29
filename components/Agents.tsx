@@ -2,7 +2,7 @@
 
 import { useMemo, useRef } from "react";
 
-// Real agents from our own board, and what each one was really trained on. Keep it that way: check the agent's file first.
+// Real agents from our own board, and what each one really works from. Keep it that way: check the agent's file first.
 export const CARDS = [
   { name: "The Site Designer", job: "Designs this website, and only this website", from: "every note our founder has given on it" },
   { name: "The Night Manager", job: "Runs the others while we sleep and reports by breakfast", from: "its own post-mortems, written the morning after" },
@@ -99,7 +99,7 @@ export default function Agents({ n, cols, className, who, card, onMeet }: { n: n
         <p>
           <strong>{card.name}</strong>
           {card.job}.
-          <span>Trained on {card.from}.</span>
+          <span>Works from {card.from}.</span>
         </p>
       </div>
     )}

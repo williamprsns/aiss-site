@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import Agents, { CARDS, type Who } from "@/components/Agents";
 import CountUp from "@/components/CountUp";
-import { useAgentCount } from "@/lib/agents";
+import { useFigures } from "@/lib/agents";
 import { useSeen } from "@/lib/useTween";
 
 // How many step outside. The rest are working.
 const WIDE = 100, TALL = 50;
 
 export default function Crew() {
-  const n = useAgentCount();
+  const { agents, words, systems } = useFigures();
+  const millions = Math.floor(words / 1e5) / 10; // rounded down, so "over" is always true
   const [ref, seen] = useSeen<HTMLDivElement>(0.3);
   const [who, setWho] = useState<Who | null>(null);
   const [card, setCard] = useState(0);
@@ -45,8 +46,10 @@ export default function Crew() {
     <>
       <h2 className="section-title">Ahead of the curve, and staying there</h2>
       <p className="section-lede">
-        <CountUp value={n} className="crew-n" /> AI agents, each trained for one job. Every night one of them reads what the AI labs have released, and
-        every week another goes looking for better tools. Press one to meet it.
+        <CountUp value={agents} className="crew-n" /> AI agents, each briefed for one job. Between them they work from over{" "}
+        <CountUp value={millions} decimals={1} suffix=" million" className="crew-n" /> words of playbooks, and can reach{" "}
+        <CountUp value={systems} className="crew-n" /> connected systems. Every night one of them reads what the AI labs have released, and every week
+        another goes looking for better tools. Press one to meet it.
       </p>
       <div ref={ref} className={`crew${seen ? " seen" : ""}`}>
         <Agents n={WIDE} cols={50} className="crew-wide" who={who} card={CARDS[card]} onMeet={meet} />

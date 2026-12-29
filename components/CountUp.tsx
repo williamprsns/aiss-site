@@ -6,7 +6,7 @@ import { useSeen } from "@/lib/useTween";
 const MS = 750;
 
 /** A figure that races up to its value the first time it is seen, then lands with a small snap. */
-export default function CountUp({ value, prefix = "", suffix = "", className = "" }: { value: number; prefix?: string; suffix?: string; className?: string }) {
+export default function CountUp({ value, prefix = "", suffix = "", className = "", decimals = 0 }: { value: number; prefix?: string; suffix?: string; className?: string; decimals?: number }) {
   const [ref, seen] = useSeen<HTMLSpanElement>(0.6);
   const [shown, setShown] = useState(value);
   const [landed, setLanded] = useState(false);
@@ -28,7 +28,7 @@ export default function CountUp({ value, prefix = "", suffix = "", className = "
     return () => cancelAnimationFrame(raf);
   }, [seen, value]);
 
-  const say = (n: number) => `${prefix}${Math.round(n).toLocaleString("en-GB")}${suffix}`;
+  const say = (n: number) => `${prefix}${n.toLocaleString("en-GB", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}${suffix}`;
   return (
     <span ref={ref} className={`num ${landed ? "landed " : ""}${className}`}>
       <span className="sr-only">{say(value)}</span>
