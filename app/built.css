@@ -32,7 +32,7 @@
 @media (max-width: 560px) { .tally-list { columns: 1; } }
 
 /* How it works: three steps, and the questions that come after them */
-.how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2.25rem clamp(2rem, 6vw, 5rem); align-items: start; }
+.how { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2.25rem clamp(2rem, 6vw, 5rem); align-items: start; }
 .how-steps { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.4rem; }
 .how-steps li { display: grid; grid-template-columns: 13px minmax(0, 1fr); gap: 0 0.9rem; align-items: baseline; }
 .how-steps .dia { width: 12px; height: 15px; }
