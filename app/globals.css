@@ -244,14 +244,44 @@ body {
 .letter label > .prompt { display: block; margin-bottom: 0.6rem; }
 .letter textarea { display: block; min-height: 9.6em; padding: 0.25rem 1rem; resize: vertical; line-height: 2em; background: repeating-linear-gradient(transparent 0 calc(2em - 1px), #d5ccb9 calc(2em - 1px) 2em) 0 0.25rem local, #fffdf8; border: 2px solid var(--moss); border-radius: 6px; }
 .letter textarea:focus { box-shadow: 0 0 0 4px rgba(95, 191, 149, 0.35); }
-.letter-call { margin: 0.9rem 0 0; font-size: 0.9rem; color: #625c50; }
-.letter-call button { font: inherit; color: var(--moss); background: none; border: 0; padding: 0.6rem 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 .letter .line.to { margin: 1.5rem 0 0; }
 .letter-end { display: flex; flex-wrap: wrap; gap: 0.8rem 1.25rem; align-items: center; margin-top: 2rem; }
 .letter .button { font: 500 1rem/1 var(--mono); padding: 1.05rem 2rem; box-shadow: 0 10px 20px -12px rgba(20, 60, 45, 0.7); }
 .letter-privacy a { color: inherit; white-space: nowrap; }
 .letter-privacy { margin: 0; font-size: 0.8rem; color: #625c50; flex: 1 1 14rem; }
 .letter-error { margin: 1rem 0 0; color: #97321d; font-size: 0.95rem; }
+
+/* Two ways to ask, and the diary */
+.ask-ways { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.ask-ways + div .post, .ask-ways ~ .desk-ask .post { margin-top: 1.5rem; }
+.ask-ways button { font: inherit; font-size: 1rem; color: var(--cream); background: var(--card); border: 0; border-radius: 10px; padding: 0.8rem 1.2rem; cursor: pointer; transition: background 160ms ease; }
+.ask-ways button:hover { background: #1c3150; }
+.ask-ways button[aria-pressed="true"] { background: var(--leaf); color: #08130e; }
+.call h3 { margin: 0; font: 500 1.1rem/1.4 var(--mono); color: #14202f; }
+.call button { font: inherit; cursor: pointer; }
+.call button:disabled { cursor: default; }
+.call-wait { margin: 0; }
+.call-month { display: flex; align-items: center; justify-content: space-between; }
+.call-month button { width: 44px; height: 44px; border: 0; border-radius: 8px; background: transparent; color: var(--moss); font-size: 1.25rem; }
+.call-month button:hover:not(:disabled) { background: rgba(31, 107, 79, 0.12); }
+.call-month button:disabled { opacity: 0.25; }
+.call-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 0.9rem; text-align: center; }
+.call-days span { font-size: 0.8rem; color: #625c50; padding: 0.3rem 0; }
+.call-days button { height: 46px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #877f70; }
+.call-days button:not(:disabled) { background: #fffdf8; color: var(--moss); font-weight: 600; box-shadow: 0 2px 6px -2px rgba(90, 70, 40, 0.45); }
+.call-days button:not(:disabled):hover { background: #e2f1ea; }
+.call-days button[aria-pressed="true"]:not(:disabled) { background: var(--moss); color: #fff; }
+.call .call-day { margin-top: 1.8rem; }
+.call-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr)); gap: 0.6rem; margin-top: 0.9rem; }
+.call-times button { height: 48px; border: 2px solid var(--moss); border-radius: 8px; background: #fffdf8; color: #14202f; }
+.call-times button:hover { background: var(--moss); color: #fff; }
+.call-zone { margin: 1.4rem 0 0; font-size: 0.85rem; color: #625c50; }
+.call-chosen { margin: 0 0 1.6rem; }
+.call-chosen .dia { background: var(--moss); margin-right: 0.3rem; }
+.call-chosen button { color: var(--moss); background: none; border: 0; padding: 0.6rem 0.4rem; text-decoration: underline; text-underline-offset: 0.2em; }
+.call-after { margin: 1.2rem 0 0; color: var(--dim); overflow-wrap: anywhere; }
+@media (max-width: 480px) { .letter.call { padding: 1.4rem 1rem; } }
+
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Folded in thirds, sealed, posted. Times are in LetterForm. */

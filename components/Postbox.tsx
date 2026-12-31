@@ -1,11 +1,13 @@
-import type { RefObject } from "react";
+import { useId, type RefObject } from "react";
 
 /** Where the letters go. It swallows, looks pleased, and changes its sign. */
 export default function Postbox({ slot, gulp, full }: { slot: RefObject<SVGRectElement | null>; gulp: boolean; full: boolean }) {
+  // The page can hold two postboxes, one hidden, so each needs its own paint.
+  const paint = `pb${useId().replace(/[^a-z0-9]/gi, "")}`;
   return (
     <svg className={`postbox${gulp ? " gulp" : ""}${full ? " full" : ""}`} viewBox="0 0 220 400" role="img" aria-label={full ? "A postbox. Its sign reads: thank you, got it." : "A postbox. Its sign reads: next collection, by morning."}>
       <defs>
-        <linearGradient id="pb" x1="0" x2="1">
+        <linearGradient id={paint} x1="0" x2="1">
           <stop offset="0" stopColor="#14263f" />
           <stop offset=".28" stopColor="#41618a" />
           <stop offset=".6" stopColor="#26405f" />
@@ -14,11 +16,11 @@ export default function Postbox({ slot, gulp, full }: { slot: RefObject<SVGRectE
       </defs>
       <ellipse cx="110" cy="388" rx="92" ry="9" fill="#050b14" opacity=".5" />
       <g className="pb-body">
-        <path d="M34 92 H186 V372 H34Z" fill="url(#pb)" />
-        <path d="M26 368 H194 V386 H26Z" fill="url(#pb)" />
+        <path d="M34 92 H186 V372 H34Z" fill={`url(#${paint})`} />
+        <path d="M26 368 H194 V386 H26Z" fill={`url(#${paint})`} />
         <g className="pb-cap">
-          <path d="M28 84 Q34 34 110 28 Q186 34 192 84Z" fill="url(#pb)" />
-          <path d="M20 82 H200 V98 H20Z" fill="url(#pb)" />
+          <path d="M28 84 Q34 34 110 28 Q186 34 192 84Z" fill={`url(#${paint})`} />
+          <path d="M20 82 H200 V98 H20Z" fill={`url(#${paint})`} />
           <path d="M22 84 H198" stroke="#7f9dc2" strokeWidth="1.5" opacity=".6" />
         </g>
         <rect ref={slot} x="58" y="126" width="104" height="15" rx="4" fill="#040a13" />

@@ -3,7 +3,7 @@ import Crew from "@/components/Crew";
 import CostOfRepeat from "@/components/CostOfRepeat";
 import Film from "@/components/Film";
 import HowItGoes from "@/components/HowItGoes";
-import LetterForm from "@/components/LetterForm";
+import AskDesk from "@/components/AskDesk";
 import SameTools from "@/components/SameTools";
 import Ticker from "@/components/Ticker";
 import Playground from "@/components/Playground";
@@ -61,7 +61,7 @@ export default function HomeBody() {
       <section className="contact" id="contact">
         <div className="wrap">
           <h2 className="section-title">You ask</h2>
-          <LetterForm />
+          <AskDesk />
         </div>
       </section>
     </main>

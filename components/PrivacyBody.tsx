@@ -62,6 +62,7 @@ export default function PrivacyBody() {
             <ol>
               <li>
                 <strong>When you write to us:</strong> your name, company, email address, and what you ask for. We use it to reply and, if you&rsquo;d like, to quote.
+                If you book a call, we also keep the time you chose, your time zone, and a scrambled form of your internet address that stops spam.
                 Our legal reason is legitimate interests: you asked us something, and we&rsquo;d like to answer.
               </li>
               <li>

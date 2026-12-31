@@ -16,7 +16,7 @@ const js = await build({
   write: false,
   minify: true,
   jsx: "automatic",
-  define: { "process.env.NEXT_PUBLIC_PREVIEW": '"1"', "process.env.NEXT_PUBLIC_ENQUIRY_URL": "undefined", "process.env.NODE_ENV": '"production"' },
+  define: { "process.env.NEXT_PUBLIC_PREVIEW": '"1"', "process.env.NEXT_PUBLIC_ENQUIRY_URL": "undefined", "process.env.NEXT_PUBLIC_CALL_URL": "undefined", "process.env.NODE_ENV": '"production"' },
 });
 mkdirSync("preview/dist/work", { recursive: true });
 cpSync("public/work", "preview/dist/work", { recursive: true });
