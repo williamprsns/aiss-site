@@ -995,6 +995,6 @@ body {
 .blank-num { align-items: center; gap: 0; padding: 0 0.1em; line-height: 1.5; background: #fff; border: 1.5px solid var(--moss); border-radius: 10px; box-shadow: 0 6px 14px -8px rgba(60, 45, 20, 0.55); vertical-align: middle; }
 .blank-num:focus-within { box-shadow: 0 0 0 4px rgba(95, 191, 149, 0.4); }
 .blank-num input, .blank-num input:focus { border: 0; background: none; box-shadow: none; padding: 0; }
-.blank-num button { width: 34px; min-height: 40px; padding: 0; border: 0; background: none; color: var(--moss); font: 500 1.15em/1 var(--mono); cursor: pointer; }
+.blank-num button { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; width: 34px; min-height: 40px; padding: 0; border: 0; background: none; color: var(--moss); font: 500 1.15em/1 var(--mono); cursor: pointer; }
 .blank-num button:hover:not(:disabled) { color: #0c3a29; background: rgba(95, 191, 149, 0.2); border-radius: 8px; }
 .blank-num button:disabled { opacity: 0.3; cursor: default; }

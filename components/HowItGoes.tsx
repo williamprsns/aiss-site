@@ -3,11 +3,11 @@ import Questions from "@/components/Questions";
 
 const AUDIT = {
   name: "Audit",
-  line: "We talk to everyone, not only the boss. A few minutes each on the phone, then a WhatsApp group where anyone can tell us what's slowing them down. We time each job and price it, so you know what to fix first.",
+  line: "We don't stop at the boss. Everyone who's happy to talk gets a few minutes on the phone, and a WhatsApp group where they can tell us what's slowing them down. The aim is to make their jobs easier, because that's where your profit is. Then we time each one and price it, so you know what to fix first.",
 };
 const AFTER = [
   { name: "Build", line: "We build what takes them over, on our servers or yours." },
-  { name: "Partnership", line: "This is the long bit. We look after what we built, and change it as your business does. You message us. It gets done." },
+  { name: "Partnership", line: "This is the long bit. We look after what we built, and change it as your business does. When something better comes out, yours gets it. You message us. It gets done." },
 ];
 
 function Step({ name, line }: { name: string; line: string }) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useAgentCount } from "@/lib/agents";
 import { PREVIEW } from "@/lib/links";
 import { WM } from "@/lib/wordmark";
 
@@ -9,20 +10,19 @@ import { WM } from "@/lib/wordmark";
  * It opens on the window alone, the words come one by one, and "You ask. It's done" arrives with the morning,
  * with the tick on the glass between the asking and the doing. At dawn "night shift" is written into the glass of the film itself (tools/film).
  * It loops while it can be seen, and waits while it can't.
- * The big words are jobs an owner would recognise, already done; the small ones are what we call it (William and Martin, 31 Dec 2026).
  * The words are type on the page, not part of the video, so they stay sharp and can change without a new film.
  */
 
 // `at` is in seconds of the film. A cue lasts until the next one.
-type Cue = { at: number; show: "word" | "ask" | "done" | "mark" | "nothing"; lines?: string[]; under?: string };
+type Cue = { at: number; show: "word" | "ask" | "done" | "mark" | "nothing"; lines?: string[]; under?: string; count?: boolean };
 const CUES: Cue[] = [
   { at: 0, show: "nothing" }, // the window, and nothing else
-  { at: 2.5, show: "word", lines: ["NOBODY", "STAYED LATE"] }, // the lamp clicks on over an empty desk
+  { at: 2.5, show: "word", lines: ["FRONTIER", "AI"] }, // the lamp clicks on
   { at: 5.1, show: "nothing" },
-  { at: 5.35, show: "word", lines: ["INVOICES", "CHASED"], under: "automations" }, // the envelopes stack themselves
-  { at: 8.35, show: "word", lines: ["INBOX", "SORTED"], under: "AI agents" }, // the light finds its way along the cable
-  { at: 11.35, show: "word", lines: ["QUOTES", "SENT"], under: "custom software" }, // the cards snap into a grid
-  { at: 14.35, show: "word", lines: ["PASSWORDS", "SAFE"], under: "cybersecurity" }, // the keys settle
+  { at: 5.35, show: "word", lines: ["AUTOMATIONS"] }, // the envelopes stack themselves
+  { at: 8.35, show: "word", lines: ["AGENTS"], count: true }, // the light finds its way along the cable
+  { at: 11.35, show: "word", lines: ["CUSTOM", "SOFTWARE"] }, // the cards snap into a grid
+  { at: 14.35, show: "word", lines: ["CYBERSECURITY"], under: "and password managers" }, // the keys settle
   { at: 17.1, show: "nothing" }, // the mug fills itself, and nobody says a word
   { at: 20.85, show: "word", lines: ["ANYTHING", "REPETITIVE"] }, // morning
   { at: 22.95, show: "ask" }, // then the tick is drawn on the glass
@@ -48,6 +48,28 @@ function BoldA() {
       <path fillRule="evenodd" d={WM.icon} fill="currentColor" mask="url(#film-a-gap)" />
       <path d="M42 49.5 L52.5 61.5 L42 73.5 L31.5 61.5Z" fill="#5FBF95" />
     </svg>
+  );
+}
+
+/** The real number of agents, read live. Runs up fast once and lands; its full width is held from the start, so nothing shifts. */
+function Count({ to }: { to: number }) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const t0 = performance.now();
+    let raf = 0;
+    const step = () => {
+      const k = Math.min((performance.now() - t0) / 1000, 1);
+      setN(Math.round(to * (1 - (1 - k) ** 4)));
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [to]);
+  return (
+    <b className="film-count">
+      <i>{to}</i>
+      <b>{n}</b>
+    </b>
   );
 }
 
@@ -126,6 +148,7 @@ export default function Film({ children }: { children?: React.ReactNode }) {
   }, [cut]);
 
   const now = CUES[cue];
+  const agents = useAgentCount();
 
   // The A in ASK is the logo's A from the moment it is written. At the end the other letters go, and it glides to the corner.
   const letter = useRef<HTMLElement>(null);
@@ -228,6 +251,7 @@ export default function Film({ children }: { children?: React.ReactNode }) {
           <p className="film-word" key={cue} aria-hidden="true">
             {now.lines!.map((l, i) => (
               <span key={l}>
+                {i === 0 && now.count && <Count to={agents} />}
                 {l}
                 {i === now.lines!.length - 1 && <i className="dia" />}
               </span>

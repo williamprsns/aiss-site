@@ -83,20 +83,6 @@
   .row-nav svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 }
 
-/* Every app you rent takes its cut */
-.rent { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 3rem clamp(2rem, 6vw, 5rem); align-items: center; }
-.rent .section-title { text-wrap: balance; }
-.rent-turn { margin: 1.6rem 0 0; max-width: 34rem; font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.01em; }
-.rent-ways { margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2rem; }
-.rent-ways dt { font-weight: 500; color: var(--leaf); }
-.rent-ways dd { margin: 0.35rem 0 0; color: var(--dim); }
-.rent-bill li { position: relative; display: flex; justify-content: space-between; gap: 1rem; width: 100%; font: 400 0.95rem/1.45 var(--mono); letter-spacing: -0.02em; }
-.rent-bill li span:last-child { color: var(--slate, #59606c); white-space: nowrap; }
-.rent-bill li::after { content: ""; position: absolute; left: -0.3rem; right: -0.3rem; top: 50%; height: 2px; background: var(--moss); transform: scaleX(0) rotate(-0.6deg); transform-origin: 0 50%; }
-.rent-bill.seen li::after { transform: scaleX(1) rotate(-0.6deg); transition: transform 260ms cubic-bezier(0.5, 0, 0.2, 1) calc(700ms + var(--i) * 330ms); }
-.rent-bill .nb-last { font-size: 1.7rem; color: var(--moss); }
-.rent-bill.seen .nb-hand.nb-last { transition-delay: 2500ms; }
-
 /* The bill leads to the call */
 .cost-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.25rem; margin: 2rem 0 0; }
 .cost-ask .button { background: var(--moss); color: #fff; text-decoration: none; }
@@ -106,41 +92,45 @@
 /* Our own system, on a real screen */
 .own { display: block; margin: 2.75rem auto 0; max-width: 62rem; }
 .own-screen { position: relative; display: block; aspect-ratio: 2208 / 1283; border: clamp(6px, 1vw, 12px) solid #05090f; border-radius: clamp(10px, 1.6vw, 18px) clamp(10px, 1.6vw, 18px) 0 0; overflow: hidden; background: #eef1f4; box-shadow: 0 0 0 1px #33475f, 0 -30px 90px -40px rgba(95, 191, 149, 0.35); }
-.own-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; opacity: 0; transition: opacity 500ms ease; }
-.own-screen img.on { opacity: 1; }
+.own-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; opacity: 0; transition: opacity 600ms ease, transform 0ms linear 600ms; }
+.own-screen img.first { opacity: 1; }
+.own-screen img.on { opacity: 1; transform: scale(1.32); transition: opacity 600ms ease, transform 4200ms cubic-bezier(0.3, 0, 0.2, 1); }
 .own-foot { display: block; margin: 0 -4.5%; height: clamp(9px, 1.5vw, 18px); border-radius: 2px 2px 14px 14px; background: linear-gradient(#5a6b80, #243347 35%, #0f1a29); box-shadow: 0 30px 40px -18px #000; }
 
-/* What would yours do? */
-.ind { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4rem); margin-top: 2rem; align-items: stretch; }
-.ind-list { display: grid; gap: 1.4rem; align-content: start; }
-.ind-list h3 { margin: 0 0 0.35rem; font: 500 0.85rem/1.4 var(--mono); color: var(--leaf); }
-.ind-list ul { list-style: none; margin: 0; padding: 0; }
-.ind-list button { width: 100%; min-height: 40px; padding: 0.3rem 0; border: 0; background: none; font: inherit; font-size: 1.15rem; text-align: left; color: #bcc6d2; cursor: pointer; transition: color 140ms ease, transform 180ms cubic-bezier(0.2, 1.3, 0.4, 1); }
-.ind-list button::before { content: ""; display: inline-block; width: 10px; height: 13px; margin-right: 0.65rem; background: #3b587d; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.ind-list button:hover { color: var(--cream); }
-.ind-list button[aria-pressed="true"] { color: var(--cream); transform: translateX(6px); }
-.ind-list button[aria-pressed="true"]::before { background: var(--leaf); }
-.ind-stage { position: relative; min-height: 30rem; border-radius: 10px; overflow: hidden; background: #0a1220; box-shadow: var(--float); isolation: isolate; }
-.ind-stage::before { content: ""; position: absolute; inset: 0; background: url("/hero/town.webp") 60% 65% / 210% auto; opacity: 0.5; }
-.ind-scene { position: absolute; inset: 0; animation: ind-in 380ms ease both; }
-.ind-scene video, .ind-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
-.ind-scene img.phone { width: auto; height: 118%; left: 50%; top: 8%; translate: -50% 0; border-radius: 13% / 6.2%; }
-/* Real work keeps its picture clear: the line sits under it, not over it */
-.ind-stage.real .ind-scene { bottom: 7.5rem; overflow: hidden; }
-.ind-stage.real::after { top: auto; height: 7.5rem; background: #0a1220; }
-.ind-stage.real p { display: flex; align-items: center; min-height: 7.5rem; padding-block: 0; max-width: 40rem; }
-.ind-stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(8, 15, 26, 0.78) 72%, #0a1220); }
-.ind-stage p { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; margin: 0; max-width: 34rem; padding: clamp(1.25rem, 3vw, 2.25rem); font-size: clamp(1.3rem, 2.4vw, 1.9rem); line-height: 1.25; letter-spacing: -0.02em; color: var(--cream); text-wrap: balance; animation: ind-in 300ms ease 120ms both; }
-@keyframes ind-in { from { opacity: 0; } }
-@media (max-width: 900px) {
-  .rent { grid-template-columns: minmax(0, 1fr); }
-  .ind { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-  .ind-list { gap: 0.9rem; }
-  .ind-list ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .ind-list button { width: auto; min-height: 44px; padding: 0.4rem 0.85rem; border-radius: 9px; background: var(--card); font-size: 1rem; }
-  .ind-list button[aria-pressed="true"] { transform: none; background: var(--leaf); color: #08130e; }
-  .ind-list button::before { content: none; }
-  .ind-stage { min-height: 24rem; }
+.own-line { display: block; margin-top: 1.6rem; text-align: center; font: 600 clamp(1.5rem, 3vw, 2.1rem)/1.15 var(--hand); color: var(--cream); animation: own-line 520ms linear 500ms both; }
+@keyframes own-line { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -2% -20% 0); } }
+.own { text-decoration: none; }
+
+/* What we do, in one line, under the film */
+.claim { padding: clamp(5rem, 11vw, 9rem) 0 clamp(3.5rem, 7vw, 5.5rem); }
+.claim > h2 { margin: 0 auto; padding: 0 1.5rem; max-width: 19ch; font-size: clamp(2.1rem, 5.6vw, 4.9rem); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; text-align: center; text-wrap: balance; }
+.claim > h2 em { font-style: normal; color: var(--leaf); }
+.claim .same { margin-top: clamp(3.5rem, 7vw, 6rem); padding: 0; }
+
+/* The street: a walk past every kind of business. components/Street.tsx */
+.on-the-street { margin-top: clamp(4rem, 7vw, 6rem); }
+.street { position: relative; height: calc(100svh + var(--stops) * 15svh); }
+.street-stage { position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: clip; background: var(--night); isolation: isolate; }
+.street-view { position: absolute; z-index: -2; left: 0; top: 0; background: url("/hero/street.webp") 0 0 / 100% 100% no-repeat; will-change: transform; mask-image: linear-gradient(90deg, transparent, #000 5%); }
+.street-stage::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--night), transparent 22%, transparent 74%, var(--night)), linear-gradient(90deg, var(--night) 8%, rgba(11, 21, 36, 0.82) 30%, transparent 58%); }
+.street .street-front { position: relative; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding-top: 6rem; padding-bottom: 2.5rem; }
+.street-wheel { position: relative; overflow: hidden; margin-left: -1.75rem; padding-left: 1.75rem; mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); }
+.street-wheel > .dia { position: absolute; left: 0; top: calc(50% - 9px); width: 14px; height: 18px; }
+.street-wheel ul { position: absolute; top: 50%; list-style: none; margin: 0; padding: 0; will-change: transform; }
+.street-wheel li { height: clamp(3.4rem, 9svh, 5.6rem); display: flex; align-items: center; }
+.street-wheel button { padding: 0; border: 0; background: none; font: inherit; font-size: clamp(2.3rem, min(5vw, 8svh), 4.6rem); font-weight: 500; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; color: var(--cream); cursor: pointer; opacity: 0.16; transition: opacity 200ms ease, transform 260ms cubic-bezier(0.2, 1.3, 0.4, 1); transform-origin: 0 50%; transform: scale(0.74); }
+.street-wheel li[data-far="0"] button { opacity: 1; transform: none; }
+.street-wheel li[data-far="1"] button { opacity: 0.42; }
+.street-wheel button:hover { opacity: 0.8; }
+.street-line { margin: 0; min-height: 4.4rem; max-width: 26rem; font-size: clamp(1.15rem, 1.9vw, 1.5rem); line-height: 1.3; letter-spacing: -0.015em; color: var(--cream); animation: own-line 380ms cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.street-line small { display: block; margin-top: 0.35rem; font: 400 0.85rem/1.4 var(--mono); letter-spacing: -0.02em; color: var(--leaf); }
+.on-the-street .no-limit { max-width: none; margin-top: 1rem; }
+@media (max-width: 799px) {
+  .street-stage::after { background: linear-gradient(var(--night) 4%, rgba(11, 21, 36, 0.5) 16%, transparent 30%, rgba(11, 21, 36, 0.55) 52%, var(--night) 74%); }
+  .street .street-front { grid-template-rows: auto minmax(0, 1fr) 40% auto; padding-top: 5rem; padding-bottom: 2rem; }
+  .street-wheel { grid-row: 3; }
+  .street-line { grid-row: 4; }
 }
-@media (max-width: 520px) { .rent-ways { grid-template-columns: minmax(0, 1fr); } .rent-bill li span:last-child { display: none; } .rent-bill li { font-size: 0.9rem; } .ind-stage p { font-size: 1.2rem; } }
-@media (prefers-reduced-motion: reduce) { .ind-scene, .ind-stage p { animation: none; } .own-screen img, .rent-bill li::after, .rent-bill .nb-hand { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .own-line, .street-line { animation: none; } .own-screen img { transition: none !important; } .street-wheel button { transition: none; } }
+/* The Mars night starts exactly where the bill ends */
+.cost + .on-mars { clip-path: inset(0 -100vw -100vw); }

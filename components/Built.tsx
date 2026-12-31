@@ -38,7 +38,7 @@ export default function Built() {
 
   useEffect(() => {
     if (!counted || held || calm()) return;
-    const t = window.setInterval(() => setShow((s) => (s + 1) % ALL.length), 2600);
+    const t = window.setInterval(() => setShow((s) => (s + 1) % ALL.length), 600);
     return () => window.clearInterval(t);
   }, [counted, held]);
 

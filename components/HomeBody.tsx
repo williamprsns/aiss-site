@@ -4,12 +4,11 @@ import CostOfRepeat from "@/components/CostOfRepeat";
 import Film from "@/components/Film";
 import HowItGoes from "@/components/HowItGoes";
 import AskDesk from "@/components/AskDesk";
-import SameTools from "@/components/SameTools";
 import Ticker from "@/components/Ticker";
 import OwnSystem from "@/components/OwnSystem";
 import Projects from "@/components/Projects";
-import Industries from "@/components/Industries";
-import Rented from "@/components/Rented";
+import Claim from "@/components/Claim";
+import Street from "@/components/Street";
 import { SANDBOX, TEAM_DEMO } from "@/lib/links";
 
 export default function HomeBody() {
@@ -20,13 +19,9 @@ export default function HomeBody() {
 
       <Ticker />
 
+      <Claim />
+
       <CostOfRepeat />
-
-      <section className="section wrap">
-        <Rented />
-      </section>
-
-      <SameTools />
 
       <section className="section wrap on-mars">
         <h2 className="section-title">Built, and still running</h2>
@@ -41,10 +36,10 @@ export default function HomeBody() {
 
       <section className="section wrap">
         <h2 className="section-title">We run on it too</h2>
-        <p className="section-lede">This is our own company, on our own system. Yours won’t look like it, because yours will be built around you. Open it and break something: you get a private copy, wiped after two hours.</p>
+        <p className="section-lede">One system instead of a subscription for every job. This one is ours, and yours would be built around you.</p>
         <p className="after-list">
           <a href={TEAM_DEMO("/")} className="button">
-            Open it and look around
+            Open our demo
           </a>
           <a href={SANDBOX} className="ghost">
             See the sandbox
@@ -53,9 +48,11 @@ export default function HomeBody() {
         <OwnSystem />
       </section>
 
-      <section className="section wrap on-street">
-        <h2 className="section-title">What would yours do?</h2>
-        <Industries />
+      <section className="on-the-street">
+        <Street />
+        <p className="wrap no-limit">
+          No presets, so no ceiling: what we can build is <em>unlimited</em>. If you can describe it, we can build it.
+        </p>
       </section>
 
       <section className="section wrap">

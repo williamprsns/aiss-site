@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Aside from "@/components/Aside";
 import { LINKS } from "@/lib/links";
 import Wheel from "@/components/Wheel";
@@ -24,13 +24,43 @@ function Blank({ name, label, value, prefix }: { name: keyof typeof LIMITS; labe
   const { min, max } = LIMITS[name];
   const [draft, setDraft] = useState<string | null>(null);
   const text = draft ?? String(value);
+  // One press moves it by one. Hold, and it runs: slowly at first, then faster the further it has to go.
+  const now = useRef(value);
+  now.current = value;
+  const timer = useRef(0);
   const nudge = (by: number) => {
     setDraft(null);
-    setStory({ [name]: Math.min(max, Math.max(min, value + by)) });
+    now.current = Math.min(max, Math.max(min, now.current + by));
+    setStory({ [name]: now.current });
   };
+  const stop = () => window.clearTimeout(timer.current);
+  const hold = (way: 1 | -1) => {
+    stop();
+    nudge(way);
+    const from = performance.now();
+    const run = () => {
+      const long = performance.now() - from;
+      nudge(way * (long < 1300 ? 1 : Math.max(1, Math.round(now.current * (long < 3000 ? 0.02 : 0.04)))));
+      timer.current = window.setTimeout(run, Math.max(45, 130 - long / 22));
+    };
+    timer.current = window.setTimeout(run, 380);
+  };
+  useEffect(() => stop, []);
+  const press = (way: 1 | -1) => ({
+    onPointerDown: (e: React.PointerEvent) => {
+      if (e.button === 0) hold(way);
+    },
+    onPointerUp: stop,
+    onPointerLeave: stop,
+    onPointerCancel: stop,
+    onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
+    onClick: (e: React.MouseEvent) => {
+      if (e.detail === 0) nudge(way); // from a keyboard or a screen reader
+    },
+  });
   return (
     <span className="blank-num">
-      <button type="button" aria-label={`Fewer: ${label}`} disabled={value <= min} onClick={() => nudge(-1)}>
+      <button type="button" aria-label={`Fewer: ${label}`} disabled={value <= min} {...press(-1)}>
         &minus;
       </button>
       {prefix && <span aria-hidden="true">{prefix}</span>}
@@ -50,7 +80,7 @@ function Blank({ name, label, value, prefix }: { name: keyof typeof LIMITS; labe
         onBlur={() => setDraft(null)}
         style={{ width: `${Math.max(1.3, text.length * 0.62 + 0.55)}em` }}
       />
-      <button type="button" aria-label={`More: ${label}`} disabled={value >= max} onClick={() => nudge(1)}>
+      <button type="button" aria-label={`More: ${label}`} disabled={value >= max} {...press(1)}>
         +
       </button>
     </span>

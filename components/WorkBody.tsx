@@ -1,6 +1,6 @@
 import Built from "@/components/Built";
 import Projects from "@/components/Projects";
-import Industries from "@/components/Industries";
+import Street from "@/components/Street";
 import { LINKS, TEAM_DEMO } from "@/lib/links";
 
 export default function WorkBody() {
@@ -23,10 +23,12 @@ export default function WorkBody() {
         </div>
       </section>
 
-      <section className="section wrap on-street last">
-        <h2 className="section-title">What would yours do?</h2>
-        <Industries />
-        <p className="after-list">
+      <section className="on-the-street">
+        <Street />
+        <p className="wrap no-limit">
+          No presets, so no ceiling: what we can build is <em>unlimited</em>. If you can describe it, we can build it.
+        </p>
+        <p className="wrap after-list">
           <a href={LINKS.contact} className="ghost">
             Tell us what you&rsquo;d change
           </a>
