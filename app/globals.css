@@ -51,7 +51,7 @@ body {
 /* Type */
 .label { display: block; margin: 0 0 0.9rem; font: 500 0.85rem/1.4 var(--mono); color: var(--leaf); }
 .section { padding-top: clamp(4rem, 7vw, 6rem); }
-.section-title { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 500; margin: 0; max-width: 20ch; }
+.section-title { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 500; margin: 0; max-width: 20ch; text-wrap: balance; }
 .section-lede { margin: 1rem 0 0; max-width: 34rem; color: var(--dim); }
 .fineprint { margin-top: 1.5rem; font-size: 0.85rem; color: var(--dim); }
 .num { font-family: var(--mono); font-weight: 500; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; display: inline-block; white-space: nowrap; }
@@ -346,6 +346,7 @@ body {
 .footer-row { display: flex; align-items: center; gap: 0.75rem 1.5rem; flex-wrap: wrap; }
 .footer-row p { margin: 0; }
 .footer-row nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+@media (max-width: 599px) { .footer-row nav { margin-left: 0; width: 100%; justify-content: space-between; gap: 0 0.75rem; } }
 .footer-legal { flex-basis: 100%; font-size: 0.8rem; line-height: 1.5; }
 .footer-row a { color: inherit; padding: 0.5rem 0; }
 
@@ -903,7 +904,8 @@ body {
 .cost .dia { background: var(--moss); }
 .cost { margin-top: 0; }
 .scan, .paper { background: #fffdf8; }
-.calc { font-size: clamp(1.05rem, 1.8vw, 1.3rem); }
+.calc { font-size: clamp(1.05rem, 1.8vw, 1.3rem); line-height: 2.35; }
+p { text-wrap: pretty; }
 .blank-num { font-family: var(--mono); font-weight: 500; }
 .blank-num input { letter-spacing: -0.04em; }
 .amt, .paper-total strong { font-family: var(--mono); font-weight: 500; letter-spacing: -0.06em; }

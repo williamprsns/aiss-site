@@ -54,33 +54,21 @@ const SAME = [
 
 const LINE = ["Goldman Sachs", "Notion", "Netflix", "Brex", "Salesforce", "Wiz", "Figma", "Doctolib", "Zendesk", "Ramp"].map((n) => SAME.find((c) => c.name === n)!);
 
-/** The twin of Ticker: same belt, same type, same way round. Names in our own lettering, not their logos: a wall of logos reads as a client list, and they aren't clients. */
+/** Names in our own lettering, not their logos: a wall of logos reads as a client list, and they aren't clients. Sits under the bill, a full section away from Ticker, so two strips never share a screen. */
 export default function SameTools() {
-  const run = (hidden: boolean) => (
-    <ul aria-hidden={hidden || undefined}>
-      {[0, 1].flatMap((n) => [
-        ...LINE.map((c) => (
-          <li key={c.name + n} aria-hidden={n > 0 || undefined}>
-            {c.name}
-            <i className="dia" />
-          </li>
-        )),
-        <li key={`sum${n}`} className="ticker-sum" aria-hidden={n > 0 || undefined}>
-          Claude Code for the software, PostgreSQL on AWS for the data
-          <i className="dia" />
-        </li>,
-      ])}
-    </ul>
-  );
   return (
-    <section className="ticker names" aria-label="Companies that use the same tools">
-      <p>The same tools as</p>
-      <div className="ticker-window">
-        <div className="ticker-belt">
-          {run(false)}
-          {run(true)}
+    <section className="names-band">
+      <h2 className="names-title">The same tools as</h2>
+      <div className="names">
+        <div>
+          {Array.from({ length: 4 }, (_, i) =>
+            LINE.map((c) => (
+              <span key={c.name + i} aria-hidden={i > 0 || undefined}>{c.name}</span>
+            )),
+          )}
         </div>
       </div>
+      <p className="names-sub">Claude Code for the software, PostgreSQL on AWS for the data.</p>
     </section>
   );
 }

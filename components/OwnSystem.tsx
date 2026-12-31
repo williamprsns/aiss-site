@@ -31,9 +31,25 @@ const SCREENS: { id: string; name: string; line: string; to: string; lift: numbe
   { id: "ask", name: "Ask", line: "Or skip all that, and just ask it.", to: "/", lift: [[837.7, 434.5, 185.3, 36.0, 16], [449, 482.5, 468.4, 178.5, 6]] },
 ];
 
+/** The widest cut-outs again, from the app's own phone layout (width, height): id-0-m and so on. */
+const PHONE: Record<string, number[][]> = {"home": [[388, 126]], "budget": [[388, 212]], "meeting": [[388, 134], [388, 130], [388, 112]], "news": [[388, 128], [388, 108]], "progress": [[388, 302], [388, 334]], "vault": [[385, 202], [385, 149]]};
+
+/** On a phone the cut-outs stack in front of the screen, big enough to read. This is how many fit. */
+const onPhone = (id: string, lift: number[][]) => {
+  let tall = 0, n = 0;
+  for (const [i, l] of lift.entries()) {
+    const [w, h] = PHONE[id]?.[i] ?? [l[2], l[3]];
+    tall += h * Math.min(0.78, 350 / w) + 10;
+    if (n && tall > 330) break;
+    n++;
+  }
+  return n;
+};
+
 export default function OwnSystem() {
   const [ref, seen] = useSeen<HTMLElement>(0.35);
   const stage = useRef<HTMLAnchorElement>(null);
+  const names = useRef<HTMLUListElement>(null);
   const [at, setAt] = useState(0);
   const [held, setHeld] = useState(false);
   const s = SCREENS[at];
@@ -47,8 +63,14 @@ export default function OwnSystem() {
   useEffect(() => {
     if (!seen) return;
     const n = SCREENS[(at + 1) % SCREENS.length];
-    [n.id, ...n.lift.map((_, i) => `${n.id}-${i}`)].forEach((x) => (new Image().src = src(x)));
+    [n.id, ...n.lift.map((_, i) => `${n.id}-${i}${PHONE[n.id]?.[i] && innerWidth < 600 ? "-m" : ""}`)].forEach((x) => (new Image().src = src(x)));
   }, [seen, at]);
+
+  // On a phone the names slide sideways: keep the current one in the middle.
+  useEffect(() => {
+    const row = names.current, b = row?.children[at] as HTMLElement | undefined;
+    if (row && b && row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+  }, [at]);
 
   const lean = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse" || !stage.current) return;
@@ -74,33 +96,38 @@ export default function OwnSystem() {
       <a ref={stage} className="own-stage" href={TEAM_DEMO(s.to)} aria-label={`${s.name}: open it in our demo`} onPointerMove={lean}>
         <span className="own-tilt">
           <span className="own-screen">{seen && <img key={s.id} src={src(s.id)} width={W} height={H} alt="" />}</span>
-          {seen &&
-            s.lift.map(([x, y, w, h, r], i) => (
-              <img
-                key={s.id + i}
-                className="own-lift"
-                src={src(`${s.id}-${i}`)}
-                alt=""
-                style={{
-                  left: `${(x / W) * 100}%`,
-                  top: `${(y / H) * 100}%`,
-                  width: `${(w / W) * 100}%`,
-                  borderRadius: `${(r / w) * 100}% / ${(r / h) * 100}%`,
-                  ["--i" as string]: i,
-                  // Out from the middle, so they part rather than pile up.
-                  ["--dx" as string]: ((x + w / 2) / W - 0.55).toFixed(3),
-                  ["--dy" as string]: (((y + h / 2) / H - 0.5) * (y > H / 2 ? 0.35 : 1)).toFixed(3),
-                  ["--grow" as string]: w > 700 ? 0.05 : w > 400 ? 0.12 : w > 116 ? 0.28 : 0.5,
-                }}
-              />
-            ))}
+          <span className="own-lifts">
+            {seen &&
+              s.lift.map(([x, y, w, h, r], i) => (
+                <picture
+                  key={s.id + i}
+                  className={`own-lift${i >= onPhone(s.id, s.lift) ? " spare" : ""}`}
+                  style={{
+                    ["--r" as string]: `${(r / w) * 100}% / ${(r / h) * 100}%`,
+                    ["--x" as string]: `${(x / W) * 100}%`,
+                    ["--y" as string]: `${(y / H) * 100}%`,
+                    ["--w" as string]: `${(w / W) * 100}%`,
+                    ["--px" as string]: w,
+                    ["--pm" as string]: PHONE[s.id]?.[i]?.[0] ?? w,
+                    ["--i" as string]: i,
+                    // Out from the middle, so they part rather than pile up.
+                    ["--dx" as string]: ((x + w / 2) / W - 0.55).toFixed(3),
+                    ["--dy" as string]: (((y + h / 2) / H - 0.5) * (y > H / 2 ? 0.35 : 1)).toFixed(3),
+                    ["--grow" as string]: w > 700 ? 0.05 : w > 400 ? 0.12 : w > 116 ? 0.28 : 0.5,
+                  }}
+                >
+                  {PHONE[s.id]?.[i] && <source media="(max-width: 599px)" srcSet={src(`${s.id}-${i}-m`)} />}
+                  <img src={src(`${s.id}-${i}`)} alt="" />
+                </picture>
+              ))}
+          </span>
         </span>
       </a>
 
       <p className="own-line" key={s.id}>
         {s.line}
       </p>
-      <ul className="own-names">
+      <ul className="own-names" ref={names}>
         {SCREENS.map((x, i) => (
           <li key={x.id}>
             <button

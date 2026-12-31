@@ -242,7 +242,7 @@ function Instead({ run }: { run: boolean }) {
     <p className="instead">
       The same hours would buy <b className="num">{oneDp(weeksOff)}</b> {s.team === 1 ? "weeks off, every year" : "weeks off each, every year"}, or{" "}
       <b className="num">{whole(calls)}</b> calls with new clients, or <b className="num">{oneDp(people)}</b>{" "}
-      {people >= 0.95 && people < 1.05 ? "full-time person" : "full-time people"}. Or Moby-Dick, read aloud, {whole(hours / 24)} times.
+      {people >= 0.95 && people < 1.05 ? "full\u2011time person" : "full\u2011time people"}. Or Moby-Dick, read aloud, {whole(hours / 24)} times.
     </p>
   );
 }
@@ -260,12 +260,11 @@ export default function CostOfRepeat() {
         </h2>
         <p className="calc">
           <span>My team is</span>
-          <Blank name="team" label="People on your team" value={s.team} />
+          <span className="calc-row" data-row="People in the team"><Blank name="team" label="People on your team" value={s.team} /></span>
           <span>{s.team === 1 ? "person" : "people"}. Each spends about</span>
-          <Blank name="hoursEach" label="Hours a week each on repeat work" value={s.hoursEach} />
+          <span className="calc-row" data-row="Hours a week each on repeat work"><Blank name="hoursEach" label="Hours a week each on repeat work" value={s.hoursEach} /></span>
           <span>hours a week on the same jobs, and an hour of their time costs about</span>
-          <Blank name="rate" label="Cost of an hour, in pounds" value={s.rate} prefix="£" />
-          <span>.</span>
+          <span className="calc-row" data-row="What an hour costs"><Blank name="rate" label="Cost of an hour, in pounds" value={s.rate} prefix="£" /></span>
         </p>
 
         <Aside about="team" story={s} />
