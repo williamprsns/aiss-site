@@ -20,17 +20,49 @@ const SAME = [
     code: "https://claude.com/product/claude-code/enterprise",
     data: "https://aws.amazon.com/blogs/database/how-wiz-achieved-near-zero-downtime-for-amazon-aurora-postgresql-major-version-upgrades-at-scale-using-aurora-blue-green-deployments/",
   },
+  {
+    name: "Salesforce",
+    code: "https://claude.com/customers/salesforce",
+    data: "https://aws.amazon.com/blogs/database/how-heroku-migrated-hundreds-of-thousands-of-self-managed-postgresql-databases-to-amazon-aurora", // Heroku is a Salesforce company
+  },
+  {
+    name: "Notion",
+    code: "https://claude.com/resources/webinars/building-with-claude-code-inside-notions-ai-development-workflow",
+    data: "https://pganalyze.com/blog/how-notion-runs-postgres-at-scale",
+  },
+  {
+    name: "Figma",
+    code: "https://claude.com/product/claude-code/enterprise",
+    data: "https://www.thestack.technology/how-figma-added-scale-and-ai-to-its-multiplayer-design-tool/",
+  },
+  {
+    name: "Doctolib",
+    code: "https://claude.com/customers/doctolib",
+    data: "https://dev.to/doctolib/exfiltrating-your-own-data-from-a-paas-postgresql-unprivileged-replication-1pcd",
+  },
+  {
+    name: "Ramp",
+    code: "https://claude.com/customers/ramp",
+    data: "https://aws.amazon.com/startups/learn/building-serverless-on-aws-to-scale-ramps-fast-growing-finance-automation-platform", // Aurora; Postgres is in clickhouse.com/blog/ramp
+  },
+  {
+    name: "Brex",
+    code: "https://claude.com/blog/how-brex-improves-code-quality-and-productivity-with-claude-code",
+    data: "https://dev.to/elianalamhost/brex-database-disaster-recovery-4375",
+  },
 ];
+
+const LINE = ["Goldman Sachs", "Notion", "Netflix", "Brex", "Salesforce", "Wiz", "Figma", "Doctolib", "Zendesk", "Ramp"].map((n) => SAME.find((c) => c.name === n)!);
 
 /** Names in our own lettering, not their logos: a wall of logos reads as a client list, and they aren't clients. */
 export default function SameTools() {
   return (
     <section className="same">
-      <h2 className="names-title">Using the same tools as</h2>
+      <h2 className="names-title">The same tools as</h2>
       <div className="names">
         <div>
-          {Array.from({ length: 8 }, (_, i) =>
-            SAME.map((c) => (
+          {Array.from({ length: 4 }, (_, i) =>
+            LINE.map((c) => (
               <span key={c.name + i} aria-hidden={i > 0}>{c.name}</span>
             )),
           )}
