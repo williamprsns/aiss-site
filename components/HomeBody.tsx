@@ -7,9 +7,9 @@ import AskDesk from "@/components/AskDesk";
 import Ticker from "@/components/Ticker";
 import OwnSystem from "@/components/OwnSystem";
 import Projects from "@/components/Projects";
+import SameTools from "@/components/SameTools";
 import Claim from "@/components/Claim";
 import Street from "@/components/Street";
-import { SANDBOX, TEAM_DEMO } from "@/lib/links";
 
 export default function HomeBody() {
   return (
@@ -23,6 +23,8 @@ export default function HomeBody() {
 
       <CostOfRepeat />
 
+      <SameTools />
+
       <section className="section wrap on-mars">
         <h2 className="section-title">Built, and still running</h2>
         <Built />
@@ -34,19 +36,7 @@ export default function HomeBody() {
         <Crew />
       </section>
 
-      <section className="section wrap">
-        <h2 className="section-title">We run on it too</h2>
-        <p className="section-lede">One system instead of a subscription for every job. This one is ours, and yours would be built around you.</p>
-        <p className="after-list">
-          <a href={TEAM_DEMO("/")} className="button">
-            Open our demo
-          </a>
-          <a href={SANDBOX} className="ghost">
-            See the sandbox
-          </a>
-        </p>
-        <OwnSystem />
-      </section>
+      <OwnSystem />
 
       <section className="on-the-street">
         <Street />

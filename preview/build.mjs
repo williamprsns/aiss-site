@@ -23,6 +23,7 @@ const js = await build({
 });
 mkdirSync("preview/dist/work", { recursive: true });
 cpSync("public/work", "preview/dist/work", { recursive: true });
+cpSync("public/own", "preview/dist/own", { recursive: true });
 cpSync("public/hero", "preview/dist/hero", { recursive: true });
 cpSync("public/film", "preview/dist/film", { recursive: true });
 writeFileSync(

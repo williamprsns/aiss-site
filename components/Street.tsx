@@ -1,23 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { PREVIEW } from "@/lib/links";
 
 /**
  * One street at night, one lit window for each kind of business. Scrolling walks you along it.
  * x and y are where each window is in public/hero/street.webp, in percent. A new street means new places, nothing else.
  * `built` is only for industries in data/built.json.
  */
-const STOPS: { who: string; line: string; x: number; y: number; built?: true }[] = [
-  { who: "Farming", line: "The paperwork's done before your boots are off.", x: 8, y: 63 },
-  { who: "Insurance", line: "The claim form fills itself in.", x: 34.5, y: 54 },
-  { who: "Tourism", line: "A guide in every visitor's pocket.", x: 47.3, y: 52, built: true },
-  { who: "Retail", line: "They design it, pay, and pick the day it arrives.", x: 56, y: 56, built: true },
-  { who: "Property", line: "Every viewing followed up before you've locked the door.", x: 61, y: 46 },
-  { who: "HR", line: "Everyone's holiday, and no spreadsheet.", x: 64.6, y: 56 },
-  { who: "Healthcare", line: "One cancels at nine. The gap's filled by ten past.", x: 73.4, y: 45 },
-  { who: "Finance", line: "A site as careful as the firm behind it.", x: 74.6, y: 55, built: true },
-  { who: "PR and marketing", line: "A site led by film, in two languages.", x: 83.8, y: 46, built: true },
-  { who: "Events", line: "Draw the tent. The quote writes itself.", x: 93.5, y: 68, built: true },
+const STOPS: { who: string; line: string; x: number; y: number; built?: true; card: [string, string, string] }[] = [
+  { who: "Farming", line: "The paperwork's done before your boots are off.", x: 8, y: 63, card: ["Movement record", "42 ewes, north field", "Filed"] },
+  { who: "Insurance", line: "The claim form fills itself in.", x: 34.5, y: 54, card: ["Claim 1042", "Photos, date, policy number", "Filled in"] },
+  { who: "Tourism", line: "A guide in every visitor's pocket.", x: 47.3, y: 52, built: true, card: ["Stop 4, the walled garden", "Playing in French", "Listening"] },
+  { who: "Retail", line: "They design it, pay, and pick the day it arrives.", x: 56, y: 56, built: true, card: ["Oak table, 1.8 m", "Arrives Tuesday 12th", "Paid"] },
+  { who: "Property", line: "Every viewing followed up before you've locked the door.", x: 61, y: 46, card: ["Viewing, 14 Mill Lane", "How did you find it?", "Sent 4:02pm"] },
+  { who: "HR", line: "Everyone's holiday, and no spreadsheet.", x: 64.6, y: 56, card: ["Priya, 3 to 7 August", "Cover's already sorted", "Approved"] },
+  { who: "Healthcare", line: "One cancels at nine. The gap's filled by ten past.", x: 73.4, y: 45, card: ["9:00, cancelled", "Offered to the waiting list", "Filled 9:10"] },
+  { who: "Finance", line: "A site as careful as the firm behind it.", x: 74.6, y: 55, built: true, card: ["New enquiry", "Straight to the right partner", "Answered"] },
+  { who: "PR and marketing", line: "A site led by film, in two languages.", x: 83.8, y: 46, built: true, card: ["The film, first", "English, then Chinese", "Live"] },
+  { who: "Events", line: "Quoted before they've put the phone down.", x: 93.5, y: 68, built: true, card: ["Tent for 120", "Drawn, priced, sent", "Quote sent"] },
 ];
 const LAST = STOPS.length - 1;
 const RATIO = 1083 / 1920;
@@ -46,12 +47,16 @@ export default function Street({ title = "What would yours do?" }: { title?: str
       const a = STOPS[i], b = STOPS[i + 1];
       const x = (a.x + (b.x - a.x) * e) / 100, y = (a.y + (b.y - a.y) * e) / 100;
       const narrow = W < 800;
-      const near = narrow ? 3.1 : 2.15, w = Math.max(W, H / RATIO / (narrow ? 1.6 : 1)) * (calm ? 1 : near - 0.16 * Math.sin(Math.PI * k)) * (narrow ? 0.9 : 1);
-      const h = w * RATIO;
-      const left = Math.max(W - w, W * (narrow ? 0.5 : 0.69) - x * w), top = Math.min(0, Math.max(H - h, H * (narrow ? 0.34 : 0.5) - y * h));
-      pic.style.width = `${w}px`;
-      pic.style.height = `${h}px`;
-      pic.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+      // The picture keeps one size and is only ever moved, so the browser never has to draw it again.
+      const near = calm ? 1 : narrow ? 2.5 : 1.6, w = Math.max(W, H / RATIO) * near, z = calm ? 1 : 1 - 0.05 * Math.sin(Math.PI * k);
+      const size = `${Math.round(w)}px`;
+      if (pic.style.width !== size) {
+        pic.style.width = size;
+        pic.style.height = `${Math.round(w * RATIO)}px`;
+      }
+      const ww = w * z, h = ww * RATIO;
+      const left = Math.min(narrow || calm ? 0 : W * 0.34, Math.max(W - ww, W * (narrow ? 0.5 : 0.66) - x * ww)), top = Math.min(0, Math.max(H - h, H * (narrow ? 0.4 : 0.56) - y * h));
+      pic.style.transform = `translate3d(${left}px, ${top}px, 0) scale(${z})`;
 
       const row = words.firstElementChild as HTMLElement;
       words.style.transform = `translate3d(0, ${-(at + 0.5) * row.offsetHeight}px, 0)`;
@@ -81,7 +86,15 @@ export default function Street({ title = "What would yours do?" }: { title?: str
   return (
     <div className="street" ref={root} style={{ ["--stops" as string]: LAST }}>
       <div className="street-stage" ref={stage}>
-        <div className="street-view" ref={view} aria-hidden="true" />
+        <div className="street-view" ref={view} aria-hidden="true">
+          <img src={`${PREVIEW ? "" : "/"}hero/street-4k.webp`} srcSet={`${PREVIEW ? "" : "/"}hero/street-2k.webp 2400w, ${PREVIEW ? "" : "/"}hero/street-4k.webp 4400w`} sizes="(max-width: 799px) 1100px, 160vw" alt="" loading="lazy" decoding="async" />
+        </div>
+        <p className="street-card" key={`card${on}`} aria-hidden="true">
+          <b>{STOPS[on].card[0]}</b>
+          <span>{STOPS[on].card[1]}</span>
+          <em>{STOPS[on].card[2]}</em>
+          <small>Example</small>
+        </p>
         <div className="wrap street-front">
           <h2 className="section-title">{title}</h2>
           <div className="street-wheel">
