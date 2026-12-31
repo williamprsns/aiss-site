@@ -54,7 +54,7 @@
 
 @media (max-aspect-ratio: 4/5) {
   .film-frame { width: max(100cqw, 56.25cqh); aspect-ratio: 9 / 16; }
-  .film .film-body { padding-top: 0; padding-bottom: 4.5rem; } /* keeps the words clear of "night shift" on the glass */
+  .film .film-body { padding-top: 0; padding-bottom: 19rem; } /* keeps the words clear of "night shift" on the glass */
   .film::after { background: linear-gradient(rgba(11, 21, 36, 0.86), rgba(11, 21, 36, 0.55) 26%, transparent 44%); }
   .film[data-show="word"]::after { background: linear-gradient(rgba(11, 21, 36, 0.24), rgba(11, 21, 36, 0.46)); }
 }

@@ -11,6 +11,9 @@ const ENDPOINT =
 
 const POSTED_MS = 2850; // fold, fold, envelope, flap, seal, gone
 
+// Fills in the letter for someone with no project in mind (Elizabeth's idea, Dec 2026). The audit comes after the call, if they want one.
+const CALL = "call me for 20 minutes, for free. I don't have a project in mind yet.";
+
 type State = "idle" | "sending" | "posting" | "sent" | "error";
 
 /** A typewritten letter. Once it has really been sent, it folds itself up and posts itself. */
@@ -208,6 +211,12 @@ export default function LetterForm() {
           <span className="prompt">I&rsquo;d like you to</span>
           <textarea name="ask" required rows={4} placeholder="chase our late invoices, so we don't have to" maxLength={280} />
         </label>
+        <p className="letter-call">
+          Not sure what to ask for?{" "}
+          <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("aiss:ask", { detail: CALL }))}>
+            Ask for a free 20-minute call
+          </button>
+        </p>
         <div className="line to">
           <label htmlFor={`${id}e`}>Reply to me at</label>
           <span className="field">

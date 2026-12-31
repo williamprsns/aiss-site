@@ -7,7 +7,7 @@ const AUDIT = {
 };
 const AFTER = [
   { name: "Build", line: "We build what takes them over, on our servers or yours." },
-  { name: "Partnership", line: "You message us. It gets done." },
+  { name: "Partnership", line: "This is the long bit. We look after what we built, and change it as your business does. You message us. It gets done." },
 ];
 
 function Step({ name, line }: { name: string; line: string }) {

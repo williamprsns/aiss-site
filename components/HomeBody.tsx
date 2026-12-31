@@ -4,7 +4,6 @@ import CostOfRepeat from "@/components/CostOfRepeat";
 import Film from "@/components/Film";
 import HowItGoes from "@/components/HowItGoes";
 import LetterForm from "@/components/LetterForm";
-import LiveLedger from "@/components/LiveLedger";
 import SameTools from "@/components/SameTools";
 import Ticker from "@/components/Ticker";
 import Playground from "@/components/Playground";
@@ -15,9 +14,8 @@ import { SANDBOX, TEAM_DEMO } from "@/lib/links";
 export default function HomeBody() {
   return (
     <main id="main">
-      <Film>
-        <LiveLedger />
-      </Film>
+      {/* The savings figure (LiveLedger) comes back here once there are more clients and their figures are confirmed (Elizabeth and William, Dec 2026). */}
+      <Film />
 
       <Ticker />
 

@@ -261,7 +261,7 @@ export default function Film({ children }: { children?: React.ReactNode }) {
         )}
       </div>
 
-      <div className="wrap film-foot">{children}</div>
+      {children && <div className="wrap film-foot">{children}</div>}
     </section>
   );
 }
