@@ -1,27 +1,41 @@
+import AuditNotes from "@/components/AuditNotes";
 import Questions from "@/components/Questions";
 
-const STEPS = [
-  { name: "Audit", line: "We time the jobs that repeat and price each one." },
+const AUDIT = {
+  name: "Audit",
+  line: "We visit or call the people who do the work and ask what eats their week. We're listening for the jobs they've stopped noticing. Then we time each one and price it, so you know what to fix first.",
+};
+const AFTER = [
   { name: "Build", line: "We build what takes them over, on our servers or yours." },
   { name: "Partnership", line: "You message us. It gets done." },
 ];
 
-/** Three steps, and the questions that come after them. */
+function Step({ name, line }: { name: string; line: string }) {
+  return (
+    <li>
+      <i className="dia" />
+      <h3>{name}</h3>
+      <p>{line}</p>
+    </li>
+  );
+}
+
+/** Three steps, the audit with a page of its notes, and the questions that come after them. */
 export default function HowItGoes() {
   return (
     <div className="how">
       <div>
         <h2 className="section-title">Hand over the boring bit</h2>
         <ol className="how-steps">
-          {STEPS.map((s) => (
-            <li key={s.name}>
-              <i className="dia" />
-              <h3>{s.name}</h3>
-              <p>{s.line}</p>
-            </li>
-          ))}
+          <Step {...AUDIT} />
         </ol>
       </div>
+      <AuditNotes />
+      <ol className="how-steps how-after" start={2}>
+        {AFTER.map((s) => (
+          <Step key={s.name} {...s} />
+        ))}
+      </ol>
       <Questions />
     </div>
   );

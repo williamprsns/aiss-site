@@ -32,12 +32,27 @@
 @media (max-width: 560px) { .tally-list { columns: 1; } }
 
 /* How it works: three steps, and the questions that come after them */
-.how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2.5rem clamp(2rem, 6vw, 5rem); align-items: center; }
+.how { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2.25rem clamp(2rem, 6vw, 5rem); align-items: start; }
 .how-steps { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.4rem; }
 .how-steps li { display: grid; grid-template-columns: 13px minmax(0, 1fr); gap: 0 0.9rem; align-items: baseline; }
 .how-steps .dia { width: 12px; height: 15px; }
 .how-steps h3 { margin: 0; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; }
 .how-steps p { grid-column: 2; margin: 0.15rem 0 0; color: var(--dim); }
+.how-steps.how-after { margin-top: 0; }
+/* A page from the audit: typed as they said it, with our note written beside it */
+.nb { position: relative; margin: 0; padding: 1.4rem 1.6rem 1.5rem; background: var(--cream); color: var(--ink); border-radius: 5px; box-shadow: var(--float); transform: rotate(0.7deg); }
+.nb figcaption { font: 500 0.8rem/1.4 var(--mono); color: var(--slate); }
+.nb .dia { background: var(--moss); margin-right: 0.35rem; }
+.nb ul { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: 0.85rem; }
+.nb li { display: grid; gap: 0.1rem; }
+.nb q { font: 400 0.95rem/1.45 var(--mono); letter-spacing: -0.02em; }
+.nb-hand { font: 600 1.45rem/1.15 var(--hand); color: var(--moss); }
+.nb li .nb-hand { padding-left: 1.4rem; }
+.nb .nb-last { margin: 1.15rem 0 0; color: var(--slate); font-size: 1.3rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .nb .nb-hand { clip-path: inset(-10% 100% -20% 0); }
+  .nb.seen .nb-hand { clip-path: inset(-10% -2% -20% 0); transition: clip-path 520ms linear calc(300ms + var(--i, 3) * 620ms); }
+}
 .fair { padding-top: clamp(1rem, 3vw, 2rem); }
 .fair .asks { margin-top: 2rem; max-width: 42rem; }
 .chat { flex: 1; display: flex; flex-direction: column; justify-content: end; gap: 0.6rem; min-height: 11.5rem; }
