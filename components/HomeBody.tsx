@@ -6,9 +6,10 @@ import HowItGoes from "@/components/HowItGoes";
 import AskDesk from "@/components/AskDesk";
 import SameTools from "@/components/SameTools";
 import Ticker from "@/components/Ticker";
-import Playground from "@/components/Playground";
+import OwnSystem from "@/components/OwnSystem";
 import Projects from "@/components/Projects";
-import Trades from "@/components/Trades";
+import Industries from "@/components/Industries";
+import Rented from "@/components/Rented";
 import { SANDBOX, TEAM_DEMO } from "@/lib/links";
 
 export default function HomeBody() {
@@ -20,6 +21,10 @@ export default function HomeBody() {
       <Ticker />
 
       <CostOfRepeat />
+
+      <section className="section wrap">
+        <Rented />
+      </section>
 
       <SameTools />
 
@@ -35,23 +40,22 @@ export default function HomeBody() {
       </section>
 
       <section className="section wrap">
-        <h2 className="section-title">Go on, break something</h2>
-        <p className="section-lede">This is the system we run our own company on. You get your own copy, wiped after two hours.</p>
+        <h2 className="section-title">We run on it too</h2>
+        <p className="section-lede">This is our own company, on our own system. Yours won’t look like it, because yours will be built around you. Open it and break something: you get a private copy, wiped after two hours.</p>
         <p className="after-list">
           <a href={TEAM_DEMO("/")} className="button">
-            Open the real one
+            Open it and look around
           </a>
           <a href={SANDBOX} className="ghost">
             See the sandbox
           </a>
         </p>
-        <Playground />
+        <OwnSystem />
       </section>
 
       <section className="section wrap on-street">
-        <h2 className="section-title">Then made yours</h2>
-        <p className="section-lede">Inbox, calendar, pipeline, finances: we keep the core and bend the rest around you.</p>
-        <Trades />
+        <h2 className="section-title">What would yours do?</h2>
+        <Industries />
       </section>
 
       <section className="section wrap">

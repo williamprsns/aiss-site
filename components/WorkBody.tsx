@@ -1,6 +1,6 @@
 import Built from "@/components/Built";
 import Projects from "@/components/Projects";
-import Trades from "@/components/Trades";
+import Industries from "@/components/Industries";
 import { LINKS, TEAM_DEMO } from "@/lib/links";
 
 export default function WorkBody() {
@@ -24,9 +24,8 @@ export default function WorkBody() {
       </section>
 
       <section className="section wrap on-street last">
-        <h2 className="section-title">Then made yours</h2>
-        <p className="section-lede">Inbox, calendar, pipeline, finances: we keep the core and bend the rest around you.</p>
-        <Trades />
+        <h2 className="section-title">What would yours do?</h2>
+        <Industries />
         <p className="after-list">
           <a href={LINKS.contact} className="ghost">
             Tell us what you&rsquo;d change

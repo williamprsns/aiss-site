@@ -10,6 +10,7 @@ export const LINKS = {
   home: PREVIEW ? "#home" : "/",
   work: PREVIEW ? "#work" : "/work/",
   contact: PREVIEW ? "#contact" : "/contact/",
+  call: PREVIEW ? "#contact" : "/contact/#call",
   privacy: PREVIEW ? "#privacy" : "https://privacy.aiss.studio/",
 };
 

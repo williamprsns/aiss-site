@@ -3,7 +3,10 @@ import { build } from "esbuild";
 import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 
 // The preview is served from a folder, so root paths become relative.
+// In the order the real pages load them: the names change with every build, and the later file wins.
+const order = [...new Set(["out/index.html", "out/contact/index.html"].flatMap((p) => readFileSync(p, "utf8").match(/[\w-]+\.css/g) ?? []))];
 const css = readdirSync("out/_next/static/css")
+  .sort((a, b) => order.indexOf(a) - order.indexOf(b))
   .map((f) => readFileSync(`out/_next/static/css/${f}`, "utf8"))
   .join("\n")
   .replace(/url\(\/_next\/static\/media\/([^)]+)\)/g, (_, f) =>

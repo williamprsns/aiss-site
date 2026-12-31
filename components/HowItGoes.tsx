@@ -3,7 +3,7 @@ import Questions from "@/components/Questions";
 
 const AUDIT = {
   name: "Audit",
-  line: "We visit or call the people who do the work and ask what eats their week. We're listening for the jobs they've stopped noticing. Then we time each one and price it, so you know what to fix first.",
+  line: "We talk to everyone, not only the boss. A few minutes each on the phone, then a WhatsApp group where anyone can tell us what's slowing them down. We time each job and price it, so you know what to fix first.",
 };
 const AFTER = [
   { name: "Build", line: "We build what takes them over, on our servers or yours." },
@@ -25,7 +25,7 @@ export default function HowItGoes() {
   return (
     <div className="how">
       <div>
-        <h2 className="section-title">Hand over the boring bit</h2>
+        <h2 className="section-title">What would you fix tomorrow?</h2>
         <ol className="how-steps">
           <Step {...AUDIT} />
         </ol>

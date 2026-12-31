@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Aside from "@/components/Aside";
+import { LINKS } from "@/lib/links";
 import Wheel from "@/components/Wheel";
 import { HOURS_PER_WEEK, HOURS_PER_YEAR, LIMITS, WEEKS_PER_YEAR, setStory, totals, useStory } from "@/lib/story";
 import { useSeen, useTween } from "@/lib/useTween";
@@ -23,12 +24,19 @@ function Blank({ name, label, value, prefix }: { name: keyof typeof LIMITS; labe
   const { min, max } = LIMITS[name];
   const [draft, setDraft] = useState<string | null>(null);
   const text = draft ?? String(value);
+  const nudge = (by: number) => {
+    setDraft(null);
+    setStory({ [name]: Math.min(max, Math.max(min, value + by)) });
+  };
   return (
-    <label className="blank-num">
-      <span className="sr-only">{label}</span>
+    <span className="blank-num">
+      <button type="button" aria-label={`Fewer: ${label}`} disabled={value <= min} onClick={() => nudge(-1)}>
+        &minus;
+      </button>
       {prefix && <span aria-hidden="true">{prefix}</span>}
       <input
         type="number"
+        aria-label={label}
         inputMode="numeric"
         min={min}
         max={max}
@@ -38,10 +46,14 @@ function Blank({ name, label, value, prefix }: { name: keyof typeof LIMITS; labe
           const n = Number(e.target.value);
           if (e.target.value !== "" && Number.isFinite(n) && n >= min) setStory({ [name]: Math.min(max, Math.round(n)) });
         }}
+        onFocus={(e) => e.target.select()}
         onBlur={() => setDraft(null)}
         style={{ width: `${Math.max(1.3, text.length * 0.62 + 0.55)}em` }}
       />
-    </label>
+      <button type="button" aria-label={`More: ${label}`} disabled={value >= max} onClick={() => nudge(1)}>
+        +
+      </button>
+    </span>
   );
 }
 
@@ -241,6 +253,12 @@ export default function CostOfRepeat() {
 
         <div ref={ref2}>
           <Instead run={seen2} />
+          <p className="cost-ask">
+            <a href={LINKS.call} className="button">
+              Book a free 20-minute call
+            </a>
+            <span>We&rsquo;ll start with the biggest number on that bill.</span>
+          </p>
         </div>
       </div>
     </section>
