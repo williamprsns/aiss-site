@@ -11,8 +11,7 @@ export default function ContactBody() {
           <LetterForm />
         </div>
       </section>
-      <section className="wrap fair">
-        <h2 className="section-title">Or ask the awkward one first</h2>
+      <section className="wrap fair" aria-label="Common questions">
         <Questions />
       </section>
       <Dusk />
