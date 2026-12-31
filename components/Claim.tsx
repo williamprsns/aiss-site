@@ -5,7 +5,7 @@ export default function Claim() {
   return (
     <div className="claim">
       <h2>
-        The most advanced AI there is, built around the way <em>you</em> work.
+        Always using the most advanced AI, built around the way <em>you</em> work.
       </h2>
       <SameTools />
     </div>
