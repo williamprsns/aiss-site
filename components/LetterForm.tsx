@@ -3,15 +3,14 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Typed from "@/components/Typed";
 import Postbox from "@/components/Postbox";
+import { usePosting } from "@/components/Posting";
 import { LINKS, PREVIEW } from "@/lib/links";
 
 const ENDPOINT =
   process.env.NEXT_PUBLIC_ENQUIRY_URL ??
   "https://jrbsnwbtlmacrakzwfmp.supabase.co/functions/v1/aiss-enquiry";
 
-const POSTED_MS = 2850; // fold, fold, envelope, flap, seal, gone
-
-type State = "idle" | "sending" | "posting" | "sent" | "error";
+type State = "idle" | "sending" | "sent" | "error";
 
 /** A typewritten letter. Once it has really been sent, it folds itself up and posts itself. */
 export default function LetterForm() {
@@ -19,13 +18,11 @@ export default function LetterForm() {
   const [state, setState] = useState<State>("idle");
   const [error, setError] = useState("");
   const [name, setName] = useState("");
-  const [size, setSize] = useState({ w: 0, h: 0 });
-  const [aim, setAim] = useState<{ x: number; y: number } | null>(null);
   const slot = useRef<SVGRectElement>(null);
   const opened = useRef(Date.now());
   const letter = useRef<HTMLFormElement>(null);
-  const copy = useRef<HTMLElement | null>(null);
   const reply = useRef<HTMLDivElement>(null);
+  const posting = usePosting(slot, () => setState("sent"));
 
   // The sandbox's workshop can start the letter for them: /contact/#ask=words. After the #, so the words never reach a server.
   useEffect(() => {
@@ -74,37 +71,8 @@ export default function LetterForm() {
       return;
     }
     setName((data.name ?? "").trim().split(/\s+/)[0]);
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      setState("sent");
-      return;
-    }
-    // A picture of the letter exactly as they left it, for the folding.
-    const twin = form.cloneNode(true) as HTMLElement;
-    const from = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea");
-    twin.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea").forEach((el, i) => {
-      el.value = from[i].value;
-      el.removeAttribute("id");
-      el.removeAttribute("name");
-      if (el instanceof HTMLTextAreaElement) el.style.height = `${from[i].offsetHeight}px`;
-    });
-    copy.current = twin;
-    setSize({ w: form.offsetWidth, h: form.offsetHeight });
-    // Where the postbox's slot is, measured from the middle of the envelope. No postbox on a phone: it flies off instead.
-    const box = slot.current?.getBoundingClientRect();
-    const from2 = form.getBoundingClientRect();
-    setAim(
-      box?.width
-        ? { x: box.left + box.width / 2 - (from2.left + from2.width / 2), y: box.top - (from2.top + (from2.height / 3) * 2.33) }
-        : null,
-    );
-    setState("posting");
+    posting.post(form);
   }
-
-  useEffect(() => {
-    if (state !== "posting") return;
-    const t = window.setTimeout(() => setState("sent"), POSTED_MS);
-    return () => window.clearTimeout(t);
-  }, [state]);
 
   useEffect(() => {
     if (state === "sent") reply.current?.focus({ preventScroll: true });
@@ -113,7 +81,7 @@ export default function LetterForm() {
   let body: React.ReactNode;
   if (state === "sent") {
     body = (
-      <div className="post reply" ref={reply} tabIndex={-1} role="status" style={{ outline: "none", minHeight: size.h || undefined }}>
+      <div className="post reply" ref={reply} tabIndex={-1} role="status" style={{ outline: "none", minHeight: posting.height || undefined }}>
         <p className="reply-text">
           <Typed text={`It's done${name ? `, ${name}` : ""}. We'll be in touch by morning.`} run={1} ms={34} />
         </p>
@@ -122,7 +90,7 @@ export default function LetterForm() {
           className="again"
           onClick={() => {
             opened.current = Date.now();
-            setSize({ w: 0, h: 0 });
+            posting.reset();
             setState("idle");
           }}
         >
@@ -132,63 +100,7 @@ export default function LetterForm() {
     );
   }
 
-  else if (state === "posting") {
-    const third = size.h / 3;
-    const envH = third * 1.16;
-    const vars = {
-      height: size.h,
-      ["--env-h" as string]: `${envH}px`,
-      ["--env-top" as string]: `${third * 1.75}px`,
-      ["--drop" as string]: `${third * 0.84}px`,
-      ["--tx" as string]: `${aim?.x ?? 0}px`,
-      ["--ty" as string]: `${aim?.y ?? 0}px`,
-      ["--pivot" as string]: `${third * 2.33}px`,
-    };
-    body = (
-      <div className="post" style={vars} aria-hidden="true">
-        <div className="scene">
-          <div className={`parcel${aim ? " posted" : ""}`}>
-            <div className="envelope" style={{ zIndex: 1 }}>
-              <div className="env-back" />
-            </div>
-            <div className="fold-stack">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className={`third t${i}`}>
-                  <div
-                    className="clip"
-                    ref={(el) => {
-                      if (!el || el.firstChild || !copy.current) return;
-                      const c = copy.current.cloneNode(true) as HTMLElement;
-                      const v = copy.current.querySelectorAll<HTMLTextAreaElement>("input, textarea");
-                      c.querySelectorAll<HTMLTextAreaElement>("input, textarea").forEach((n, k) => (n.value = v[k].value));
-                      c.inert = true;
-                      Object.assign(c.style, { position: "absolute", left: "0", right: "0", top: `${-i * third}px`, height: `${size.h}px` });
-                      el.appendChild(c);
-                    }}
-                  />
-                  {i !== 1 && (
-                    <>
-                      <div className="shade" />
-                      <div className="back" />
-                    </>
-                  )}
-                </div>
-              ))}
-            </div>
-            <div className="envelope" style={{ zIndex: 3 }}>
-              <div className="env-front" />
-            </div>
-            <div className="flap-wrap">
-              <div className="flap">
-                <i />
-              </div>
-              <div className="seal" />
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  else if (posting.view) body = posting.view;
 
   else body = (
     <div className="post">
@@ -240,7 +152,7 @@ export default function LetterForm() {
   return (
     <div className="desk-ask">
       {body}
-      <Postbox slot={slot} gulp={state === "posting"} full={state === "sent"} />
+      <Postbox slot={slot} gulp={posting.posting} full={state === "sent"} />
     </div>
   );
 }

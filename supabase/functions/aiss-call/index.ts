@@ -160,12 +160,13 @@ const when = (t: number, zone: string) => ({
 });
 const place = (zone: string) => zone.split("/").pop()!.replace(/_/g, " ");
 
+// The date sits on white because mail apps turn dates into dark blue links, which can't be read on navy.
 export function confirmation(first: string, t: number, zone: string, meet: string) {
   const w = when(t, zone), l = when(t, ZONE);
   const time = `${w.time} (${place(zone)} time)`;
   const also = w.time === l.time && w.day === l.day ? "" : `That's ${l.time}${w.day === l.day ? "" : ` on ${l.day}`} in London.`;
   const p = (s: string) => `<p style="margin:0 0 18px">${s}</p>`;
-  const html = `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light only"></head>
+  const html = `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light only"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no"><style>.when a{color:inherit!important;text-decoration:none!important}</style></head>
 <body style="margin:0;padding:0;background:#0b1524">
 <div style="display:none;max-height:0;overflow:hidden">${w.day} at ${w.time}. The link to join is inside.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#0b1524"><tr><td align="center" style="padding:36px 16px 44px">
@@ -175,20 +176,20 @@ export function confirmation(first: string, t: number, zone: string, meet: strin
 <h1 style="margin:0 0 22px;font:normal 28px/1.2 Arial,sans-serif;letter-spacing:-.5px;color:#14243b">You asked. It&rsquo;s booked.</h1>
 ${p(`Dear ${esc(first)},`)}
 ${p("Thank you for asking. Your free 20-minute call with us is in the diary:")}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px"><tr><td bgcolor="#14243b" style="border-radius:6px;padding:22px 24px;color:#f4efe6">
-<p style="margin:0;font:bold 19px/1.35 Arial,sans-serif;color:#f4efe6"><span style="color:#5fbf95">&#9670;</span>&nbsp; ${w.day}</p>
-<p style="margin:6px 0 0;font:16px/1.5 'Courier New',monospace;color:#5fbf95">${time}</p>
-${also ? `<p style="margin:4px 0 0;font:14px/1.5 Arial,sans-serif;color:#a9b4c2">${also}</p>` : ""}
-<p style="margin:20px 0 0"><a href="${esc(meet)}" style="display:inline-block;background:#5fbf95;color:#08130e;font:bold 16px Arial,sans-serif;text-decoration:none;padding:14px 24px;border-radius:8px">Join the call</a></p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 22px"><tr><td bgcolor="#ffffff" style="border-radius:6px;padding:24px;color:#14243b">
+<p class="when" style="margin:0;font:bold 23px/1.3 Arial,sans-serif;color:#14243b"><span style="color:#1f6b4f">&#9670;</span>&nbsp; ${w.day}</p>
+<p class="when" style="margin:8px 0 0;font:bold 18px/1.45 Arial,sans-serif;color:#14243b">${time}</p>
+${also ? `<p class="when" style="margin:4px 0 0;font:15px/1.5 Arial,sans-serif;color:#26303f">${also}</p>` : ""}
+<p style="margin:20px 0 0"><a href="${esc(meet)}" style="display:inline-block;background:#1f6b4f;color:#ffffff;font:bold 16px Arial,sans-serif;text-decoration:none;padding:14px 24px;border-radius:8px">Join the call</a></p>
 </td></tr></table>
 ${p("It&rsquo;s on Google Meet, so there&rsquo;s nothing to install on a laptop. The attached file puts it in your calendar.")}
-${p("You don&rsquo;t need to prepare. Just bring the job that eats most of your week.")}
+${p("You don&rsquo;t need to prepare. Just tell us what eats up your week, whether it&rsquo;s one job or ten. We&rsquo;ll look at how it all fits together.")}
 ${p("If the time stops working, reply to this email and we&rsquo;ll move it.")}
 <p style="margin:0">Best wishes,<br>AISS</p>
 </td></tr>
 <tr><td style="padding:22px 4px 0;font:12px/1.6 Arial,sans-serif;color:#a9b4c2">You&rsquo;re getting this because someone booked a call at aiss.studio with this address. If it wasn&rsquo;t you, reply and we&rsquo;ll cancel it.<br><br>AISS Limited, company number 17659915. Registered in England and Wales. The Courtyard, Shoreham Road, Upper Beeding, Steyning, West Sussex, BN44 3TN. <a href="https://privacy.aiss.studio/" style="color:#a9b4c2">Privacy</a></td></tr>
 </table></td></tr></table></body></html>`;
-  const text = `You asked. It's booked.\n\nDear ${first},\n\nThank you for asking. Your free 20-minute call with us is in the diary:\n\n${w.day}\n${time}${also ? `\n${also}` : ""}\n\nJoin the call: ${meet}\n\nIt's on Google Meet, so there's nothing to install on a laptop. The attached file puts it in your calendar.\n\nYou don't need to prepare. Just bring the job that eats most of your week.\n\nIf the time stops working, reply to this email and we'll move it.\n\nBest wishes,\nAISS\n\nIf you didn't book this, reply and we'll cancel it.\nAISS Limited, company number 17659915. https://privacy.aiss.studio/\n`;
+  const text = `You asked. It's booked.\n\nDear ${first},\n\nThank you for asking. Your free 20-minute call with us is in the diary:\n\n${w.day}\n${time}${also ? `\n${also}` : ""}\n\nJoin the call: ${meet}\n\nIt's on Google Meet, so there's nothing to install on a laptop. The attached file puts it in your calendar.\n\nYou don't need to prepare. Just tell us what eats up your week, whether it's one job or ten. We'll look at how it all fits together.\n\nIf the time stops working, reply to this email and we'll move it.\n\nBest wishes,\nAISS\n\nIf you didn't book this, reply and we'll cancel it.\nAISS Limited, company number 17659915. https://privacy.aiss.studio/\n`;
   return { subject: `Your call with AISS: ${w.day}, ${w.time}`, html, text };
 }
 

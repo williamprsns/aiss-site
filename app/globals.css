@@ -284,7 +284,7 @@ body {
 
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-/* Folded in thirds, sealed, posted. Times are in LetterForm. */
+/* Folded in thirds, sealed, posted. Times are in Posting. */
 .scene { position: absolute; inset: 0; pointer-events: none; animation: lean 2900ms both; }
 .scene .letter { margin: 0; }
 .third { position: absolute; left: 0; right: 0; height: 33.4%; transform-origin: 50% 0; }

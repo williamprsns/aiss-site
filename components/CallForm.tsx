@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import Postbox from "@/components/Postbox";
+import { usePosting } from "@/components/Posting";
 import Typed from "@/components/Typed";
 import { LINKS, PREVIEW } from "@/lib/links";
 
@@ -46,6 +47,7 @@ export default function CallForm({ onTop }: { onTop: () => void }) {
   const slot = useRef<SVGRectElement>(null);
   const who = useRef<HTMLInputElement>(null);
   const end = useRef<HTMLDivElement>(null);
+  const posting = usePosting(slot, () => setStep("done"));
   const zone = useMemo(() => Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/London", []);
 
   const load = useCallback(async () => {
@@ -87,7 +89,8 @@ export default function CallForm({ onTop }: { onTop: () => void }) {
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     setStep("sending");
     setError("");
     try {
@@ -110,8 +113,8 @@ export default function CallForm({ onTop }: { onTop: () => void }) {
         sent = reply;
       }
       setDone({ first: data.name.trim().split(/\s+/)[0], email: sent.emailed ? data.email : "", meet: sent.meet ?? "" });
-      setStep("done");
       onTop();
+      posting.post(form);
     } catch (err) {
       setStep("who");
       setError(err instanceof TypeError || !(err instanceof Error) ? "We couldn't book that just now. Try again in a minute." : err.message);
@@ -128,7 +131,7 @@ export default function CallForm({ onTop }: { onTop: () => void }) {
   let body: React.ReactNode;
   if (step === "done")
     body = (
-      <div className="post reply" ref={end} tabIndex={-1} role="status" style={{ outline: "none" }}>
+      <div className="post reply" ref={end} tabIndex={-1} role="status" style={{ outline: "none", minHeight: posting.height || undefined }}>
         <p className="reply-text">
           <Typed text={`It's booked${done.first ? `, ${done.first}` : ""}. ${chosen}.`} run={1} ms={34} />
         </p>
@@ -147,6 +150,7 @@ export default function CallForm({ onTop }: { onTop: () => void }) {
         </p>
       </div>
     );
+  else if (posting.view) body = posting.view;
   else if (step === "loading")
     body = (
       <div className="post">
@@ -285,7 +289,7 @@ export default function CallForm({ onTop }: { onTop: () => void }) {
   return (
     <div className="desk-ask">
       {body}
-      <Postbox slot={slot} gulp={false} full={step === "done"} />
+      <Postbox slot={slot} gulp={posting.posting} full={step === "done"} thanks={["See you", new Date(time || Date.now()).toLocaleDateString("en-GB", { weekday: "long" })]} />
     </div>
   );
 }
