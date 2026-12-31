@@ -688,27 +688,11 @@ body {
 .statement {
   position: relative;
 }
-.slot {
-  position: relative;
-  z-index: 2;
-  height: 20px;
-  border-radius: 10px;
-  background: var(--ink);
-  box-shadow: 4px 4px 0 var(--steel);
-}
-.slot::after {
-  content: "";
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  top: 8px;
-  height: 4px;
-  border-radius: 2px;
-  background: #060d18;
-}
+/* One fine line the paper comes out from under. Green while it prints, then ink. */
+.slot { position: relative; z-index: 2; height: 3px; border-radius: 2px; background: var(--ink); }
 .paper-clip {
   overflow: hidden;
-  margin: -10px 16px 0;
+  margin: -1px 12px 0;
   padding-bottom: 14px;
 }
 .paper {
@@ -718,21 +702,20 @@ body {
   transform: translateY(-102%);
   will-change: transform;
   box-shadow: 0 14px 30px -20px rgba(19, 35, 58, 0.45);
-  -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - 10px) no-repeat,
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 10px repeat-x;
-  mask: linear-gradient(#000, #000) top / 100% calc(100% - 10px) no-repeat,
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 16px 10px repeat-x;
+  -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - 3.5px) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 8px 4px repeat-x;
+  mask: linear-gradient(#000, #000) top / 100% calc(100% - 3.5px) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 8px 4px repeat-x;
 }
 .statement.run .paper {
   transform: none;
   animation: feed 2100ms linear 300ms backwards;
 }
-/* A till printer: six smooth pushes with a beat between them, and a light that blinks while it works. */
+/* A till printer: six smooth pushes with a beat between them, and the line turns green while it works. */
 @keyframes feed { 0.0% { transform: translateY(-102.0%); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 10.7% { transform: translateY(-85.0%); } 16.7% { transform: translateY(-85.0%); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 27.3% { transform: translateY(-68.0%); } 33.3% { transform: translateY(-68.0%); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 44.0% { transform: translateY(-51.0%); } 50.0% { transform: translateY(-51.0%); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 60.7% { transform: translateY(-34.0%); } 66.7% { transform: translateY(-34.0%); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 77.3% { transform: translateY(-17.0%); } 83.3% { transform: translateY(-17.0%); animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1); } 94.0% { transform: translateY(-0.0%); } 100% { transform: none; } }
-.slot::before { content: ""; position: absolute; right: 16px; top: -3px; width: 26px; height: 6px; border-radius: 3px; background: #33506f; }
-.statement.run .slot::before { background: var(--leaf); animation: printing 350ms steps(2, jump-none) 300ms 6; }
-@keyframes printing { from { background: #33506f; } to { background: #8ff0c0; } }
-@media (prefers-reduced-motion: reduce) { .statement.run .paper, .statement.run .slot::before { animation: none; } }
+.statement.run .slot { animation: printing 2700ms ease 200ms; }
+@keyframes printing { 8%, 78% { background: var(--leaf); } }
+@media (prefers-reduced-motion: reduce) { .statement.run .paper, .statement.run .slot { animation: none; } }
 .paper-head {
   display: flex;
   justify-content: space-between;
