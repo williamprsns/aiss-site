@@ -8,17 +8,17 @@ import { PREVIEW } from "@/lib/links";
  * Every room is its own picture in public/hero/rooms (name.webp, and name-2x.webp for sharp screens), each the same size, so they join edge to edge in any order.
  * x is the thing to look at in that room, in percent of its width. `built` is only for industries in data/built.json.
  */
-const STOPS: { who: string; line: string; room: string; x: number; built?: true; card: [string, string, string] }[] = [
-  { who: "Finance", line: "A site as careful as the firm behind it.", room: "finance", x: 50, built: true, card: ["New enquiry", "Straight to the right partner", "Answered"] },
-  { who: "Insurance", line: "The claim form fills itself in.", room: "insurance", x: 60, card: ["Claim 1042", "Photos, date, policy number", "Filled in"] },
-  { who: "Property", line: "Every viewing followed up before you've locked the door.", room: "property", x: 50, card: ["Viewing, 14 Mill Lane", "How did you find it?", "Sent 4:02pm"] },
-  { who: "Healthcare", line: "One cancels at nine. The gap's filled by ten past.", room: "healthcare", x: 34, card: ["9:00, cancelled", "Offered to the waiting list", "Filled 9:10"] },
-  { who: "Events", line: "Quoted before they've put the phone down.", room: "events", x: 50, built: true, card: ["Tent for 120", "Drawn, priced, sent", "Quote sent"] },
-  { who: "PR and marketing", line: "A site led by film, in two languages.", room: "pr", x: 47, built: true, card: ["The film, first", "English, then Chinese", "Live"] },
-  { who: "HR", line: "Everyone's holiday, and no spreadsheet.", room: "hr", x: 73, card: ["Priya, 3 to 7 August", "Cover's already sorted", "Approved"] },
-  { who: "Retail", line: "They design it, pay, and pick the day it arrives.", room: "retail", x: 72, built: true, card: ["Oak table, 1.8 m", "Arrives Tuesday 12th", "Paid"] },
-  { who: "Tourism", line: "A guide in every visitor's pocket.", room: "tourism", x: 50, built: true, card: ["Stop 4, the walled garden", "Playing in French", "Listening"] },
-  { who: "Farming", line: "The paperwork's done before your boots are off.", room: "farming", x: 44, card: ["Movement record", "42 ewes, north field", "Filed"] },
+const STOPS: { who: string; room: string; x: number; built?: true; card: [string, string, string] }[] = [
+  { who: "Finance", room: "finance", x: 50, built: true, card: ["Company website", "For an investment firm", "Live"] },
+  { who: "Insurance", room: "insurance", x: 60, card: ["Claim 1042", "Photos, date, policy number", "Filled in"] },
+  { who: "Property", room: "property", x: 50, card: ["Viewing, 14 Mill Lane", "How did you find it?", "Sent 4:02pm"] },
+  { who: "Healthcare", room: "healthcare", x: 34, card: ["9:00, cancelled", "Offered to the waiting list", "Filled 9:10"] },
+  { who: "Events", room: "events", x: 50, built: true, card: ["Tent for 120", "Drawn, priced, sent", "Quote sent"] },
+  { who: "PR and marketing", room: "pr", x: 47, built: true, card: ["The film, first", "English, then Chinese", "Live"] },
+  { who: "HR", room: "hr", x: 73, card: ["Priya, 3 to 7 August", "Cover's already sorted", "Approved"] },
+  { who: "Retail", room: "retail", x: 72, built: true, card: ["Oak table, 1.8 m", "Arrives Tuesday 12th", "Paid"] },
+  { who: "Tourism", room: "tourism", x: 50, built: true, card: ["Stop 4, the walled garden", "Playing in French", "Listening"] },
+  { who: "Farming", room: "farming", x: 44, card: ["Movement record", "42 ewes, north field", "Filed"] },
 ];
 const room = (name: string) => `${PREVIEW ? "" : "/"}hero/rooms/${name}.webp`;
 const LAST = STOPS.length - 1;
@@ -97,7 +97,7 @@ export default function Street({ title = "What would yours do?" }: { title?: str
           {near &&
             STOPS.map((s) => <img key={s.room} src={room(s.room)} srcSet={`${room(s.room)} 1100w, ${room(`${s.room}-2x`)} 2200w`} sizes="(max-width: 799px) 750px, 1400px" alt="" decoding="async" />)}
         </div>
-        <p className="street-card" key={`card${on}`} aria-hidden="true">
+        <p className="street-card" key={`card${on}`}>
           <b>{STOPS[on].card[0]}</b>
           <span>{STOPS[on].card[1]}</span>
           <em>{STOPS[on].card[2]}</em>
@@ -117,9 +117,8 @@ export default function Street({ title = "What would yours do?" }: { title?: str
               ))}
             </ul>
           </div>
-          <p className="street-line" key={on} aria-live="polite">
-            {STOPS[on].line}
-            {STOPS[on].built && <small>Already built</small>}
+          <p className="street-line" key={on}>
+            {STOPS[on].built && "Already built"}
           </p>
         </div>
       </div>

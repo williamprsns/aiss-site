@@ -3,7 +3,7 @@ import Questions from "@/components/Questions";
 
 const AUDIT = {
   name: "Audit",
-  line: "We don't stop at the boss. Everyone who's happy to talk gets a few minutes on the phone, and a WhatsApp group where they can tell us what's slowing them down. The aim is to make their jobs easier, because that's where your profit is. Then we time each one and price it, so you know what to fix first.",
+  line: "Everyone in your team who's happy to talk gets a few minutes on the phone, and a WhatsApp group where they can tell us what's slowing them down. The aim is to make their jobs easier, because that's where your profit is. Then we time each one and price it, so you know what to fix first.",
 };
 const AFTER = [
   { name: "Build", line: "We build what takes them over, on our servers or yours." },
