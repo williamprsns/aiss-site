@@ -4,24 +4,25 @@ import { useEffect, useRef, useState } from "react";
 import { PREVIEW } from "@/lib/links";
 
 /**
- * One street at night, one lit window for each kind of business. Scrolling walks you along it.
- * x and y are where each window is in public/hero/street.webp, in percent. A new street means new places, nothing else.
- * `built` is only for industries in data/built.json.
+ * One glass building at night, cut open: a room for each kind of business, most valuable to us first, and one green line running through all of them.
+ * Every room is its own picture in public/hero/rooms (name.webp, and name-2x.webp for sharp screens), each the same size, so they join edge to edge in any order.
+ * x is the thing to look at in that room, in percent of its width. `built` is only for industries in data/built.json.
  */
-const STOPS: { who: string; line: string; x: number; y: number; built?: true; card: [string, string, string] }[] = [
-  { who: "Farming", line: "The paperwork's done before your boots are off.", x: 8, y: 63, card: ["Movement record", "42 ewes, north field", "Filed"] },
-  { who: "Insurance", line: "The claim form fills itself in.", x: 34.5, y: 54, card: ["Claim 1042", "Photos, date, policy number", "Filled in"] },
-  { who: "Tourism", line: "A guide in every visitor's pocket.", x: 47.3, y: 52, built: true, card: ["Stop 4, the walled garden", "Playing in French", "Listening"] },
-  { who: "Retail", line: "They design it, pay, and pick the day it arrives.", x: 56, y: 56, built: true, card: ["Oak table, 1.8 m", "Arrives Tuesday 12th", "Paid"] },
-  { who: "Property", line: "Every viewing followed up before you've locked the door.", x: 61, y: 46, card: ["Viewing, 14 Mill Lane", "How did you find it?", "Sent 4:02pm"] },
-  { who: "HR", line: "Everyone's holiday, and no spreadsheet.", x: 64.6, y: 56, card: ["Priya, 3 to 7 August", "Cover's already sorted", "Approved"] },
-  { who: "Healthcare", line: "One cancels at nine. The gap's filled by ten past.", x: 73.4, y: 45, card: ["9:00, cancelled", "Offered to the waiting list", "Filled 9:10"] },
-  { who: "Finance", line: "A site as careful as the firm behind it.", x: 74.6, y: 55, built: true, card: ["New enquiry", "Straight to the right partner", "Answered"] },
-  { who: "PR and marketing", line: "A site led by film, in two languages.", x: 83.8, y: 46, built: true, card: ["The film, first", "English, then Chinese", "Live"] },
-  { who: "Events", line: "Quoted before they've put the phone down.", x: 93.5, y: 68, built: true, card: ["Tent for 120", "Drawn, priced, sent", "Quote sent"] },
+const STOPS: { who: string; line: string; room: string; x: number; built?: true; card: [string, string, string] }[] = [
+  { who: "Finance", line: "A site as careful as the firm behind it.", room: "finance", x: 50, built: true, card: ["New enquiry", "Straight to the right partner", "Answered"] },
+  { who: "Insurance", line: "The claim form fills itself in.", room: "insurance", x: 60, card: ["Claim 1042", "Photos, date, policy number", "Filled in"] },
+  { who: "Property", line: "Every viewing followed up before you've locked the door.", room: "property", x: 50, card: ["Viewing, 14 Mill Lane", "How did you find it?", "Sent 4:02pm"] },
+  { who: "Healthcare", line: "One cancels at nine. The gap's filled by ten past.", room: "healthcare", x: 34, card: ["9:00, cancelled", "Offered to the waiting list", "Filled 9:10"] },
+  { who: "Events", line: "Quoted before they've put the phone down.", room: "events", x: 50, built: true, card: ["Tent for 120", "Drawn, priced, sent", "Quote sent"] },
+  { who: "PR and marketing", line: "A site led by film, in two languages.", room: "pr", x: 47, built: true, card: ["The film, first", "English, then Chinese", "Live"] },
+  { who: "HR", line: "Everyone's holiday, and no spreadsheet.", room: "hr", x: 73, card: ["Priya, 3 to 7 August", "Cover's already sorted", "Approved"] },
+  { who: "Retail", line: "They design it, pay, and pick the day it arrives.", room: "retail", x: 72, built: true, card: ["Oak table, 1.8 m", "Arrives Tuesday 12th", "Paid"] },
+  { who: "Tourism", line: "A guide in every visitor's pocket.", room: "tourism", x: 50, built: true, card: ["Stop 4, the walled garden", "Playing in French", "Listening"] },
+  { who: "Farming", line: "The paperwork's done before your boots are off.", room: "farming", x: 44, card: ["Movement record", "42 ewes, north field", "Filed"] },
 ];
+const room = (name: string) => `${PREVIEW ? "" : "/"}hero/rooms/${name}.webp`;
 const LAST = STOPS.length - 1;
-const RATIO = 1083 / 1920;
+const RATIO = 1024 / 1510; // one room, height over width
 
 export default function Street({ title = "What would yours do?" }: { title?: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -29,6 +30,14 @@ export default function Street({ title = "What would yours do?" }: { title?: str
   const view = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const [on, setOn] = useState(0);
+  const [near, setNear] = useState(false);
+
+  // The rooms are only fetched once the reader is a screen or two away.
+  useEffect(() => {
+    const io = new IntersectionObserver(([x]) => x.isIntersecting && (setNear(true), io.disconnect()), { rootMargin: "150% 0px" });
+    io.observe(root.current!);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const el = root.current!, box = stage.current!, pic = view.current!, words = list.current!;
@@ -45,17 +54,15 @@ export default function Street({ title = "What would yours do?" }: { title?: str
       // The walk: ease between one window and the next, stepping back a little on the way.
       const i = Math.min(LAST - 1, Math.floor(at)), k = at - i, e = k * k * (3 - 2 * k);
       const a = STOPS[i], b = STOPS[i + 1];
-      const x = (a.x + (b.x - a.x) * e) / 100, y = (a.y + (b.y - a.y) * e) / 100;
+      const x = i + a.x / 100 + (1 + (b.x - a.x) / 100) * e; // in rooms, from the left end of the building
       const narrow = W < 800;
-      // The picture keeps one size and is only ever moved, so the browser never has to draw it again.
-      const near = calm ? 1 : narrow ? 2.5 : 1.6, w = Math.max(W, H / RATIO) * near, z = calm ? 1 : 1 - 0.05 * Math.sin(Math.PI * k);
-      const size = `${Math.round(w)}px`;
-      if (pic.style.width !== size) {
-        pic.style.width = size;
-        pic.style.height = `${Math.round(w * RATIO)}px`;
+      // The building keeps one size and is only ever moved, so the browser never has to draw it again.
+      const tall = Math.round(narrow ? H * 0.57 : H * 1.05), z = calm ? 1 : 1 - 0.045 * Math.sin(Math.PI * k);
+      if (pic.style.height !== `${tall}px`) {
+        pic.style.height = `${tall}px`;
+        pic.style.width = `${(tall / RATIO) * STOPS.length}px`;
       }
-      const ww = w * z, h = ww * RATIO;
-      const left = Math.min(narrow || calm ? 0 : W * 0.34, Math.max(W - ww, W * (narrow ? 0.5 : 0.66) - x * ww)), top = Math.min(0, Math.max(H - h, H * (narrow ? 0.4 : 0.56) - y * h));
+      const left = W * (narrow ? 0.5 : 0.66) - x * (tall / RATIO) * z, top = narrow ? H * 0.125 : (H - tall * z) * 0.6;
       pic.style.transform = `translate3d(${left}px, ${top}px, 0) scale(${z})`;
 
       const row = words.firstElementChild as HTMLElement;
@@ -87,7 +94,8 @@ export default function Street({ title = "What would yours do?" }: { title?: str
     <div className="street" ref={root} style={{ ["--stops" as string]: LAST }}>
       <div className="street-stage" ref={stage}>
         <div className="street-view" ref={view} aria-hidden="true">
-          <img src={`${PREVIEW ? "" : "/"}hero/street-4k.webp`} srcSet={`${PREVIEW ? "" : "/"}hero/street-2k.webp 2400w, ${PREVIEW ? "" : "/"}hero/street-4k.webp 4400w`} sizes="(max-width: 799px) 1100px, 160vw" alt="" loading="lazy" decoding="async" />
+          {near &&
+            STOPS.map((s) => <img key={s.room} src={room(s.room)} srcSet={`${room(s.room)} 1100w, ${room(`${s.room}-2x`)} 2200w`} sizes="(max-width: 799px) 750px, 1400px" alt="" decoding="async" />)}
         </div>
         <p className="street-card" key={`card${on}`} aria-hidden="true">
           <b>{STOPS[on].card[0]}</b>
